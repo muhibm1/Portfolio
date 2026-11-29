@@ -76,9 +76,9 @@ const pinnedToolkit = [
 const pinnedCaseStudyStats = {
   // 2026-11-24 (owner's brief): the study and the two new deployments; AgentOps drops its
   // cost stat for the live shop result.
-  "building-around-a-model": ["0 of 4", "89 vs 78", "9 vs 10", "0 vs 10"],
+  "building-around-a-model": ["0 of 4", "192 vs 183", "9 vs 10", "0 vs 10"],
   "casepilot": ["39 of 40", "0", "34 of 35", "9"],
-  "clearledger": ["89 vs 78", "86 vs 82", "267 of 300", "63 of 63"],
+  "clearledger": ["192 of 200", "95 vs 92", "97 vs 91", "42 of 42"],
   agentops: ["24 of 24", "3 of 24", "23 of 24", "14 of 15"],
   esper: ["79%", "0%", "11 of 11"],
   "apple-decision-support-agent": ["30 to 350+", "2 weeks", "Zero", "~94%"],
@@ -207,7 +207,7 @@ const pinnedCaseStudyNarratives = {
   "clearledger": {
     "eyebrow": "Deployment case study · Odoo ERP · Finance data",
     "title": "ClearLedger: finance answers that hold up when the books don't",
-    "lead": "A finance team asks what a customer owes, who is paying late and whether every deal sales closed actually turned into cash. ClearLedger answers from the company's own business system and can show the records behind any number. It does not beat a plain model on the easy questions. It wins on the ones where the books themselves are wrong.",
+    "lead": "A finance team asks what a customer owes, who is paying late and whether every deal sales closed actually turned into cash. ClearLedger answers from the company's own business system and can show the records behind any number. It ties a plain model on the easy questions. Where the books themselves are wrong, it leads by a small margin, and code makes sure no known problem is left out of an answer.",
     "atAGlance": [
       {
         "label": "My role",
