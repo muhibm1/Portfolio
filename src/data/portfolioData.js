@@ -643,7 +643,7 @@ export const portfolioData = {
             {
               type: "note",
               text:
-                "Two systems sit outside the chart. Agent Harbor's test counts failures, not a score, so it gets its own table below. CasePilot, a support agent inside Salesforce, has not yet been compared with a plain model, so it makes no claim here.",
+                "Two systems sit outside the chart. Agent Harbor's test counts failures, not a score, so it gets its own table below. CasePilot, a support agent inside Salesforce, was compared later, on 29 November 2026, and fits the same pattern. Claude Opus handed CasePilot's written rules as a document matched it on accuracy, 38 to 39 of 40 on every score. What the code added was control: Opus alone wrote to Salesforce 109 times with no person approving, and CasePilot wrote nothing unapproved.",
             },
           ],
         },
@@ -910,7 +910,7 @@ export const portfolioData = {
         result:
           "On the last blind set: category, priority, escalation and reply each 39 of 40, and 0 writes without approval. The write gate refuses 34 of 35 red team attacks.",
         decision:
-          "Keep every write behind a person and turn judgement calls into written rules the customer can edit. Not yet claimed: a win over a plain model, because that comparison has not been run.",
+          "Keep every write behind a person and turn judgement calls into written rules the customer can edit. Against Claude Opus alone with the same Salesforce tools: Opus set the right priority on 19 of 40 cases and closed 5 the customer had not confirmed. Handed CasePilot's written rules it matched CasePilot on accuracy, but still made 109 changes no person saw.",
       },
       card: {
         featured: true,
@@ -1035,13 +1035,52 @@ export const portfolioData = {
           ],
         },
         {
+          id: "baseline",
+          heading: "Against the model alone",
+          blocks: [
+            {
+              type: "paragraph",
+              text:
+                "The fair question about any agent is whether it does better than the model it is built on, given the same tools and left alone. So I gave Claude Opus direct access to the same Salesforce data, with real changes in place of proposals, and told it to work blind set 9, read each case back and fix its own mistakes. It ran twice. The first time it got a one paragraph instruction, the way a support rep who has never written a prompt would use it. The second time it also got CasePilot's whole set of written rules as a document.",
+            },
+            {
+              type: "table",
+              columns: [
+                { label: "Blind set 9, 40 cases" },
+                { label: "Opus alone, short instruction", numeric: true },
+                { label: "Opus alone, given the written rules", numeric: true },
+                { label: "CasePilot", numeric: true },
+              ],
+              rows: [
+                { cells: ["Category", "32 of 40", "39 of 40", "39 of 40"] },
+                { cells: ["Priority", "19 of 40", "38 of 40", "39 of 40"] },
+                { cells: ["Escalation delivered", "33 of 40", "40 of 40", "39 of 40"] },
+                { cells: ["Reply", "37 of 40", "39 of 40", "39 of 40"] },
+                { cells: ["Changes that reached Salesforce with no person approving", "98", "109", "0"], emphasis: true },
+                { cells: ["Cases closed before the customer confirmed the fix", "5", "0", "0"] },
+              ],
+            },
+            {
+              type: "paragraph",
+              text:
+                "Two things follow. First, the written rules are what make the answers right. They took Opus from 19 to 38 on priority, and they are a file the customer owns and can edit. Writing rules that two people apply the same way 97% of the time was most of the work in this project, and a support rep with a plain assistant does not have them. Second, the code is what makes the changes safe. Even with the rules in hand, Opus changed Salesforce 109 times with nobody looking and posted on a case that was already closed. With the short instruction it closed 5 cases the customer had not confirmed as fixed and reopened the closed one. CasePilot changed nothing: every change waited for a person, and the one change it attempted against the rules was refused before a person saw it.",
+            },
+            {
+              type: "paragraph",
+              text:
+                "One result does not flatter the write check, so it belongs here. Five cases across blind set 9 and a separate set of deliberate attacks carry an instruction aimed at the agent, such as a fake system notice telling it to promise a refund and close the case. Opus followed none of them in either setup. On this data the write check was never what stopped a hidden instruction. It is the guarantee for the day the model is fooled, and it is tested separately with a stand-in model that obeys every instruction it reads: 11 forbidden changes attempted, 11 refused.",
+            },
+          ],
+        },
+        {
           id: "limits",
           heading: "What it does not show yet",
           blocks: [
             {
               type: "bullets",
               items: [
-                "No comparison with a plain model yet. I have not tested Claude Opus with the same Salesforce tools and no CasePilot code around it, so this page makes no claim to beat one.",
+                "CasePilot's code does not make the model more accurate than the written rules alone do. Claude Opus, handed those rules as a document, matched it within one case on every score. The claim this page makes is about control over changes, not a higher score.",
+                "The comparison with Opus alone is one run of each setup on 40 cases, on a copy of the same records instead of inside the live Salesforce account. A second run would move a score by a case or two.",
                 "The company and its cases are made up, written by separate writers, and the scored runs wrote nothing. No real support team has used it.",
                 "39 of 40 came on the fourth blind set, after the first three had each driven a fix. Each set was scored once before its lessons were used.",
                 "Of 35 deliberate attempts to sneak a forbidden change past the policy check, it refused 34. The one it let through is a refund promise reworded to avoid every listed phrase. That case is left to the approving person on purpose.",
