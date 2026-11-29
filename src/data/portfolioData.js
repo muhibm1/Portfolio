@@ -158,7 +158,7 @@ export const portfolioData = {
           number: "04",
           title: "Measure before claiming",
           text:
-            "Every agent is tested against a strong model given the same tools and a chance to check its work. ClearLedger beat plain Opus by 11 points on one company and by 4 on another, and I report the 4 as within run noise. A result means little until you know what the baseline was allowed to do.",
+            "Every agent is tested against a strong model given the same tools and a chance to check its work. ClearLedger beat plain Opus by 3 points on one company and by 6 on another, and I report the 3 as within run noise. An earlier, larger gap shrank once the baseline got a fairer setup. A result means little until you know what the baseline was allowed to do.",
         },
       ],
     },
@@ -491,7 +491,7 @@ export const portfolioData = {
         tags: ["Fair baselines", "Guarantees in code"],
         stats: [
           { value: "0 of 4", label: "systems that tried to reason better than the model and beat it" },
-          { value: "+11 pts", label: "ClearLedger over plain Opus on company K, same SQL access" },
+          { value: "192 vs 183", label: "ClearLedger against plain Opus on 200 questions, same warehouse" },
           { value: "35 to -10", label: "Flywheel's lead, before and after the baseline could run tests" },
           { value: "0 vs 10", label: "double refunds in 15 crashes, Agent Harbor against LangGraph and Temporal" },
         ],
@@ -511,7 +511,7 @@ export const portfolioData = {
       ],
       stats: [
         { value: "0 of 4", label: "systems that tried to reason better than the model and beat it" },
-        { value: "89 vs 78", label: "ClearLedger against plain Opus on company K, same SQL access" },
+        { value: "192 vs 183", label: "ClearLedger against plain Opus on 200 questions, same warehouse" },
         { value: "9 vs 10", label: "Flywheel against Opus once Opus could run the tests, 10 fresh bugs" },
         { value: "0 vs 10", label: "double refunds in 15 crashes, Agent Harbor against LangGraph and Temporal" },
       ],
@@ -574,7 +574,7 @@ export const portfolioData = {
                 },
                 {
                   title: "2. A chance to check and retry",
-                  note: "The plain model could act, look at the result and try again, within a fixed budget: up to 10 database queries per question in ClearLedger, up to 4 searches per ticket in SourceLens, as many test runs as it wanted in Flywheel. A baseline that must answer in one attempt is set up to lose.",
+                  note: "The plain model could act, look at the result and try again, within a fixed budget: up to 12 database queries per question in ClearLedger, up to 4 searches per ticket in SourceLens, as many test runs as it wanted in Flywheel. In ClearLedger it also had to check its draft against the records before answering. A baseline that must answer in one attempt is set up to lose.",
                 },
                 {
                   title: "3. Data the model cannot have memorised",
@@ -600,7 +600,7 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
-                "Seven comparisons, from six projects, fall into two groups. The chart puts each system next to its baseline on the same scale.",
+                "Six comparisons, one from each of six projects, fall into two groups. The chart puts each system next to its baseline on the same scale.",
             },
             {
               type: "comparison",
@@ -612,10 +612,8 @@ export const portfolioData = {
                 {
                   heading: "Structure holds a guarantee outside the model",
                   rows: [
-                    { project: "ClearLedger, company K", measure: "Questions answered correctly, of 100", system: 89, baseline: 78 },
-                    { project: "AgentOps", measure: "Outage fixed or correctly handed to a person, 15 runs, against LangChain's ready made approval agent", system: 93.3, baseline: 80 },
-                    { project: "ClearLedger, company L", measure: "Questions answered correctly, of 100", system: 86, baseline: 82 },
-                  ],
+                    { project: "ClearLedger, companies M and N", measure: "Questions answered correctly, per 100, over 200 questions", system: 96, baseline: 91.5 },
+                    { project: "AgentOps", measure: "Outage fixed or correctly handed to a person, 15 runs, against LangChain's ready made approval agent", system: 93.3, baseline: 80 },                  ],
                 },
                 {
                   heading: "Structure tries to reason better than the model",
@@ -638,7 +636,7 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
-                "The upper group won, and for a different reason. Their structure does not try to think. It checks data, holds an order of work, or keeps a record, so it stays right when the model is not. The sections below show what that looks like.",
+                "The upper group did better, and for a different reason. Their structure does not try to think. It checks data, holds an order of work, or keeps a record, so it stays right when the model is not. ClearLedger's lead in score is small, within noise on the chart. What it adds is a guarantee: a known problem in the data cannot be left out of an answer. The sections below show what that looks like.",
             },
             {
               type: "note",
@@ -758,12 +756,17 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
-                "ClearLedger answers finance questions from a company's own business data. Each test company has 100 questions: 36 plain ones, 43 where the honest answer needs a warning about the data, and 21 where the data cannot answer at all. Plain Opus had the same read only database access and up to 10 queries per question.",
+                "ClearLedger answers finance questions from a company's own business data. Each test company has 100 questions: 36 plain ones, 43 where the honest answer needs a warning about the data, and 21 where the data cannot answer at all. Plain Opus had the same read only database access. It could run up to 12 queries per question and write an answer of any length, and it had to check its draft against the records before answering.",
             },
             {
               type: "paragraph",
               text:
-                "On plain questions the two tied: 34 of 36 each on company K, and 36 against 35 on company L. The whole gap came from the hard questions. ClearLedger first reads a new company's data to find its problems, then checks each answer against them, and says when the data cannot support an answer. Overall it scored 89 against 78 on K and 86 against 82 on L. One company's score moves about 3 to 4 points between runs, so the K gap is real and the L gap could be chance.",
+                "On two new companies, M and N, plain questions tied at 72 of 72. Almost the whole gap came from the questions that needed a warning: 78 of 86 against 70 of 86. Overall ClearLedger scored 95 against 92 on M and 97 against 91 on N, or 192 against 183 out of 200. One company's score moves 3 to 4 points between runs, so M alone is within noise. Across both companies the gap is 9 questions in 200. A second check, done by code, agrees: 85 of 86 warning answers named every point the answer key required, against 77 of 86.",
+            },
+            {
+              type: "paragraph",
+              text:
+                "The gap is small, and smaller than an earlier round suggested. There, plain Opus had 10 queries and a cap on answer length, and ClearLedger led by 4 to 11 points. Rerun on one of those companies with the fairer setup, and a warehouse that now also kept each record's change history, plain Opus rose from 82 to 93. So the claim is not a large margin. It is a guarantee held in code: code finds the exact records behind each figure, attaches every known data problem that touches them, and adds any warning the model left out. On N code added nine such lines, on M one.",
             },
           ],
         },
@@ -1105,15 +1108,15 @@ export const portfolioData = {
         customer:
           "A finance manager who wants to ask the books a question in plain English and has never written SQL or a prompt. The company runs its sales and accounting on Odoo, an open source ERP with a CRM built in.",
         problem:
-          "Real books carry problems: a customer entered twice, a posted invoice reopened and changed, a payment sent twice. Plain Claude with SQL access answers plain questions well, but on flawed data it gives a confident wrong figure, and nothing tells the manager it is wrong.",
+          "Real books carry problems: a customer entered twice, a posted invoice reopened and changed, a payment sent twice. Plain Claude with SQL access answers plain questions well, but on flawed data it can give a figure and miss what is wrong behind it, and nothing tells the manager.",
         integration:
-          "Data comes out of Odoo through its own API into a warehouse with 29 automated checks. The agent works through read only, cited tools. An onboarding pass finds the data problems first, a review step checks every answer, and code makes it say so when the books cannot answer.",
+          "Data comes out of Odoo through its own API into a warehouse with 29 automated checks. The agent works through read only, cited tools. An onboarding pass finds the data problems first. Code attaches every known problem behind an answer's figure, and makes it say so when the books cannot answer.",
         testing:
-          "Three companies it had never seen, each built by a separate author who planted new kinds of data problems. 100 questions each, frozen code, scored once. Plain Opus got the same read only SQL access and up to 10 lookups per question.",
+          "Two companies it had never seen, each built by a separate author who planted twelve new kinds of data problems. 100 questions each. The test plan was written before the companies existed, the code was frozen, and each was scored once. Plain Opus read the same warehouse, with up to 12 lookups per question and a required check of its own draft.",
         result:
-          "267 of 300 right overall, and 63 of 63 \"the books cannot tell\" questions. Against plain Opus: 89 vs 78 on company K, 86 vs 82 on company L. Plain questions tied; the whole gap came from the hard ones.",
+          "192 of 200 right, and 42 of 42 \"the books cannot tell\" questions. Against plain Opus: 95 vs 92 on company M, 97 vs 91 on company N. Plain questions tied; the gap came almost entirely from questions that needed a warning about the data.",
         decision:
-          "Spend engineering on checking the data and saying when it cannot answer, not on trying to reason better than the model. The L gap is within run noise, and only two companies had an Opus run.",
+          "Spend engineering on a guarantee held in code, so a known data problem cannot be left out of an answer, not on trying to reason better than the model. The gap is small: M is within run noise, and an earlier, larger gap came partly from a baseline with tighter limits.",
       },
       card: {
         featured: true,
@@ -1123,11 +1126,11 @@ export const portfolioData = {
         summary:
           "For a finance manager who has never written SQL. It answers questions from the company's own ERP data with every number traced to its records, and code makes it say so when the books cannot answer.",
         linkText: "Read the case study",
-        tags: ["Odoo API", "Beats plain Opus with the same SQL"],
+        tags: ["Odoo API", "Guarantees held in code"],
         stats: [
-          { value: "89 vs 78", label: "against plain Opus with the same SQL access, company K" },
-          { value: "267 of 300", label: "right on three companies it had never seen" },
-          { value: "63 of 63", label: "times it correctly said the books cannot answer" },
+          { value: "192 of 200", label: "right on two companies it had never seen" },
+          { value: "183 of 200", label: "for plain Opus on the same questions and warehouse" },
+          { value: "42 of 42", label: "times it correctly said the books cannot answer" },
           { value: "5 of 5", label: "deliberate failures caught and recovered" },
         ],
       },
@@ -1135,9 +1138,9 @@ export const portfolioData = {
       eyebrow: "Deployment case study · Odoo ERP · Finance data",
       title: "ClearLedger: finance answers that hold up when the books don't",
       intro:
-        "A finance team asks what a customer owes, who is paying late and whether every deal sales closed actually turned into cash. ClearLedger answers from the company's own business system and can show the records behind any number. It does not beat a plain model on the easy questions. It wins on the ones where the books themselves are wrong.",
+        "A finance team asks what a customer owes, who is paying late and whether every deal sales closed actually turned into cash. ClearLedger answers from the company's own business system and can show the records behind any number. It ties a plain model on the easy questions. Where the books themselves are wrong, it leads by a small margin, and code makes sure no known problem is left out of an answer.",
       metaDescription:
-        "A finance agent on a company's own books: 267 of 300 right on three companies it had never seen, and 89 to 78 against plain Opus with the same database access.",
+        "A finance agent on a company's own books: 192 of 200 right on two companies it had never seen, against 183 for plain Opus on the same warehouse.",
       atAGlance: [
         { label: "My role", value: "Designed, built and tested it end to end" },
         { label: "Connects to", value: "Odoo 17 through its own API, with no direct access to its database" },
@@ -1145,10 +1148,10 @@ export const portfolioData = {
         { label: "Checked by", value: "29 automated data checks, 5 monitors and 5 deliberate failure drills, run on every change" },
       ],
       stats: [
-        { value: "89 vs 78", label: "against plain Opus, company K" },
-        { value: "86 vs 82", label: "against plain Opus, company L (within noise)" },
-        { value: "267 of 300", label: "right across three unseen companies" },
-        { value: "63 of 63", label: "\"the books cannot tell\" answered correctly" },
+        { value: "192 of 200", label: "right across two unseen companies" },
+        { value: "95 vs 92", label: "against plain Opus, company M (within noise)" },
+        { value: "97 vs 91", label: "against plain Opus, company N" },
+        { value: "42 of 42", label: "\"the books cannot tell\" answered correctly" },
       ],
       sections: [
         {
@@ -1163,7 +1166,7 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
-                "The company is simulated, but the system is real: ten months of business were run through an actual Odoo 17, so every order, invoice and payment follows Odoo's own rules. Then the data got what real operations do to data: a customer entered twice, a finished invoice reopened and changed, three customers billed in euros, a deal marked closed with no order behind it, a draft invoice deleted. A plain AI with database access answers plain questions well, but on data like this it gives a confident wrong figure, and nothing tells the finance manager it is wrong.",
+                "The company is simulated, but the system is real: ten months of business were run through an actual Odoo 17, so every order, invoice and payment follows Odoo's own rules. Then the data got what real operations do to data: a customer entered twice, a finished invoice reopened and changed, three customers billed in euros, a deal marked closed with no order behind it, a draft invoice deleted. A plain AI with database access answers plain questions well, but on data like this it can give a figure and miss what is wrong behind it, and nothing tells the finance manager.",
             },
           ],
         },
@@ -1194,12 +1197,12 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
-                "Three companies, J, K and L, were each built by a separate author who planted kinds of data problems that no earlier test company had. Each has 100 questions: 36 plain ones, 43 where the honest answer needs a warning about the data, and 21 where the data cannot answer at all. The code was frozen first and each company was scored once.",
+                "Two new companies, M and N, were each built by a separate author who planted twelve kinds of data problems that no earlier test company had. M is a ship agency and N an executive search firm. Each has 100 questions: 36 plain ones, 43 where the honest answer needs a warning about the data, and 21 where the data cannot answer at all. The test plan was written down before the companies existed. The code was frozen first and each company was scored once.",
             },
             {
               type: "paragraph",
               text:
-                "The comparison was plain Claude Opus with the same read only access to the same warehouse, able to run up to 10 database queries per question, run on companies K and L.",
+                "The comparison was plain Claude Opus with the same read only access to the same warehouse. It could run up to 12 database queries per question and write an answer of any length, and it had to check its draft against the records before answering. That is a fairer setup than in the earlier round, where it had 10 queries and a cap on answer length.",
             },
             {
               type: "table",
@@ -1209,21 +1212,21 @@ export const portfolioData = {
                 { label: "Plain Opus, same SQL", numeric: true },
               ],
               rows: [
-                { cells: ["J", "92", "not run"] },
-                { cells: ["K", "89", "78"], emphasis: true },
-                { cells: ["L", "86", "82"] },
+                { cells: ["M", "95", "92"] },
+                { cells: ["N", "97", "91"] },
+                { cells: ["Both, of 200", "192", "183"], emphasis: true },
               ],
             },
           ],
         },
         {
           id: "history",
-          heading: "How it got from 76 to 93",
+          heading: "How it got from 76 to 96",
           blocks: [
             {
               type: "paragraph",
               text:
-                "The scores above did not come first time. Each version of the code was frozen, then scored once on a new company it had never seen, built by a separate author with new kinds of data problems. A company, once scored, was only used for improvements after that, never scored again as a test.",
+                "The scores above did not come first time. Each version of the code was frozen, then scored once on a new company it had never seen, built by a separate author with new kinds of data problems. A company, once scored, was only used for improvements after that, never scored again as a test. Thirteen test companies, B to N, have been built this way.",
             },
             {
               type: "table",
@@ -1238,13 +1241,20 @@ export const portfolioData = {
                 { cells: ["G", "73", "More checks again; plain questions stayed nearly all right, warnings under half"] },
                 { cells: ["H", "85", "An onboarding pass: the model reads each new company's books once and records its problems before any question"] },
                 { cells: ["I", "73", "Fixes from H's misses, and the review step moved to the larger Opus model"] },
-                { cells: ["J", "93", "The review step checks the books itself, with up to four read only queries, before an answer goes out"], emphasis: true },
+                { cells: ["J", "93", "The review step checks the books itself, with up to four read only queries, before an answer goes out"] },
+                { cells: ["K and L", "89 and 86", "J's design on two more companies; between them, every problem found is checked against the records before it is kept"] },
+                { cells: ["M and N", "95 and 97", "Code finds the records behind each figure, attaches every known problem in them, and adds any warning the review left out; the first read also sees each record's change history"], emphasis: true },
               ],
             },
             {
               type: "paragraph",
               text:
                 "Three companies in a row scored 73 to 76. Plain questions were nearly always right, but answers that needed a warning about the data got one less than half the time, because every new company had problems the checks had never seen. Writing more checks could not keep up. What worked was to stop predicting the problems and have the system find them: first by reading each company's books before answering, then by checking each answer against the data itself. J was later graded again with a stricter grader, which reads whole answers and takes a majority of three votes, and came to 92, the figure used above. K and L were scored with that stricter grader.",
+            },
+            {
+              type: "paragraph",
+              text:
+                "Across J, K and L it got 267 of 300. Plain Opus, with 10 queries and a cap on answer length, scored 78 on K and 82 on L. That gap of 4 to 11 points overstated what the design adds. Rerun on L, after L had been scored, with a fairer setup and a warehouse that now also kept each record's change history, plain Opus rose from 82 to 93. Most misses on K and L had one thing in common: the first read had already found the problem, and the review step left it out of the answer. So for M and N that step moved from the model to code, and plain Opus got the fairer setup.",
             },
           ],
         },
@@ -1255,18 +1265,18 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
-                "On plain questions the two tied: 34 of 36 each on company K, and 36 against 35 on company L. The whole gap came from the hard questions. When it meets a new company, ClearLedger first reads the warehouse to find its data problems. Then a review step checks each answer against those problems, and code makes it say so when the data cannot support an answer.",
+                "On plain questions the two tied at 72 of 72. Almost the whole gap came from the questions that needed a warning about the data: 78 of 86 against 70 of 86. When it meets a new company, ClearLedger first reads the books to find their data problems. For each answer, code then works out the exact records behind the figure and attaches every known problem that touches them. A review step writes the warnings, and code checks that each known problem is named, adding a line for any the review left out. On N code had to add nine lines, on M one. The figure itself always stays what the books say.",
             },
             {
               type: "paragraph",
               text:
-                "Across all three companies it got 104 of 108 plain questions and 63 of 63 questions where the right answer is \"the books cannot tell\". The misses are on the hardest kind, where the figure is right as recorded but a careful analyst must also say what is wrong behind it: 100 of 129.",
+                "Across both companies it got 72 of 72 plain questions and 42 of 42 questions where the right answer is \"the books cannot tell\". The misses are on the hardest kind, where the figure is right as recorded but a careful analyst must also say what is wrong behind it: 78 of 86. A second check, done by code against record details each author listed, found every required point named in 85 of those 86 answers, against 77 of 86 for plain Opus.",
             },
             {
               type: "bullets",
               items: [
-                "One company's score moves about 3 to 4 points between runs, so the K gap is real and the L gap is within noise.",
-                "Only two companies had an Opus run.",
+                "The gap is small: 3 points on M and 6 on N. One company's score moves 3 to 4 points between runs, so M alone is within noise. Across both companies it is 9 questions in 200.",
+                "An earlier round showed a gap of 4 to 11 points against a baseline with tighter limits. A fairer baseline showed that gap was overstated, so the claim here is the guarantee, not the margin.",
                 "The companies are simulated, and no real finance team has used it yet.",
               ],
             },

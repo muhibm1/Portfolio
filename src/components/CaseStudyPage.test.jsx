@@ -155,11 +155,11 @@ describe('CaseStudyPage', () => {
       renderCaseStudyAt('/work/building-around-a-model');
 
       const results = document.getElementById('results');
-      expect(within(results).getByText('ClearLedger, company K')).toBeInTheDocument();
-      expect(within(results).getByText('+11 points')).toBeInTheDocument();
-      expect(within(results).getByText('+4 points, within noise')).toBeInTheDocument();
+      expect(within(results).getByText('ClearLedger, companies M and N')).toBeInTheDocument();
+      expect(within(results).getByText('+13.3 points')).toBeInTheDocument();
+      expect(within(results).getByText('+4.5 points, within noise')).toBeInTheDocument();
       expect(within(results).getByText('-10 points')).toBeInTheDocument();
-      expect(within(results).getAllByTestId('comparison-bar')).toHaveLength(14);
+      expect(within(results).getAllByTestId('comparison-bar')).toHaveLength(12);
     });
 
     it('draws the Flywheel counts against their totals, not against the larger arm', () => {
