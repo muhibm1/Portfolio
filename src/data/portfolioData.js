@@ -117,7 +117,7 @@ export const portfolioData = {
           figureLabel: "crashes that refunded a customer twice, against 10 of 15 for LangGraph's checkpoint and for Temporal's LangGraph integration",
           paragraphs: [
             "Agent Harbor runs an unmodified LangGraph agent and keeps its own record of every outside action, such as a refund. If it crashes and cannot tell whether the refund went through, it stops for a person instead of guessing.",
-            "The cost is real: it needed a person after every one of those 15 crashes. And plain Opus, acting as the on call operator, also got 6 of 6 right by checking the refund service first. Harbor's case is that it does not depend on the model choosing to check, which is not yet tested at volume.",
+            "At first it needed a person after every one of those 15 crashes. With a short lookup function that checks the refund service, it now finishes all 15 with nobody involved. Plain Opus, acting as the on call operator, also got 6 of 6 right by checking the refund service first. Harbor's case is that the check is code that runs every time, not a choice the model makes. So far that is shown on one small agent.",
           ],
           link: { text: "Read the crash results in the study", to: "/work/building-around-a-model#crash-safety" },
         },
@@ -724,7 +724,7 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
-                "A smaller test on 24 November 2026 put Harbor against stronger rivals. A refund agent was deliberately killed at three points around the refund, five times each.",
+                "A smaller test put Harbor against stronger rivals. It was first run on 24 November 2026 and repeated on 29 November 2026 with the same counts. A refund agent was deliberately killed at three points around the refund, five times each.",
             },
             {
               type: "table",
@@ -738,14 +738,15 @@ export const portfolioData = {
                 { cells: ["LangGraph checkpoint, restarted", "10 of 15", "15 of 15", "0 of 15"] },
                 { cells: ["Temporal's LangGraph integration 1.0.0, default retries", "10 of 15", "15 of 15", "0 of 15"] },
                 { cells: ["Temporal integration, retries off", "0 of 15", "0 of 15", "not offered"] },
-                { cells: ["Agent Harbor", "0 of 15", "15 of 15", "15 of 15"], emphasis: true },
+                { cells: ["Agent Harbor, a person answers after each crash", "0 of 15", "15 of 15", "15 of 15"] },
+                { cells: ["Agent Harbor with a lookup function", "0 of 15", "15 of 15", "0 of 15"], emphasis: true },
                 { cells: ["Opus as on call operator, plain LangGraph", "0 of 6", "6 of 6", "0 of 6"] },
               ],
             },
             {
               type: "paragraph",
               text:
-                "Harbor was the only system that never paid twice and always finished. But plain Opus, asked to act as the person on call after the crash, also went 6 for 6 without help. In every run it checked the refund service before acting, even when not told to. That case was easy, because the refund service kept a record it could read. An action with no record to check, such as a sent email, was not tested. Temporal's documented fix, a unique key per action that the outside service refuses to process twice, needs changes to both the agent and the service, and was not tested.",
+                "Harbor was the only system that never paid twice and always finished. When it cannot tell whether a refund went through, it runs a lookup: a short function, written once by whoever runs the agent, that asks the refund service. With that in place it needed nobody. Without it, it stopped for a person every time. Plain Opus, asked to act as the person on call after the crash, also went 6 for 6 without help. In every run it checked the refund service before acting, even when not told to. That case was easy, because the refund service kept a record it could read. An action with no record to check, such as a sent email, was not tested. Temporal's documented fix, a unique key per action that the outside service refuses to process twice, needs changes to both the agent and the service, and was not tested.",
             },
           ],
         },
