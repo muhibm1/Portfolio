@@ -785,7 +785,7 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
-                "AgentOps also named the right cause first in 94.7% of 360 cases on RCAEval, a public benchmark for diagnosing outages [9], and got 40.9% of 259 cases right on OpenRCA [10], against 11.3% for the best method in the OpenRCA paper. Neither run included a plain model, and a newer paper reports 43.9% on OpenRCA. So those numbers show competence, not an edge over the model.",
+                "AgentOps also named the right cause first in 299 of 300 cases on RCAEval, a public benchmark for diagnosing outages [9], counting only cases never used while building it. An earlier version scored 94.7% and lost to Claude Opus working alone on a sample of 60, 56 against 60, because it showed the model a summary and not the raw data. After the fix the two tied at 60 of 60 on fresh cases. AgentOps also got 40.9% of 259 cases right on OpenRCA [10], against 11.3% for the best method in the OpenRCA paper; that run included no plain model, and a newer paper reports 43.9%. So those numbers show diagnosis at the level of the model, not an edge over it.",
             },
           ],
         },
@@ -1311,7 +1311,7 @@ export const portfolioData = {
           { value: "14 of 15", label: "blind faults in a live microservice shop found and fixed" },
           { value: "0", label: "changes made without a person's approval" },
           { value: "15 vs 6", label: "runs gathering evidence before proposing a fix, against LangChain's stock approval agent" },
-          { value: "94.7%", label: "right first answer on 360 cases of the public RCAEval benchmark" },
+          { value: "299 of 300", label: "right first answer on unseen cases of the public RCAEval benchmark, level with the model alone where the two were compared" },
         ],
       },
       codeLink: { label: "Code: agentops", href: REPOSITORIES.agentops },
