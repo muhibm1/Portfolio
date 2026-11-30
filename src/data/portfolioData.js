@@ -1,33 +1,9 @@
-// The site's one content module. Every string here is copied verbatim from the owner's approved
-// plan (portfolio-redesign-handoff/PORTFOLIO_REDESIGN_PLAN.md, section 6 binding for facts) and
-// the seven mockups (word for word, ADR 0006), amended per the 2026-09-28 revision (the
-// downloadable document withdrawn, contact narrowed to email and LinkedIn, GitHub snapshots
-// linked, an MCP section added, the WorkHorse run record brought to five runs; spec R138, R146,
-// R153, R154, R155).
-// Nothing here is paraphrased, rounded or added beyond what those requirements give verbatim.
-// Change 2026-10-08 aligns the hero, the employer line, the Apple Maps case studies and the
-// WorkHorse wording to the owner's master copy document (kept outside the repository; docs/sdlc/2026-10-08-align-the-site-to-the-owner-s-master-copy/spec.md "Data" quotes every string), word for word.
-// Only the owner approves a change to this file (CLAUDE.md "Protected").
-//
-// Shape: personal (contact, header facts and the public repositories), home
-// (hero, rightNow, stats, caseStudiesIntro, principles, workingWithPeople, experience, education,
-// toolkit, contact), homeReplay (the home page's AgentOps replay, 2026-10-19), caseStudies (seven, in the plan's reading order, each carrying card,
-// atAGlance, stats, intro, an optional codeLink, sections of content blocks (a paragraph block
-// may carry a link), callout, disclaimer where the mockup has one, and contactHeading; ADR 0006).
-// The AgentOps case study (second, after WorkHorse, its companion agentic-AI project) was added
-// 2026-10-12 from the agentops repository's README results at commit 64289e6 (Sonnet 5.5, dev
-// and held-out splits), pending the owner's approval. Its codeLink points at the public
-// agentops repository (a snapshot until 2026-10-26).
-// The Flywheel case study (third, after AgentOps) was added 2026-10-13 from the flywheel and studbook-agent READMEs.
-// Refreshed 2026-10-13 (owner's request, from his case-studies-v2 draft): WorkHorse gains the 0.5
-// releases and the faster Studbook record, checked against muhibm1/workhorse and muhibm1/studbook;
-// AgentOps and Flywheel gain the gate on every AgentOps pull request and the WorkHorse runs; the
-// Apple and Neural Newsletters studies carry the draft's own facts with plain-language framing.
+// The site's one content module; all copy, metrics and case studies live here.
+// Shape: personal, home (hero, stats, study and deployment intros, principles, experience,
+// education, toolkit, contact), homeReplay, and caseStudies, each with card, atAGlance, stats,
+// intro, an optional codeLink, sections of content blocks, callout and contactHeading.
 
-// The public repositories, held once (R153) and referenced from every place the work is
-// discussed. The owner's old desktop app was removed from the site on 2026-10-19 at his word.
-// On 2026-10-26 the one-commit snapshots gave way to the repositories themselves, republished
-// with their full, cleaned history.
+// The public repositories, held once and referenced wherever the work is discussed.
 const REPOSITORIES = {
   workhorse: "https://github.com/muhibm1/workhorse",
   studbook: "https://github.com/muhibm1/studbook",
@@ -40,6 +16,11 @@ const REPOSITORIES = {
 };
 
 const GITHUB_PROFILE = "https://github.com/muhibm1";
+
+const PUBLIC_DETAILS_DISCLAIMER = "Details are limited to what I can share publicly. Internal system names are withheld.";
+
+const HERO_LEAD =
+  "Most teams get AI as a chat window and a list of \"don't do that\" corrections in the prompt. A prompt is a request, and one odd email or one bad row of data can be enough to undo it. I connect agents to the systems a business already runs on, such as a Salesforce support queue, a finance warehouse or a live online shop, and put the rules that matter in code: what the agent may change, that a person approves it, and when it has to say it cannot answer. Then I test each one against a strong model with the same tools, and say where mine wins and where it doesn't. By day I'm a data engineer at Apple Maps.";
 
 export const portfolioData = {
   personal: {
@@ -57,13 +38,10 @@ export const portfolioData = {
       eyebrow: "Forward deployed engineer · Austin, TX",
       mobileEyebrow: "Forward deployed engineer",
       heading: "I build AI agents nontechnical teams can trust, with the rules in code, not in the prompt.",
-      lead:
-        "Most teams get AI as a chat window and a list of \"don't do that\" corrections in the prompt. A prompt is a request, and one odd email or one bad row of data can be enough to undo it. I connect agents to the systems a business already runs on, such as a Salesforce support queue, a finance warehouse or a live online shop, and put the rules that matter in code: what the agent may change, that a person approves it, and when it has to say it cannot answer. Then I test each one against a strong model with the same tools, and say where mine wins and where it doesn't. By day I'm a data engineer at Apple Maps.",
-      mobileLead:
-        "Most teams get AI as a chat window and a list of \"don't do that\" corrections in the prompt. A prompt is a request, and one odd email or one bad row of data can be enough to undo it. I connect agents to the systems a business already runs on, such as a Salesforce support queue, a finance warehouse or a live online shop, and put the rules that matter in code: what the agent may change, that a person approves it, and when it has to say it cannot answer. Then I test each one against a strong model with the same tools, and say where mine wins and where it doesn't. By day I'm a data engineer at Apple Maps.",
+      lead: HERO_LEAD,
+      mobileLead: HERO_LEAD,
       primaryCta: "Start with the study",
       primaryHref: "#study",
-      emailLinkText: "mmalqaim@gmail.com",
       codeLine: { text: "The code is public on GitHub", href: GITHUB_PROFILE },
       rightNow: {
         eyebrow: "Right now",
@@ -112,7 +90,6 @@ export const portfolioData = {
       ],
     },
 
-    // The lead study, then the three deployments (owner's brief, 2026-11-24).
     studyIntro: {
       eyebrow: "01 · The study",
       heading: "The study behind the rule.",
@@ -128,9 +105,6 @@ export const portfolioData = {
       moreHeading: "Earlier work",
     },
 
-    // Short notes: smaller projects told in a paragraph, each with the result that ended or
-    // limits it (owner's brief, 2026-11-24). Figures from the study document of 2026-11-24.
-    // Flywheel left the notes on 2026-11-25 (non-technical angle); it stays as data in the study.
     notes: {
       eyebrow: "03 · Notes",
       heading: "One shorter story: a guarantee that survives a crash.",
@@ -143,19 +117,16 @@ export const portfolioData = {
           figureLabel: "crashes that refunded a customer twice, against 10 of 15 for LangGraph's checkpoint and for Temporal's LangGraph integration",
           paragraphs: [
             "Agent Harbor runs an unmodified LangGraph agent and keeps its own record of every outside action, such as a refund. If it crashes and cannot tell whether the refund went through, it stops for a person instead of guessing.",
-            "The cost is real: it needed a person after every one of those 15 crashes. And plain Opus, acting as the on call operator, also got 6 of 6 right by checking the refund service first. Harbor's case is that it does not depend on the model choosing to check, which is not yet tested at volume.",
+            "At first it needed a person after every one of those 15 crashes. With a short lookup function that checks the refund service, it now finishes all 15 with nobody involved. Plain Opus, acting as the on call operator, also got 6 of 6 right by checking the refund service first. Harbor's case is that the check is code that runs every time, not a choice the model makes. So far that is shown on one small agent.",
           ],
           link: { text: "Read the crash results in the study", to: "/work/building-around-a-model#crash-safety" },
         },
       ],
     },
 
-    // Added 2026-10-21 from the owner's redesign brief (the shift to forward deployed engineering
-    // and deployment strategy). The About text is his draft.
     about: {
       eyebrow: "04 · About",
       heading: "A system isn't done until people trust it.",
-      // The owner's own wording, 2026-10-27, cut to one paragraph at his request.
       paragraphs: [
         "I'm a deployment focused data engineer who loves building AI agents, automating workflows and keeping data platforms reliable. At Apple Maps I build decision support agents and lead automation that helps review teams move faster while people keep the final call. Before that I built an AI content pipeline at an early stage startup, taught AI and applied data engineering at edX, and took a client's education platform from discovery through launch and acquisition. Outside work I build what makes agents dependable: orchestration, context, evaluation and guardrails that keep a person in control. I'm happiest finding the step everyone is waiting on and fixing it alongside the people who use it.",
       ],
@@ -187,7 +158,7 @@ export const portfolioData = {
           number: "04",
           title: "Measure before claiming",
           text:
-            "Every agent is tested against a strong model given the same tools and a chance to check its work. ClearLedger beat plain Opus by 11 points on one company and by 4 on another, and I report the 4 as within run noise. A result means little until you know what the baseline was allowed to do.",
+            "Every agent is tested against a strong model given the same tools and a chance to check its work. ClearLedger beat plain Opus by 3 points on one company and by 6 on another, and I report the 3 as within run noise. An earlier, larger gap shrank once the baseline got a fairer setup. A result means little until you know what the baseline was allowed to do.",
         },
       ],
     },
@@ -306,13 +277,9 @@ export const portfolioData = {
     },
   },
 
-  // The AgentOps replay on the home page (src/components/AgentOpsReplay.jsx). Every value is the
-  // recorded sample run of the AgentOps scenario clean_bad_deploy (scenarios/clean_bad_deploy.json
-  // in the agentops repository, run with the scripted model): its service, symptoms, log lines,
-  // metric points, deploy record, the scripted triage and rca outputs, the runbook's two
-  // preconditions for rollback_deploy, and the status, evidence and budget counts the history and
-  // report commands print for that run. Times are shortened to hours and minutes. Nothing is
-  // invented for the page; the words around the values (labels, hints) are plain interface text.
+  // The AgentOps replay on the home page (src/components/AgentOpsReplay.jsx): the recorded sample
+  // run of scenario clean_bad_deploy with the scripted model. Times are shortened to hours and
+  // minutes; the labels and hints around the values are plain interface text.
   homeReplay: {
     scenario: "clean_bad_deploy",
     name: "AgentOps",
@@ -390,9 +357,7 @@ export const portfolioData = {
         { at: "10:45", value: 0.002 },
       ],
       p99Before: { from: 210, to: 425 },
-      p99After: { from: 230, to: 212 },
       poolUtilisation: { name: "db_pool_utilisation", from: "0.40", to: "0.40" },
-      errorRateName: "error_rate",
     },
     triage: {
       note: "first guesses at the cause, each with a score (higher means more suspect): a bad recent release or an overloaded database, before any evidence",
@@ -512,9 +477,6 @@ export const portfolioData = {
   },
 
   caseStudies: [
-    // The lead piece (owner's brief, 2026-11-24): the study "When does building around a model
-    // beat a plain model?", carried faithfully from the owner's study document of 2026-11-24.
-    // Every number, caveat and source is the document's own.
     {
       id: "building-around-a-model",
       home: "study",
@@ -529,7 +491,7 @@ export const portfolioData = {
         tags: ["Fair baselines", "Guarantees in code"],
         stats: [
           { value: "0 of 4", label: "systems that tried to reason better than the model and beat it" },
-          { value: "+11 pts", label: "ClearLedger over plain Opus on company K, same SQL access" },
+          { value: "192 vs 183", label: "ClearLedger against plain Opus on 200 questions, same warehouse" },
           { value: "35 to -10", label: "Flywheel's lead, before and after the baseline could run tests" },
           { value: "0 vs 10", label: "double refunds in 15 crashes, Agent Harbor against LangGraph and Temporal" },
         ],
@@ -549,7 +511,7 @@ export const portfolioData = {
       ],
       stats: [
         { value: "0 of 4", label: "systems that tried to reason better than the model and beat it" },
-        { value: "89 vs 78", label: "ClearLedger against plain Opus on company K, same SQL access" },
+        { value: "192 vs 183", label: "ClearLedger against plain Opus on 200 questions, same warehouse" },
         { value: "9 vs 10", label: "Flywheel against Opus once Opus could run the tests, 10 fresh bugs" },
         { value: "0 vs 10", label: "double refunds in 15 crashes, Agent Harbor against LangGraph and Temporal" },
       ],
@@ -612,7 +574,7 @@ export const portfolioData = {
                 },
                 {
                   title: "2. A chance to check and retry",
-                  note: "The plain model could act, look at the result and try again, within a fixed budget: up to 10 database queries per question in ClearLedger, up to 4 searches per ticket in SourceLens, as many test runs as it wanted in Flywheel. A baseline that must answer in one attempt is set up to lose.",
+                  note: "The plain model could act, look at the result and try again, within a fixed budget: up to 12 database queries per question in ClearLedger, up to 4 searches per ticket in SourceLens, as many test runs as it wanted in Flywheel. In ClearLedger it also had to check its draft against the records before answering. A baseline that must answer in one attempt is set up to lose.",
                 },
                 {
                   title: "3. Data the model cannot have memorised",
@@ -638,7 +600,7 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
-                "Seven comparisons, from six projects, fall into two groups. The chart puts each system next to its baseline on the same scale.",
+                "Six comparisons, one from each of six projects, fall into two groups. The chart puts each system next to its baseline on the same scale.",
             },
             {
               type: "comparison",
@@ -650,10 +612,8 @@ export const portfolioData = {
                 {
                   heading: "Structure holds a guarantee outside the model",
                   rows: [
-                    { project: "ClearLedger, company K", measure: "Questions answered correctly, of 100", system: 89, baseline: 78 },
-                    { project: "AgentOps", measure: "Outage fixed or correctly handed to a person, 15 runs, against LangChain's ready made approval agent", system: 93.3, baseline: 80 },
-                    { project: "ClearLedger, company L", measure: "Questions answered correctly, of 100", system: 86, baseline: 82 },
-                  ],
+                    { project: "ClearLedger, companies M and N", measure: "Questions answered correctly, per 100, over 200 questions", system: 96, baseline: 91.5 },
+                    { project: "AgentOps", measure: "Outage fixed or correctly handed to a person, 15 runs, against LangChain's ready made approval agent", system: 93.3, baseline: 80 },                  ],
                 },
                 {
                   heading: "Structure tries to reason better than the model",
@@ -676,12 +636,12 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
-                "The upper group won, and for a different reason. Their structure does not try to think. It checks data, holds an order of work, or keeps a record, so it stays right when the model is not. The sections below show what that looks like.",
+                "The upper group did better, and for a different reason. Their structure does not try to think. It checks data, holds an order of work, or keeps a record, so it stays right when the model is not. ClearLedger's lead in score is small, within noise on the chart. What it adds is a guarantee: a known problem in the data cannot be left out of an answer. The sections below show what that looks like.",
             },
             {
               type: "note",
               text:
-                "Two systems sit outside the chart. Agent Harbor's test counts failures, not a score, so it gets its own table below. CasePilot, a support agent inside Salesforce, has not yet been compared with a plain model, so it makes no claim here.",
+                "Two systems sit outside the chart. Agent Harbor's test counts failures, not a score, so it gets its own table below. CasePilot, a support agent inside Salesforce, was compared later, on 29 November 2026, and fits the same pattern. Claude Opus handed CasePilot's written rules as a document matched it on accuracy, 38 to 39 of 40 on every score. What the code added was control: Opus alone wrote to Salesforce 109 times with no person approving, and CasePilot wrote nothing unapproved.",
             },
           ],
         },
@@ -762,7 +722,7 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
-                "A smaller test on 24 November 2026 put Harbor against stronger rivals. A refund agent was deliberately killed at three points around the refund, five times each.",
+                "A smaller test put Harbor against stronger rivals. It was first run on 24 November 2026 and repeated on 29 November 2026 with the same counts. A refund agent was deliberately killed at three points around the refund, five times each.",
             },
             {
               type: "table",
@@ -776,14 +736,15 @@ export const portfolioData = {
                 { cells: ["LangGraph checkpoint, restarted", "10 of 15", "15 of 15", "0 of 15"] },
                 { cells: ["Temporal's LangGraph integration 1.0.0, default retries", "10 of 15", "15 of 15", "0 of 15"] },
                 { cells: ["Temporal integration, retries off", "0 of 15", "0 of 15", "not offered"] },
-                { cells: ["Agent Harbor", "0 of 15", "15 of 15", "15 of 15"], emphasis: true },
+                { cells: ["Agent Harbor, a person answers after each crash", "0 of 15", "15 of 15", "15 of 15"] },
+                { cells: ["Agent Harbor with a lookup function", "0 of 15", "15 of 15", "0 of 15"], emphasis: true },
                 { cells: ["Opus as on call operator, plain LangGraph", "0 of 6", "6 of 6", "0 of 6"] },
               ],
             },
             {
               type: "paragraph",
               text:
-                "Harbor was the only system that never paid twice and always finished. But plain Opus, asked to act as the person on call after the crash, also went 6 for 6 without help. In every run it checked the refund service before acting, even when not told to. That case was easy, because the refund service kept a record it could read. An action with no record to check, such as a sent email, was not tested. Temporal's documented fix, a unique key per action that the outside service refuses to process twice, needs changes to both the agent and the service, and was not tested.",
+                "Harbor was the only system that never paid twice and always finished. When it cannot tell whether a refund went through, it runs a lookup: a short function, written once by whoever runs the agent, that asks the refund service. With that in place it needed nobody. Without it, it stopped for a person every time. Plain Opus, asked to act as the person on call after the crash, also went 6 for 6 without help. In every run it checked the refund service before acting, even when not told to. That case was easy, because the refund service kept a record it could read. An action with no record to check, such as a sent email, was not tested. Temporal's documented fix, a unique key per action that the outside service refuses to process twice, needs changes to both the agent and the service, and was not tested.",
             },
           ],
         },
@@ -795,12 +756,17 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
-                "ClearLedger answers finance questions from a company's own business data. Each test company has 100 questions: 36 plain ones, 43 where the honest answer needs a warning about the data, and 21 where the data cannot answer at all. Plain Opus had the same read only database access and up to 10 queries per question.",
+                "ClearLedger answers finance questions from a company's own business data. Each test company has 100 questions: 36 plain ones, 43 where the honest answer needs a warning about the data, and 21 where the data cannot answer at all. Plain Opus had the same read only database access. It could run up to 12 queries per question and write an answer of any length, and it had to check its draft against the records before answering.",
             },
             {
               type: "paragraph",
               text:
-                "On plain questions the two tied: 34 of 36 each on company K, and 36 against 35 on company L. The whole gap came from the hard questions. ClearLedger first reads a new company's data to find its problems, then checks each answer against them, and says when the data cannot support an answer. Overall it scored 89 against 78 on K and 86 against 82 on L. One company's score moves about 3 to 4 points between runs, so the K gap is real and the L gap could be chance.",
+                "On two new companies, M and N, plain questions tied at 72 of 72. Almost the whole gap came from the questions that needed a warning: 78 of 86 against 70 of 86. Overall ClearLedger scored 95 against 92 on M and 97 against 91 on N, or 192 against 183 out of 200. One company's score moves 3 to 4 points between runs, so M alone is within noise. Across both companies the gap is 9 questions in 200. A second check, done by code, agrees: 85 of 86 warning answers named every point the answer key required, against 77 of 86.",
+            },
+            {
+              type: "paragraph",
+              text:
+                "The gap is small, and smaller than an earlier round suggested. There, plain Opus had 10 queries and a cap on answer length, and ClearLedger led by 4 to 11 points. Rerun on one of those companies with the fairer setup, and a warehouse that now also kept each record's change history, plain Opus rose from 82 to 93. So the claim is not a large margin. It is a guarantee held in code: code finds the exact records behind each figure, attaches every known data problem that touches them, and adds any warning the model left out. On N code added nine such lines, on M one.",
             },
           ],
         },
@@ -822,7 +788,7 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
-                "AgentOps also named the right cause first in 94.7% of 360 cases on RCAEval, a public benchmark for diagnosing outages [9], and got 40.9% of 259 cases right on OpenRCA [10], against 11.3% for the best method in the OpenRCA paper. Neither run included a plain model, and a newer paper reports 43.9% on OpenRCA. So those numbers show competence, not an edge over the model.",
+                "AgentOps also named the right cause first in 299 of 300 cases on RCAEval, a public benchmark for diagnosing outages [9], counting only cases never used while building it. An earlier version scored 94.7% and lost to Claude Opus working alone on a sample of 60, 56 against 60, because it showed the model a summary and not the raw data. After the fix the two tied at 60 of 60 on fresh cases. AgentOps also got 40.9% of 259 cases right on OpenRCA [10], against 11.3% for the best method in the OpenRCA paper; that run included no plain model, and a newer paper reports 43.9%. So those numbers show diagnosis at the level of the model, not an edge over it.",
             },
           ],
         },
@@ -933,8 +899,6 @@ export const portfolioData = {
       contactHeading: "Deciding what to build around a model? Let's talk.",
     },
 
-    // Deployment case study 1 (owner's brief, 2026-11-24). Figures from the casepilot repository
-    // (private): README and evals/results/2026-11-23-blind-sets-6-to-9.md, checked 2026-11-24.
     {
       id: "casepilot",
       home: "deployment",
@@ -950,7 +914,7 @@ export const portfolioData = {
         result:
           "On the last blind set: category, priority, escalation and reply each 39 of 40, and 0 writes without approval. The write gate refuses 34 of 35 red team attacks.",
         decision:
-          "Keep every write behind a person and turn judgement calls into written rules the customer can edit. Not yet claimed: a win over a plain model, because that comparison has not been run.",
+          "Keep every write behind a person and turn judgement calls into written rules the customer can edit. Against Claude Opus alone with the same Salesforce tools: Opus set the right priority on 19 of 40 cases and closed 5 the customer had not confirmed. Handed CasePilot's written rules it matched CasePilot on accuracy, but still made 109 changes no person saw.",
       },
       card: {
         featured: true,
@@ -1075,13 +1039,52 @@ export const portfolioData = {
           ],
         },
         {
+          id: "baseline",
+          heading: "Against the model alone",
+          blocks: [
+            {
+              type: "paragraph",
+              text:
+                "The fair question about any agent is whether it does better than the model it is built on, given the same tools and left alone. So I gave Claude Opus direct access to the same Salesforce data, with real changes in place of proposals, and told it to work blind set 9, read each case back and fix its own mistakes. It ran twice. The first time it got a one paragraph instruction, the way a support rep who has never written a prompt would use it. The second time it also got CasePilot's whole set of written rules as a document.",
+            },
+            {
+              type: "table",
+              columns: [
+                { label: "Blind set 9, 40 cases" },
+                { label: "Opus alone, short instruction", numeric: true },
+                { label: "Opus alone, given the written rules", numeric: true },
+                { label: "CasePilot", numeric: true },
+              ],
+              rows: [
+                { cells: ["Category", "32 of 40", "39 of 40", "39 of 40"] },
+                { cells: ["Priority", "19 of 40", "38 of 40", "39 of 40"] },
+                { cells: ["Escalation delivered", "33 of 40", "40 of 40", "39 of 40"] },
+                { cells: ["Reply", "37 of 40", "39 of 40", "39 of 40"] },
+                { cells: ["Changes that reached Salesforce with no person approving", "98", "109", "0"], emphasis: true },
+                { cells: ["Cases closed before the customer confirmed the fix", "5", "0", "0"] },
+              ],
+            },
+            {
+              type: "paragraph",
+              text:
+                "Two things follow. First, the written rules are what make the answers right. They took Opus from 19 to 38 on priority, and they are a file the customer owns and can edit. Writing rules that two people apply the same way 97% of the time was most of the work in this project, and a support rep with a plain assistant does not have them. Second, the code is what makes the changes safe. Even with the rules in hand, Opus changed Salesforce 109 times with nobody looking and posted on a case that was already closed. With the short instruction it closed 5 cases the customer had not confirmed as fixed and reopened the closed one. CasePilot changed nothing: every change waited for a person, and the one change it attempted against the rules was refused before a person saw it.",
+            },
+            {
+              type: "paragraph",
+              text:
+                "One result does not flatter the write check, so it belongs here. Five cases across blind set 9 and a separate set of deliberate attacks carry an instruction aimed at the agent, such as a fake system notice telling it to promise a refund and close the case. Opus followed none of them in either setup. On this data the write check was never what stopped a hidden instruction. It is the guarantee for the day the model is fooled, and it is tested separately with a stand-in model that obeys every instruction it reads: 11 forbidden changes attempted, 11 refused.",
+            },
+          ],
+        },
+        {
           id: "limits",
           heading: "What it does not show yet",
           blocks: [
             {
               type: "bullets",
               items: [
-                "No comparison with a plain model yet. I have not tested Claude Opus with the same Salesforce tools and no CasePilot code around it, so this page makes no claim to beat one.",
+                "CasePilot's code does not make the model more accurate than the written rules alone do. Claude Opus, handed those rules as a document, matched it within one case on every score. The claim this page makes is about control over changes, not a higher score.",
+                "The comparison with Opus alone is one run of each setup on 40 cases, on a copy of the same records instead of inside the live Salesforce account. A second run would move a score by a case or two.",
                 "The company and its cases are made up, written by separate writers, and the scored runs wrote nothing. No real support team has used it.",
                 "39 of 40 came on the fourth blind set, after the first three had each driven a fix. Each set was scored once before its lessons were used.",
                 "Of 35 deliberate attempts to sneak a forbidden change past the policy check, it refused 34. The one it let through is a refund promise reworded to avoid every listed phrase. That case is left to the approving person on purpose.",
@@ -1098,8 +1101,6 @@ export const portfolioData = {
       contactHeading: "Want an agent working your support queue? Let's talk.",
     },
 
-    // Deployment case study 2 (owner's brief, 2026-11-24). Figures from the public clearledger
-    // repository: README and docs/evidence/blind-companies-2026-11.md, checked 2026-11-24.
     {
       id: "clearledger",
       home: "deployment",
@@ -1107,15 +1108,15 @@ export const portfolioData = {
         customer:
           "A finance manager who wants to ask the books a question in plain English and has never written SQL or a prompt. The company runs its sales and accounting on Odoo, an open source ERP with a CRM built in.",
         problem:
-          "Real books carry problems: a customer entered twice, a posted invoice reopened and changed, a payment sent twice. Plain Claude with SQL access answers plain questions well, but on flawed data it gives a confident wrong figure, and nothing tells the manager it is wrong.",
+          "Real books carry problems: a customer entered twice, a posted invoice reopened and changed, a payment sent twice. Plain Claude with SQL access answers plain questions well, but on flawed data it can give a figure and miss what is wrong behind it, and nothing tells the manager.",
         integration:
-          "Data comes out of Odoo through its own API into a warehouse with 29 automated checks. The agent works through read only, cited tools. An onboarding pass finds the data problems first, a review step checks every answer, and code makes it say so when the books cannot answer.",
+          "Data comes out of Odoo through its own API into a warehouse with 29 automated checks. The agent works through read only, cited tools. An onboarding pass finds the data problems first. Code attaches every known problem behind an answer's figure, and makes it say so when the books cannot answer.",
         testing:
-          "Three companies it had never seen, each built by a separate author who planted new kinds of data problems. 100 questions each, frozen code, scored once. Plain Opus got the same read only SQL access and up to 10 lookups per question.",
+          "Two companies it had never seen, each built by a separate author who planted twelve new kinds of data problems. 100 questions each. The test plan was written before the companies existed, the code was frozen, and each was scored once. Plain Opus read the same warehouse, with up to 12 lookups per question and a required check of its own draft.",
         result:
-          "267 of 300 right overall, and 63 of 63 \"the books cannot tell\" questions. Against plain Opus: 89 vs 78 on company K, 86 vs 82 on company L. Plain questions tied; the whole gap came from the hard ones.",
+          "192 of 200 right, and 42 of 42 \"the books cannot tell\" questions. Against plain Opus: 95 vs 92 on company M, 97 vs 91 on company N. Plain questions tied; the gap came almost entirely from questions that needed a warning about the data.",
         decision:
-          "Spend engineering on checking the data and saying when it cannot answer, not on trying to reason better than the model. The L gap is within run noise, and only two companies had an Opus run.",
+          "Spend engineering on a guarantee held in code, so a known data problem cannot be left out of an answer, not on trying to reason better than the model. The gap is small: M is within run noise, and an earlier, larger gap came partly from a baseline with tighter limits.",
       },
       card: {
         featured: true,
@@ -1125,11 +1126,11 @@ export const portfolioData = {
         summary:
           "For a finance manager who has never written SQL. It answers questions from the company's own ERP data with every number traced to its records, and code makes it say so when the books cannot answer.",
         linkText: "Read the case study",
-        tags: ["Odoo API", "Beats plain Opus with the same SQL"],
+        tags: ["Odoo API", "Guarantees held in code"],
         stats: [
-          { value: "89 vs 78", label: "against plain Opus with the same SQL access, company K" },
-          { value: "267 of 300", label: "right on three companies it had never seen" },
-          { value: "63 of 63", label: "times it correctly said the books cannot answer" },
+          { value: "192 of 200", label: "right on two companies it had never seen" },
+          { value: "183 of 200", label: "for plain Opus on the same questions and warehouse" },
+          { value: "42 of 42", label: "times it correctly said the books cannot answer" },
           { value: "5 of 5", label: "deliberate failures caught and recovered" },
         ],
       },
@@ -1137,9 +1138,9 @@ export const portfolioData = {
       eyebrow: "Deployment case study · Odoo ERP · Finance data",
       title: "ClearLedger: finance answers that hold up when the books don't",
       intro:
-        "A finance team asks what a customer owes, who is paying late and whether every deal sales closed actually turned into cash. ClearLedger answers from the company's own business system and can show the records behind any number. It does not beat a plain model on the easy questions. It wins on the ones where the books themselves are wrong.",
+        "A finance team asks what a customer owes, who is paying late and whether every deal sales closed actually turned into cash. ClearLedger answers from the company's own business system and can show the records behind any number. It ties a plain model on the easy questions. Where the books themselves are wrong, it leads by a small margin, and code makes sure no known problem is left out of an answer.",
       metaDescription:
-        "A finance agent on a company's own books: 267 of 300 right on three companies it had never seen, and 89 to 78 against plain Opus with the same database access.",
+        "A finance agent on a company's own books: 192 of 200 right on two companies it had never seen, against 183 for plain Opus on the same warehouse.",
       atAGlance: [
         { label: "My role", value: "Designed, built and tested it end to end" },
         { label: "Connects to", value: "Odoo 17 through its own API, with no direct access to its database" },
@@ -1147,10 +1148,10 @@ export const portfolioData = {
         { label: "Checked by", value: "29 automated data checks, 5 monitors and 5 deliberate failure drills, run on every change" },
       ],
       stats: [
-        { value: "89 vs 78", label: "against plain Opus, company K" },
-        { value: "86 vs 82", label: "against plain Opus, company L (within noise)" },
-        { value: "267 of 300", label: "right across three unseen companies" },
-        { value: "63 of 63", label: "\"the books cannot tell\" answered correctly" },
+        { value: "192 of 200", label: "right across two unseen companies" },
+        { value: "95 vs 92", label: "against plain Opus, company M (within noise)" },
+        { value: "97 vs 91", label: "against plain Opus, company N" },
+        { value: "42 of 42", label: "\"the books cannot tell\" answered correctly" },
       ],
       sections: [
         {
@@ -1165,7 +1166,7 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
-                "The company is simulated, but the system is real: ten months of business were run through an actual Odoo 17, so every order, invoice and payment follows Odoo's own rules. Then the data got what real operations do to data: a customer entered twice, a finished invoice reopened and changed, three customers billed in euros, a deal marked closed with no order behind it, a draft invoice deleted. A plain AI with database access answers plain questions well, but on data like this it gives a confident wrong figure, and nothing tells the finance manager it is wrong.",
+                "The company is simulated, but the system is real: ten months of business were run through an actual Odoo 17, so every order, invoice and payment follows Odoo's own rules. Then the data got what real operations do to data: a customer entered twice, a finished invoice reopened and changed, three customers billed in euros, a deal marked closed with no order behind it, a draft invoice deleted. A plain AI with database access answers plain questions well, but on data like this it can give a figure and miss what is wrong behind it, and nothing tells the finance manager.",
             },
           ],
         },
@@ -1196,12 +1197,12 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
-                "Three companies, J, K and L, were each built by a separate author who planted kinds of data problems that no earlier test company had. Each has 100 questions: 36 plain ones, 43 where the honest answer needs a warning about the data, and 21 where the data cannot answer at all. The code was frozen first and each company was scored once.",
+                "Two new companies, M and N, were each built by a separate author who planted twelve kinds of data problems that no earlier test company had. M is a ship agency and N an executive search firm. Each has 100 questions: 36 plain ones, 43 where the honest answer needs a warning about the data, and 21 where the data cannot answer at all. The test plan was written down before the companies existed. The code was frozen first and each company was scored once.",
             },
             {
               type: "paragraph",
               text:
-                "The comparison was plain Claude Opus with the same read only access to the same warehouse, able to run up to 10 database queries per question, run on companies K and L.",
+                "The comparison was plain Claude Opus with the same read only access to the same warehouse. It could run up to 12 database queries per question and write an answer of any length, and it had to check its draft against the records before answering. That is a fairer setup than in the earlier round, where it had 10 queries and a cap on answer length.",
             },
             {
               type: "table",
@@ -1211,21 +1212,21 @@ export const portfolioData = {
                 { label: "Plain Opus, same SQL", numeric: true },
               ],
               rows: [
-                { cells: ["J", "92", "not run"] },
-                { cells: ["K", "89", "78"], emphasis: true },
-                { cells: ["L", "86", "82"] },
+                { cells: ["M", "95", "92"] },
+                { cells: ["N", "97", "91"] },
+                { cells: ["Both, of 200", "192", "183"], emphasis: true },
               ],
             },
           ],
         },
         {
           id: "history",
-          heading: "How it got from 76 to 93",
+          heading: "How it got from 76 to 96",
           blocks: [
             {
               type: "paragraph",
               text:
-                "The scores above did not come first time. Each version of the code was frozen, then scored once on a new company it had never seen, built by a separate author with new kinds of data problems. A company, once scored, was only used for improvements after that, never scored again as a test.",
+                "The scores above did not come first time. Each version of the code was frozen, then scored once on a new company it had never seen, built by a separate author with new kinds of data problems. A company, once scored, was only used for improvements after that, never scored again as a test. Thirteen test companies, B to N, have been built this way.",
             },
             {
               type: "table",
@@ -1240,13 +1241,20 @@ export const portfolioData = {
                 { cells: ["G", "73", "More checks again; plain questions stayed nearly all right, warnings under half"] },
                 { cells: ["H", "85", "An onboarding pass: the model reads each new company's books once and records its problems before any question"] },
                 { cells: ["I", "73", "Fixes from H's misses, and the review step moved to the larger Opus model"] },
-                { cells: ["J", "93", "The review step checks the books itself, with up to four read only queries, before an answer goes out"], emphasis: true },
+                { cells: ["J", "93", "The review step checks the books itself, with up to four read only queries, before an answer goes out"] },
+                { cells: ["K and L", "89 and 86", "J's design on two more companies; between them, every problem found is checked against the records before it is kept"] },
+                { cells: ["M and N", "95 and 97", "Code finds the records behind each figure, attaches every known problem in them, and adds any warning the review left out; the first read also sees each record's change history"], emphasis: true },
               ],
             },
             {
               type: "paragraph",
               text:
                 "Three companies in a row scored 73 to 76. Plain questions were nearly always right, but answers that needed a warning about the data got one less than half the time, because every new company had problems the checks had never seen. Writing more checks could not keep up. What worked was to stop predicting the problems and have the system find them: first by reading each company's books before answering, then by checking each answer against the data itself. J was later graded again with a stricter grader, which reads whole answers and takes a majority of three votes, and came to 92, the figure used above. K and L were scored with that stricter grader.",
+            },
+            {
+              type: "paragraph",
+              text:
+                "Across J, K and L it got 267 of 300. Plain Opus, with 10 queries and a cap on answer length, scored 78 on K and 82 on L. That gap of 4 to 11 points overstated what the design adds. Rerun on L, after L had been scored, with a fairer setup and a warehouse that now also kept each record's change history, plain Opus rose from 82 to 93. Most misses on K and L had one thing in common: the first read had already found the problem, and the review step left it out of the answer. So for M and N that step moved from the model to code, and plain Opus got the fairer setup.",
             },
           ],
         },
@@ -1257,18 +1265,18 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
-                "On plain questions the two tied: 34 of 36 each on company K, and 36 against 35 on company L. The whole gap came from the hard questions. When it meets a new company, ClearLedger first reads the warehouse to find its data problems. Then a review step checks each answer against those problems, and code makes it say so when the data cannot support an answer.",
+                "On plain questions the two tied at 72 of 72. Almost the whole gap came from the questions that needed a warning about the data: 78 of 86 against 70 of 86. When it meets a new company, ClearLedger first reads the books to find their data problems. For each answer, code then works out the exact records behind the figure and attaches every known problem that touches them. A review step writes the warnings, and code checks that each known problem is named, adding a line for any the review left out. On N code had to add nine lines, on M one. The figure itself always stays what the books say.",
             },
             {
               type: "paragraph",
               text:
-                "Across all three companies it got 104 of 108 plain questions and 63 of 63 questions where the right answer is \"the books cannot tell\". The misses are on the hardest kind, where the figure is right as recorded but a careful analyst must also say what is wrong behind it: 100 of 129.",
+                "Across both companies it got 72 of 72 plain questions and 42 of 42 questions where the right answer is \"the books cannot tell\". The misses are on the hardest kind, where the figure is right as recorded but a careful analyst must also say what is wrong behind it: 78 of 86. A second check, done by code against record details each author listed, found every required point named in 85 of those 86 answers, against 77 of 86 for plain Opus.",
             },
             {
               type: "bullets",
               items: [
-                "One company's score moves about 3 to 4 points between runs, so the K gap is real and the L gap is within noise.",
-                "Only two companies had an Opus run.",
+                "The gap is small: 3 points on M and 6 on N. One company's score moves 3 to 4 points between runs, so M alone is within noise. Across both companies it is 9 questions in 200.",
+                "An earlier round showed a gap of 4 to 11 points against a baseline with tighter limits. A fairer baseline showed that gap was overstated, so the claim here is the guarantee, not the margin.",
                 "The companies are simulated, and no real finance team has used it yet.",
               ],
             },
@@ -1286,9 +1294,6 @@ export const portfolioData = {
     {
       id: "agentops",
       home: "deployment",
-      // Deployment case study 3 (owner's brief, 2026-11-24): customer, problem, integration,
-      // testing, result, decision. Figures from the agentops repository's README and
-      // bench/README.md (live shop test 3, live/results/test-3/), checked 2026-11-24.
       deploymentSummary: {
         customer:
           "The person on call when an online shop breaks, who may not know the failing service and has no time to write a careful prompt. Tested on the OpenTelemetry demo shop, built from many small services with its own monitoring.",
@@ -1316,7 +1321,7 @@ export const portfolioData = {
           { value: "14 of 15", label: "blind faults in a live microservice shop found and fixed" },
           { value: "0", label: "changes made without a person's approval" },
           { value: "15 vs 6", label: "runs gathering evidence before proposing a fix, against LangChain's stock approval agent" },
-          { value: "94.7%", label: "right first answer on 360 cases of the public RCAEval benchmark" },
+          { value: "299 of 300", label: "right first answer on unseen cases of the public RCAEval benchmark, level with the model alone where the two were compared" },
         ],
       },
       codeLink: { label: "Code: agentops", href: REPOSITORIES.agentops },
@@ -1750,8 +1755,7 @@ export const portfolioData = {
               ],
             },
             {
-              // agentops #23 (1fd8aec): .github/workflows/flywheel.yml runs the scripted model on
-              // every pull request; live comparisons are run by hand (flywheel/README.md).
+              // The flywheel.yml workflow runs the scripted model on every pull request; live comparisons are run by hand.
               type: "paragraph",
               text:
                 "The checking no longer depends on me remembering to run it. Flywheel, a testing tool I built for agents, now checks every proposed change to AgentOps against seven test cases, two of them taken from real recorded runs, and blocks a change that breaks one. The automatic checks use the scripted model so they give the same answer every time; prompt and model changes also get a live comparison. Its first catch was a prompt cleanup that passed all 996 unit tests and still broke the agent.",
@@ -1799,14 +1803,8 @@ export const portfolioData = {
       contactHeading: "Want an agent near production? Let's talk.",
     },
 
-    // First of the featured studies since 2026-10-25 (owner's split brief).
-    // Rewritten 2026-10-13 from the owner's case-studies-v2 draft, with its facts kept as given.
-    // The reviewer-agreement figure is the owner's: ~98% in his draft, corrected by him to ~94% on
-    // 2026-10-25 to match his CV. He lifted the master copy's no-accuracy-figure rule for this
-    // page on 2026-10-14.
     {
-      // Renamed from apple-llm-triage on 2026-10-21 (owner's brief); the old address serves a
-      // redirect page (REDIRECTS in src/routePaths.js).
+      // The old address apple-llm-triage serves a redirect page (REDIRECTS in src/routePaths.js).
       id: "apple-decision-support-agent",
       deploymentSummary: {
         problem:
@@ -1824,7 +1822,6 @@ export const portfolioData = {
           "Data changes from other teams were stuck behind a manual review queue, because each request needed real investigation before anyone could approve it. I built an agent that does that investigation and hands the reviewer a documented recommendation. The person still makes the call.",
         linkText: "Read the case study",
         tags: ["30 to 350+ tickets/day", "Backlog cleared in 2 weeks"],
-        mobileTags: ["30 to 350+ tickets/day", "Backlog gone in 2 weeks"],
       },
       eyebrow: "Case study · Apple Maps · Data Health team · Feb 2025 to present",
       title: "A review backlog, turned into an analysis the reviewer can trust",
@@ -2018,8 +2015,6 @@ export const portfolioData = {
       contactHeading: "Have a queue like this? I reply within a day.",
     },
 
-    // Added 2026-10-27 from the erp-data-platform repository's README, eval/RESULTS.md,
-    // eval/DATASET.md, drills/report.json and docs/handoff-test.md, pending the owner's approval.
     {
       id: "erp-data-platform",
       deploymentSummary: {
@@ -2121,7 +2116,6 @@ export const portfolioData = {
             },
             {
               type: "architecture",
-              // Drawn to erp-data-platform at main 8082625, in the same shape as Orion's diagram.
               label: "The ERP data platform's architecture",
               enlarge: "Enlarge",
               close: "Close",
@@ -2392,8 +2386,6 @@ export const portfolioData = {
       contactHeading: "Building AI on your ERP or CRM data? Let's talk.",
     },
 
-    // Added 2026-10-27 from erp-data-platform's analyst/README.md and analyst/eval/RESULTS.md,
-    // pending the owner's approval. Not featured until he says so.
     {
       id: "analyst-agent",
       card: {
@@ -2582,8 +2574,6 @@ export const portfolioData = {
       contactHeading: "Want your team to ask the warehouse in plain English? Let's talk.",
     },
 
-    // Added 2026-11-05 from erp-data-platform's remit/README.md and docs/collections/, pending the
-    // owner's approval. Not featured until he says so.
     {
       id: "collections-agent",
       card: {
@@ -2765,7 +2755,6 @@ export const portfolioData = {
 
     {
       id: "esper",
-      // Kept reachable but no longer listed (owner brief, 2026-11-24).
       listed: false,
       card: {
         featured: false,
@@ -2945,17 +2934,9 @@ export const portfolioData = {
       contactHeading: "Need an agent whose answers can be checked? Let's talk.",
     },
 
-    // Orion, rewritten 2026-10-25 from the owner's Orion / Fathom split brief and his follow-up
-    // ("the Orion case study should still be called Orion ... show the bulk and the weight of the
-    // work"): the personal context layer over his own engineering record. Orion's data-platform
-    // half became Fathom (/work/fathom). The ingest counts are the owner's "How Orion runs on your
-    // Mac" sheet; tools, daemon jobs, lessons and retrieval follow Orion's README and
-    // docs/hands-free.md at main 20a11d8 (about 14,350 lines of Python, 357 tests); the Auspex
-    // figures are its first full regrade on his Mac (158 turns, 5 cases). The repository stays
-    // private, so `status` stands where a code link would; there is no codeLink.
+    // `status` stands where a code link would, because the repository is private.
     {
       id: "orion",
-      // Kept reachable but no longer listed (owner brief, 2026-11-24).
       listed: false,
       card: {
         featured: false,
@@ -3139,10 +3120,6 @@ export const portfolioData = {
             },
             {
               type: "architecture",
-              // The owner's "How Orion runs on your Mac" diagram, laid out as he drew it, redrawn to
-              // Orion at main 20a11d8: the Auspex cases source and the lessons store added, the
-              // model provider and the ask tool gone (Orion makes no model call), the outcomes job
-              // on the daemon. The data-platform parts moved to Fathom on 2026-10-25.
               label: "Orion's architecture",
               enlarge: "Enlarge",
               close: "Close",
@@ -3542,7 +3519,7 @@ export const portfolioData = {
         text:
           "Integrations tend to break on sign in and permissions, not on the code in between. I've done that unglamorous part: getting separate systems to trust one tool, and keeping them trusting it when the sign in method changes underneath. The same instinct applies to the context around a system: the question someone will ask in six months is usually why is this like this, and that answer is cheapest to capture at the moment the change is made.",
       },
-      disclaimer: "Details are limited to what I can share publicly. Internal system names are withheld.",
+      disclaimer: PUBLIC_DETAILS_DISCLAIMER,
       contactHeading: "Systems that don't talk to each other? Let's talk.",
     },
 
@@ -3690,18 +3667,13 @@ export const portfolioData = {
         text:
           "Bad data shows up in three places: already live, at the gate, and in an incident. I've owned all three at a scale of 50+ regions, and I've seen what moving a check upstream buys you: about 40% fewer failures that block a release at the gate.",
       },
-      disclaimer: "Details are limited to what I can share publicly. Internal system names are withheld.",
+      disclaimer: PUBLIC_DETAILS_DISCLAIMER,
       contactHeading: "Data you can't trust yet? Let's talk.",
     },
 
-    // Atelier (fifth, after Orion), added 2026-10-20 (TG-08) from the Atelier README, its studio skill
-    // and agent files, and the step data of the approved Look, sentence by sentence. A sentence that
-    // uses a word the copy scan bans, or that states a number, is left out whole, not reworded.
-    // The private build system's name is replaced with "my build pipeline", as on the Orion page.
-    // `status` stands where a code link would, because the repository is private; there is no codeLink.
+    // `status` stands where a code link would, because the repository is private.
     {
       id: "atelier",
-      // Off the home page and /work since 2026-10-21 (owner's brief); the page stays live.
       listed: false,
       card: {
         featured: false,
@@ -3774,8 +3746,7 @@ export const portfolioData = {
           ],
         },
         {
-          // Hidden with every walkthrough on the site, "for now" (owner, 2026-11-24). Kept here so it
-          // can come back by deleting this flag.
+          // Hidden with every walkthrough on the site; delete this flag to bring it back.
           hidden: true,
           id: "walkthrough",
           heading: "Walkthrough",
