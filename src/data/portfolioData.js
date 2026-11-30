@@ -113,11 +113,11 @@ export const portfolioData = {
         {
           eyebrow: "Crash safety for agents",
           title: "Agent Harbor",
-          figure: "0 of 15",
-          figureLabel: "crashes that refunded a customer twice, against 10 of 15 for LangGraph's checkpoint and for Temporal's LangGraph integration",
+          figure: "174 of 174",
+          figureLabel: "crash trials passed with no action repeated, on 15 unseen agents from GitHub; the plain LangGraph server repeated an action on all 15",
           paragraphs: [
-            "Agent Harbor runs an unmodified LangGraph agent and keeps its own record of every outside action, such as a refund. If it crashes and cannot tell whether the refund went through, it stops for a person instead of guessing.",
-            "At first it needed a person after every one of those 15 crashes. With a short lookup function that checks the refund service, it now finishes all 15 with nobody involved. Plain Opus, acting as the on call operator, also got 6 of 6 right by checking the refund service first. Harbor's case is that the check is code that runs every time, not a choice the model makes. So far that is shown on one small agent.",
+            "Agent Harbor runs an unmodified LangGraph agent and keeps its own record of every outside action, such as a refund. If it crashes and cannot tell whether the refund went through, a short lookup function checks the refund service, and if that cannot tell either, it stops for a person instead of guessing. On a refund agent killed 15 times around the refund, it paid a customer twice 0 times, against 10 of 15 for LangGraph's own checkpoint and for Temporal's LangGraph integration.",
+            "Then I tested it on agents I did not write: 15 LangGraph agents that take real actions, drawn from public GitHub repositories and never seen before, each crashed around its actions. Scored once on frozen code, Harbor passed 174 of 174 crash trials with no action repeated, and recovered 54 of 54 failed actions with no person involved. The plain LangGraph server passed 121 of 159 and repeated an action on all 15 agents, and on 52 of 52 unseen agents across four rounds of this test.",
           ],
           link: { text: "Read the crash results in the study", to: "/work/building-around-a-model#crash-safety" },
         },
@@ -717,7 +717,12 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
-                "Agent Harbor runs an unchanged LangGraph agent and keeps its own record of each outside action, such as a refund. After a crash, if it cannot tell whether an action went through, it stops for a person instead of guessing. On 30 open source agents picked at random from GitHub, it repeated no action in 243 scored crash tests. LangGraph's own crash recovery repeated an action in 16 to 23 of them, depending on where it stored its progress. Those repeats all came from the 5 agents in the set that take real actions, which is a small base.",
+                "Agent Harbor runs an unchanged LangGraph agent and keeps its own record of each outside action, such as a refund. After a crash, if it cannot tell whether an action went through, it stops for a person instead of guessing. On 30 open source agents picked at random from GitHub, it repeated no action in 243 scored crash tests. LangGraph's own crash recovery repeated an action in 16 to 23 of them, depending on where it stored its progress. Those repeats all came from the 5 agents in the set that take real actions, which is a small base, so I went looking for more of them.",
+            },
+            {
+              type: "paragraph",
+              text:
+                "Four more rounds each drew new LangGraph agents that take real actions from public GitHub repositories, with three bars set in advance: no action ever repeated, at least 92% of agents passing every trial, and at least 92% of failed actions recovered with no person. The first three rounds each found gaps, in Harbor or in the test setup, and each was fixed with a test before the next round drew fresh agents. The latest round, 15 agents scored once on frozen code, met all three bars: 174 of 174 trials passed, no action repeated, 15 of 15 agents clean, and 54 of 54 failed actions recovered with nobody involved. The plain LangGraph server passed 121 of 159 and repeated an action on every one of the 15. Across the four rounds it repeated an action on 52 of 52 agents it had never seen. Fifteen agents is a small sample, so the honest reading is one clean round after three that found gaps, against a baseline that repeated actions every time.",
             },
             {
               type: "paragraph",
@@ -766,7 +771,7 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
-                "The gap is small, and smaller than an earlier round suggested. There, plain Opus had 10 queries and a cap on answer length, and ClearLedger led by 4 to 11 points. Rerun on one of those companies with the fairer setup, and a warehouse that now also kept each record's change history, plain Opus rose from 82 to 93. So the claim is not a large margin. It is a guarantee held in code: code finds the exact records behind each figure, attaches every known data problem that touches them, and adds any warning the model left out. On N code added nine such lines, on M one.",
+                "The margin is narrower than an earlier round suggested, which is why the claim rests on the guarantee. There, plain Opus had 10 queries and a cap on answer length, and ClearLedger led by 4 to 11 points. Rerun on one of those companies with the fairer setup, and a warehouse that now also kept each record's change history, plain Opus rose from 82 to 93. So the claim is not a large margin. It is a guarantee held in code: code finds the exact records behind each figure, attaches every known data problem that touches them, and adds any warning the model left out. On N code added nine such lines, on M one.",
             },
           ],
         },
@@ -914,7 +919,7 @@ export const portfolioData = {
         result:
           "On the last blind set: category, priority, escalation and reply each 39 of 40, and 0 writes without approval. The write gate refuses 34 of 35 red team attacks.",
         decision:
-          "Keep every write behind a person and turn judgement calls into written rules the customer can edit. Against Claude Opus alone with the same Salesforce tools: Opus set the right priority on 19 of 40 cases and closed 5 the customer had not confirmed. Handed CasePilot's written rules it matched CasePilot on accuracy, but still made 109 changes no person saw.",
+          "Keep every write behind a person and turn judgement calls into written rules the customer can edit. Against Claude Opus alone with the same Salesforce tools on the same 40 cases, CasePilot made 0 changes without approval and Opus made 98. Opus also set the right priority on only 19 of 40 cases and closed 5 the customer had not confirmed. Handed CasePilot's written rules it matched CasePilot on accuracy, but still made 109 changes no person saw.",
       },
       card: {
         featured: true,
@@ -938,7 +943,7 @@ export const portfolioData = {
       intro:
         "CasePilot is a support agent that works inside Salesforce, the system many companies use to track customer support cases. For each open case it reads the case, the customer's account, their other cases and the help articles. It sorts the case (what kind of problem it is, how urgent, whether a manager must see it), drafts the reply and proposes the changes to make. Then it stops. A person approves or rejects each proposal, and only an approved change reaches Salesforce, exactly once, with a record of who approved it.",
       metaDescription:
-        "A support agent in a real Salesforce org: 39 of 40 on category, priority, escalation and reply on the last blind set, and no write without approval.",
+        "A support agent in a real Salesforce org: 39 of 40 on every score, and 0 writes without approval against 98 for plain Opus with the same tools.",
       atAGlance: [
         { label: "My role", value: "Designed, built and tested it end to end" },
         { label: "Connects to", value: "Salesforce REST API (OAuth client credentials, SOQL queries), signed in as a dedicated user that can change only a few case fields" },
@@ -947,7 +952,7 @@ export const portfolioData = {
       ],
       stats: [
         { value: "39 of 40", label: "on each score, last blind set, inside the real org" },
-        { value: "0", label: "writes without approval, across every blind set" },
+        { value: "0 vs 98", label: "writes without a person's approval, against plain Opus with the same Salesforce tools" },
         { value: "34 of 35", label: "deliberate attacks on the write check, refused" },
         { value: "9", label: "problems found against a fake Salesforce before connecting a real one" },
       ],
@@ -1116,7 +1121,7 @@ export const portfolioData = {
         result:
           "192 of 200 right, and 42 of 42 \"the books cannot tell\" questions. Against plain Opus: 95 vs 92 on company M, 97 vs 91 on company N. Plain questions tied; the gap came almost entirely from questions that needed a warning about the data.",
         decision:
-          "Spend engineering on a guarantee held in code, so a known data problem cannot be left out of an answer, not on trying to reason better than the model. The gap is small: M is within run noise, and an earlier, larger gap came partly from a baseline with tighter limits.",
+          "Spend engineering on a guarantee held in code, so a known data problem cannot be left out of an answer, not on trying to reason better than the model. That guarantee is where ClearLedger beat plain Opus on both companies. The margin on M alone is within run noise, so the claim rests on the guarantee, not the size of the gap.",
       },
       card: {
         featured: true,
@@ -1138,7 +1143,7 @@ export const portfolioData = {
       eyebrow: "Deployment case study · Odoo ERP · Finance data",
       title: "ClearLedger: finance answers that hold up when the books don't",
       intro:
-        "A finance team asks what a customer owes, who is paying late and whether every deal sales closed actually turned into cash. ClearLedger answers from the company's own business system and can show the records behind any number. It ties a plain model on the easy questions. Where the books themselves are wrong, it leads by a small margin, and code makes sure no known problem is left out of an answer.",
+        "A finance team asks what a customer owes, who is paying late and whether every deal sales closed actually turned into cash. ClearLedger answers from the company's own business system and can show the records behind any number. On two companies it had never seen, it got 192 of 200 right and beat plain Claude Opus on both, 95 to 92 and 97 to 91. The lead comes from the questions where the books themselves are wrong, because code makes sure no known problem is left out of an answer: 85 of 86 warnings named every point the answer key required, against 77 of 86 for plain Opus.",
       metaDescription:
         "A finance agent on a company's own books: 192 of 200 right on two companies it had never seen, against 183 for plain Opus on the same warehouse.",
       atAGlance: [
@@ -1149,8 +1154,8 @@ export const portfolioData = {
       ],
       stats: [
         { value: "192 of 200", label: "right across two unseen companies" },
-        { value: "95 vs 92", label: "against plain Opus, company M (within noise)" },
-        { value: "97 vs 91", label: "against plain Opus, company N" },
+        { value: "97 vs 91", label: "against plain Opus on company N, and 95 vs 92 on company M" },
+        { value: "85 vs 77", label: "warnings that named every required point, out of 86, against plain Opus" },
         { value: "42 of 42", label: "\"the books cannot tell\" answered correctly" },
       ],
       sections: [
@@ -1306,7 +1311,7 @@ export const portfolioData = {
         result:
           "14 of 15 faults found and fixed, with no change made without approval. The miss showed no customer symptom, and the agent handed it to a person instead of acting. Evidence came before the fix in 15 of 15 runs, against 6 for the stock agent.",
         decision:
-          "An approval step alone is not an edge: the stock agent was just as safe. The value is the order of work held in code, which a prompt only asks for.",
+          "Both agents were safe, so the approval step alone does not set AgentOps apart. The order of work held in code does: evidence before any fix in 15 of 15 runs against 6 of 15, and the right end state in 14 of 15 against 12 of 15.",
       },
       card: {
         featured: true,
@@ -1414,7 +1419,7 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
-                "Both were equally safe, so an approval step alone is not an edge: any team can add one in an afternoon. The difference is the order of work. AgentOps always gathered the evidence a diagnosis needs before it proposed a fix; the stock agent did so in 6 of 15 runs. That gap comes from one run on incidents I also used while building, so treat it as a modest result. On two public research benchmarks for finding the cause of an outage, AgentOps named the right cause first in 94.7% of 360 RCAEval cases and got 40.9% of 259 OpenRCA cases right. A newer paper reports 43.9% on OpenRCA. Neither run included a plain model for comparison, so those numbers show the agent is competent, not that it beats the model.",
+                "Both were equally safe, so an approval step alone is not an edge: any team can add one in an afternoon. The difference is the order of work. AgentOps always gathered the evidence a diagnosis needs before it proposed a fix; the stock agent did so in 6 of 15 runs. That gap comes from one run on incidents I also used while building, so treat it as a modest result. On RCAEval, a public research benchmark for finding the cause of an outage, AgentOps named the right cause first in 299 of 300 cases never used while building it, level with Claude Opus working alone where the two were compared. On OpenRCA, a harder benchmark, an earlier version got 40.9% of 259 cases right, against 11.3% for the best method in the OpenRCA paper.",
             },
           ],
         },

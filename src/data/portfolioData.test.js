@@ -77,8 +77,8 @@ const pinnedCaseStudyStats = {
   // 2026-11-24 (owner's brief): the study and the two new deployments; AgentOps drops its
   // cost stat for the live shop result.
   "building-around-a-model": ["0 of 4", "192 vs 183", "9 vs 10", "0 vs 10"],
-  "casepilot": ["39 of 40", "0", "34 of 35", "9"],
-  "clearledger": ["192 of 200", "95 vs 92", "97 vs 91", "42 of 42"],
+  "casepilot": ["39 of 40", "0 vs 98", "34 of 35", "9"],
+  "clearledger": ["192 of 200", "97 vs 91", "85 vs 77", "42 of 42"],
   agentops: ["24 of 24", "3 of 24", "23 of 24", "14 of 15"],
   esper: ["79%", "0%", "11 of 11"],
   "apple-decision-support-agent": ["30 to 350+", "2 weeks", "Zero", "~94%"],
@@ -149,7 +149,7 @@ const INTEGRATION_CROSS_REFERENCE =
 // copy) and R155, amended where R154/R155 give an exact new string.
 // Regenerated 2026-10-21 for the owner's redesign brief (glosses cut, Apple infrastructure names
 // generalized, Tannhauser Gate added); earlier entries were copied from the mockups and R154/R155.
-// Regenerated 2026-11-25 from the data after the owner's readability pass (plain words, terms
+// Regenerated 2026-11-30 from the data after the owner's latest results update; earlier, 2026-11-25, after the readability pass (plain words, terms
 // defined, no hyphens or dashes, the private delivery pipeline comparison removed).
 const pinnedCaseStudyNarratives = {
   "building-around-a-model": {
@@ -207,7 +207,7 @@ const pinnedCaseStudyNarratives = {
   "clearledger": {
     "eyebrow": "Deployment case study · Odoo ERP · Finance data",
     "title": "ClearLedger: finance answers that hold up when the books don't",
-    "lead": "A finance team asks what a customer owes, who is paying late and whether every deal sales closed actually turned into cash. ClearLedger answers from the company's own business system and can show the records behind any number. It ties a plain model on the easy questions. Where the books themselves are wrong, it leads by a small margin, and code makes sure no known problem is left out of an answer.",
+    "lead": "A finance team asks what a customer owes, who is paying late and whether every deal sales closed actually turned into cash. ClearLedger answers from the company's own business system and can show the records behind any number. On two companies it had never seen, it got 192 of 200 right and beat plain Claude Opus on both, 95 to 92 and 97 to 91. The lead comes from the questions where the books themselves are wrong, because code makes sure no known problem is left out of an answer: 85 of 86 warnings named every point the answer key required, against 77 of 86 for plain Opus.",
     "atAGlance": [
       {
         "label": "My role",
