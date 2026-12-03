@@ -100,7 +100,7 @@ describe('CaseStudyPage', () => {
   // The WorkHorse page, the only one that carried a retired banner, was removed on 2026-10-25
   // (owner's request). The banner renderer stays, so it is checked on stub data.
   describe('a retired banner (owner brief 2026-10-21)', () => {
-    it('shows the banner above the header, with its link', async () => {
+    it('shows the banner directly under the header band, with its link', async () => {
       const stubData = structuredClone(portfolioData);
       const stub = stubData.caseStudies.find((study) => study.id === 'orion');
       stub.banner = 'Retired October 2026. The newer work is on the work page.';
@@ -121,7 +121,9 @@ describe('CaseStudyPage', () => {
       const note = screen.getByRole('note');
       expect(note).toHaveTextContent(stub.banner);
       expect(within(note).getByRole('link', { name: 'work page' })).toHaveAttribute('href', '/work');
-      expect(note.compareDocumentPosition(screen.getByRole('heading', { level: 1 })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      // The blue band has to be the first thing on the page, because the site header sits over it.
+      expect(note.compareDocumentPosition(screen.getByRole('heading', { level: 1 })) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
+      expect(note.compareDocumentPosition(screen.getByRole('heading', { level: 2, name: /how it works/i })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
 
     // Fathom stopped being a standalone study on 2026-11-24, so no page carries a banner now.
@@ -143,7 +145,8 @@ describe('CaseStudyPage', () => {
       expect(study.status).toBe(status);
       expect(study.codeLink).toBeUndefined();
       expect(screen.getByText(status).closest('header')).not.toBeNull();
-      expect(container.querySelectorAll('a[href*="github.com"]')).toHaveLength(0);
+      // The contact footer carries the one link to the GitHub profile; the study itself has none.
+      expect(container.querySelector('main').querySelectorAll('a[href*="github.com"]')).toHaveLength(0);
       expect(screen.queryByRole('link', { name: /code:|view the code/i })).toBeNull();
     });
   });
@@ -194,7 +197,8 @@ describe('CaseStudyPage', () => {
       expect(atelier.status).toBe('Ongoing project');
       expect(atelier.codeLink).toBeUndefined();
       expect(screen.getByText('Ongoing project').closest('header')).not.toBeNull();
-      expect(container.querySelectorAll('a[href*="github.com"]')).toHaveLength(0);
+      // The contact footer carries the one link to the GitHub profile; the study itself has none.
+      expect(container.querySelector('main').querySelectorAll('a[href*="github.com"]')).toHaveLength(0);
       expect(screen.queryByRole('link', { name: /code:|view the code/i })).toBeNull();
     });
 

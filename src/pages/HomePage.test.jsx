@@ -5,151 +5,162 @@ import { portfolioData } from '../data/portfolioData';
 import SiteLayout from '../components/SiteLayout';
 import HomePage from './HomePage';
 
-// G6, G12. Mounted inside SiteLayout, the way the site's route table does (the SiteHeader.test.jsx
-// pattern): App itself is not rendered here because src/pages/WorkIndexPage.jsx, owned by the
-// parallel work-index task, still imports the deleted ProjectEntry component on this branch.
+// G6, G12. Mounted inside SiteLayout, the way the site's route table does. The page is the
+// owner's 2026-12-03 redesign: a full-screen hero on AgentOps, About with How I work, the three
+// lead case studies with a button to all of them, Experience from the resume, then Contact.
 describe('HomePage', () => {
-  const { home, personal } = portfolioData;
+  const { home, personal, caseStudies } = portfolioData;
 
-  it('renders the hero heading, eyebrow and the code line in the footer', () => {
+  it('renders the hero heading and its two lines on AgentOps', () => {
     renderHomePage();
 
-    expect(screen.getByRole('heading', { level: 1, name: home.hero.heading })).toBeInTheDocument();
-    expect(screen.getByText(home.hero.eyebrow)).toBeInTheDocument();
-    expect(screen.getByText(home.hero.codeLine.text)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'AI agents teams can trust.' })).toBeInTheDocument();
+    expect(screen.getByText(home.hero.sub)).toBeInTheDocument();
+    expect(home.hero.sub).toBe(
+      'AgentOps investigates an outage, proposes a fix with evidence, and waits for a person to approve.',
+    );
   });
 
-  it('no longer renders the "Right now" card, the toolkit or the education box (both degrees), though the data stays (the Look drops them from the page)', () => {
+  it('gives the hero two buttons: the AgentOps case study, and its public code in a new tab', () => {
     renderHomePage();
 
-    for (const item of home.hero.rightNow.items) {
-      expect(screen.queryByText(item.title)).toBeNull();
-    }
-    for (const column of home.toolkit.columns) {
-      expect(screen.queryByRole('heading', { name: column.title })).toBeNull();
-    }
-    for (const item of home.education.items) {
-      expect(screen.queryByText(item.degree)).toBeNull();
-      expect(screen.queryByText(item.date)).toBeNull();
-    }
-    expect(screen.queryByRole('heading', { name: /education/i })).toBeNull();
-    expect(home.education.items.length).toBeGreaterThan(0);
-    expect(home.hero.rightNow.items.length).toBeGreaterThan(0);
-    expect(home.toolkit.columns.length).toBeGreaterThan(0);
+    const hero = within(screen.getByRole('heading', { level: 1 }).closest('section'));
+    const links = hero.getAllByRole('link');
+    expect(links).toHaveLength(2);
+    expect(hero.getByRole('link', { name: 'Read the case study' })).toHaveAttribute('href', '/work/agentops');
+    const code = hero.getByRole('link', { name: /View the code/ });
+    expect(code).toHaveAttribute('href', personal.repositories.agentops);
+    expect(code).toHaveAttribute('target', '_blank');
+    expect(code).toHaveAttribute('rel', 'noopener noreferrer');
   });
 
-  // AgentOps no longer leads, so its replay is off the home page for now (owner, 2026-11-24).
-  it('shows no AgentOps replay in the hero', () => {
+  it('holds the moving picture in the hero, hidden from assistive tech, with one sentence saying what it shows', () => {
     renderHomePage();
 
-    expect(screen.queryByRole('region', { name: portfolioData.homeReplay.regionLabel })).toBeNull();
+    const hero = screen.getByRole('heading', { level: 1 }).closest('section');
+    expect(hero.querySelector('canvas')).toHaveAttribute('aria-hidden', 'true');
+    expect(within(hero).getByText(home.hero.scene.description)).toBeInTheDocument();
   });
 
-  it('drops the AgentOps proof band, since AgentOps is a deployment card, and skips the replay to the study (owner brief 2026-11-24)', () => {
+  it('shows no trusted-by line, customer logos, eyebrow or caption in the hero', () => {
     renderHomePage();
 
-    expect(document.getElementById('agentops')).toBeNull();
-    expect(document.getElementById('study')).not.toBeNull();
-    expect(portfolioData.homeReplay.skip.href).toBe('#study');
+    const hero = screen.getByRole('heading', { level: 1 }).closest('section');
+    expect(hero.querySelectorAll('img')).toHaveLength(0);
+    expect(within(hero).queryByText(/trusted by/i)).toBeNull();
+    expect(hero.querySelectorAll('p:not(.st-sr)')).toHaveLength(1);
   });
 
-  it('orders the sections hero, study, deployments, notes, stats, About, How I work, Experience, Contact (owner brief 2026-11-24)', () => {
+  it('shows no AgentOps replay on the home page', () => {
     renderHomePage();
 
-    expect(document.getElementById('build-log')).toBeNull();
-    const ids = ['study', 'work', 'notes', 'stats', 'about', 'approach', 'experience', 'contact'];
-    const elements = ids.map((id) => document.getElementById(id));
-    elements.forEach((element, index) => {
-      expect(element, ids[index]).not.toBeNull();
-      if (index > 0) {
-        expect(elements[index - 1].compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-      }
-    });
+    expect(screen.queryByRole('region', { name: /replay/i })).toBeNull();
+    expect(screen.queryByRole('tab')).toBeNull();
   });
 
-  it('renders About with its heading and text', () => {
+  it('orders the sections hero, About, case studies, Experience, Contact', () => {
     renderHomePage();
 
-    const about = document.getElementById('about');
-    expect(within(about).getByRole('heading', { name: home.about.heading })).toBeInTheDocument();
-    expect(home.about.paragraphs).toHaveLength(1);
-    for (const paragraph of home.about.paragraphs) {
-      expect(within(about).getByText(paragraph)).toBeInTheDocument();
+    const order = [
+      screen.getByRole('heading', { level: 1 }),
+      document.getElementById('about'),
+      document.getElementById('work'),
+      document.getElementById('experience'),
+      document.getElementById('contact'),
+    ];
+    for (const element of order) expect(element).not.toBeNull();
+    for (let index = 0; index < order.length - 1; index += 1) {
+      expect(order[index].compareDocumentPosition(order[index + 1]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     }
   });
 
-  it('leads with the study as one featured card, then the three deployments, each a featured card (owner brief 2026-11-24)', () => {
+  it('renders About and How I work in the same section, with the four principles', () => {
     renderHomePage();
 
-    const study = document.getElementById('study');
-    expect(within(study).getByRole('heading', { level: 2, name: home.studyIntro.heading })).toBeInTheDocument();
-    expect(within(study).getAllByRole('article')).toHaveLength(1);
-    expect(study.querySelector('a[href="/work/building-around-a-model"]')).not.toBeNull();
+    const about = within(document.getElementById('about'));
+    expect(about.getByRole('heading', { level: 2, name: home.about.heading })).toBeInTheDocument();
+    for (const paragraph of home.about.paragraphs) expect(about.getByText(paragraph)).toBeInTheDocument();
+    expect(about.getByRole('heading', { level: 2, name: 'How I work' })).toBeInTheDocument();
+    expect(about.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)).toEqual([
+      'Find the step everyone waits on',
+      "Connect what's already there",
+      'Put the rules in code',
+      'Measure before claiming',
+    ]);
+    for (const item of home.principles.items) expect(about.getByText(item.text)).toBeInTheDocument();
+  });
+
+  it('shows three case study cards, AgentOps, ClearLedger and CasePilot, and no other study', () => {
+    renderHomePage();
 
     const work = document.getElementById('work');
-    const articles = within(work).getAllByRole('article');
-    expect(articles.map((article) => within(article).getByRole('heading', { level: 3 }).textContent)).toEqual([
-      'CasePilot: a support agent inside Salesforce that asks before it writes',
-      "ClearLedger: finance answers that hold up when the books don't",
-      "AgentOps: an incident agent that can't act alone",
-    ]);
+    const cardLinks = [...work.querySelectorAll('a.st-card')].map((link) => link.getAttribute('href'));
+    expect(cardLinks).toEqual(['/work/agentops', '/work/clearledger', '/work/casepilot']);
+    for (const study of caseStudies) {
+      if (home.caseStudiesIntro.featured.includes(study.id)) continue;
+      expect(work.querySelector(`a[href="/work/${study.id}"]`), study.id).toBeNull();
+    }
   });
 
-  it('renders the short note on Agent Harbor, linking into the study; Flywheel stays only as data in the study (owner brief 2026-11-25)', () => {
+  it('puts one clear button to the dedicated case studies page beside the section heading', () => {
     renderHomePage();
 
-    const notes = document.getElementById('notes');
-    expect(within(notes).getByRole('heading', { level: 2, name: home.notes.heading })).toBeInTheDocument();
-    expect(within(notes).getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)).toEqual(['Agent Harbor']);
-    for (const item of home.notes.items) {
-      expect(within(notes).getByRole('link', { name: new RegExp(item.link.text) })).toHaveAttribute('href', item.link.to);
-    }
+    const work = within(document.getElementById('work'));
+    expect(work.getByRole('heading', { level: 2, name: home.caseStudiesIntro.heading })).toBeInTheDocument();
+    const all = work.getByRole('link', { name: /All case studies/ });
+    expect(all).toHaveAttribute('href', '/work');
+    expect(all).toHaveClass('st-btn-royal');
   });
 
   it('shows no standalone card for Flywheel, Fathom, SourceLens or Foothold (owner brief 2026-11-24)', () => {
     renderHomePage();
 
-    for (const id of ['flywheel', 'fathom', 'sourcelens', 'foothold']) {
-      expect(document.querySelector(`a[href="/work/${id}"]`), id).toBeNull();
+    for (const name of ['Flywheel', 'Fathom', 'SourceLens', 'Foothold']) {
+      expect(screen.queryByRole('heading', { name: new RegExp(name) })).toBeNull();
     }
   });
 
-  it('renders the five production stat values', () => {
+  it('renders the four experience roles from the resume, the first one open', () => {
     renderHomePage();
 
-    for (const item of home.stats.items) {
-      expect(screen.getAllByText(item.value).length).toBeGreaterThan(0);
-    }
+    const experience = document.getElementById('experience');
+    const headings = within(experience).getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent);
+    expect(headings).toEqual([
+      'Data Engineer · Apple Maps',
+      'Software Engineer · Neural Newsletters',
+      'AI Instructor · edX',
+      'Software Consultant · Freelance',
+    ]);
+    const roles = [...experience.querySelectorAll('details')];
+    expect(roles.map((role) => role.open)).toEqual([true, false, false, false]);
   });
 
-  it('shows the production stats band with every caption, in one band that serves phone and desktop', () => {
+  it('writes every highlight into the page, labelled where the resume labels it, so a closed role is still readable without script', () => {
     renderHomePage();
 
-    expect(screen.getByText(home.stats.caption)).toBeInTheDocument();
-  });
-
-  it('renders the seven numbered section eyebrows', () => {
-    renderHomePage();
-
-    for (const eyebrow of ['01 · The study', '02 · Deployments', '03 · Notes', '04 · About', '05 · How I work', '06 · Experience', '07 · Contact']) {
-      expect(screen.getByText(eyebrow)).toBeInTheDocument();
-    }
-  });
-
-  it('renders the four "How I work" principle headings', () => {
-    renderHomePage();
-
-    for (const item of home.principles.items) {
-      expect(screen.getByRole('heading', { name: item.title })).toBeInTheDocument();
-    }
-  });
-
-  it('renders the five experience role headings, and no degrees (education is dropped from the page)', () => {
-    renderHomePage();
-
+    const experience = document.getElementById('experience');
     for (const role of home.experience.roles) {
-      expect(screen.getByText(`${role.title} · ${role.company}`)).toBeInTheDocument();
+      for (const highlight of role.highlights) {
+        expect(experience.textContent).toContain(highlight.text);
+        if (highlight.label) expect(experience.textContent).toContain(`${highlight.label}: ${highlight.text}`);
+      }
     }
+    expect([...experience.querySelectorAll('li b')].map((label) => label.textContent.trim())).toEqual([
+      'Decision Support Agent:',
+      'Enterprise Integration:',
+      'Reliability:',
+      'Automation:',
+      'Pipeline Recovery:',
+      'Performance:',
+    ]);
+  });
+
+  it('shows both degrees on one line under the roles', () => {
+    renderHomePage();
+
+    const line = document.querySelector('#experience .st-edu');
+    expect(line).toHaveTextContent('B.S. Computer Science · UT Dallas · 2022');
+    expect(line).toHaveTextContent('A.A.S. Business Admin · Austin Community College · 2020');
   });
 
   it('keeps a single h1 first, with every other heading an h2 or h3 and no level skipped', () => {
@@ -160,61 +171,36 @@ describe('HomePage', () => {
     expect(levels[0]).toBe(1);
     expect(levels.filter((level) => level === 1)).toHaveLength(1);
     expect(levels.slice(1).every((level) => level === 2 || level === 3)).toBe(true);
+    expect(levels[1]).toBe(2);
   });
 
-  it('renders the location line and a footer with md:hidden mobile-only copy', () => {
+  it('ends with the contact footer: the heading, then email, LinkedIn and GitHub', () => {
     renderHomePage();
 
-    expect(screen.getByText(home.contact.location)).toBeInTheDocument();
-    const footer = screen.getByRole('contentinfo');
-    const mobileNodes = [...footer.querySelectorAll('.md\\:hidden')];
-    expect(mobileNodes.length).toBeGreaterThan(0);
+    const footer = within(screen.getByRole('contentinfo'));
+    expect(footer.getByRole('heading', { level: 2, name: home.contact.heading })).toBeInTheDocument();
+    expect(footer.getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual([
+      `mailto:${personal.email}`,
+      personal.linkedin,
+      personal.github,
+    ]);
+    expect(footer.getByText(personal.location)).toBeInTheDocument();
   });
 
-  it('renders a card linking into /work for the study and each deployment, and none for the other studies, which /work lists (owner brief 2026-11-24)', () => {
-    renderHomePage();
-
-    for (const study of portfolioData.caseStudies) {
-      const cardLinks = document.querySelectorAll(`#study a[href="/work/${study.id}"], #work a[href="/work/${study.id}"]`);
-      if (study.home === 'study' || study.home === 'deployment') {
-        expect(cardLinks.length, study.id).toBeGreaterThan(0);
-        expect(screen.getAllByText(study.card.title).length).toBeGreaterThan(0);
-      } else {
-        expect(cardLinks, study.id).toHaveLength(0);
-      }
-    }
-  });
-
-  // G12: no resume control anywhere on the page, and the footer carries exactly email and LinkedIn.
   it('has no resume control anywhere on the page', () => {
     renderHomePage();
 
     expect(screen.queryByRole('link', { name: /resume/i })).toBeNull();
     expect(screen.queryByRole('button', { name: /resume/i })).toBeNull();
-    expect(screen.queryByText('Curriculum Vitae')).toBeNull();
+    expect(document.querySelector('a[href$=".pdf"]')).toBeNull();
   });
 
-  it('links the footer to exactly email, LinkedIn and the one public-code line', () => {
+  it('never names the staffing firm, and writes no dash, in anything the page shows', () => {
     renderHomePage();
 
-    const footerLinks = within(screen.getByRole('contentinfo'))
-      .getAllByRole('link')
-      .map((link) => link.getAttribute('href'));
-
-    expect(footerLinks).toHaveLength(3);
-    expect(footerLinks).toEqual(
-      expect.arrayContaining([`mailto:${personal.email}`, personal.linkedin, home.hero.codeLine.href]),
-    );
-  });
-
-  // R132: one primary button plus the email link, no second "Download resume" button.
-  it('renders one hero call to action, the email address as selectable text with a Copy button, and no resume link', () => {
-    renderHomePage();
-
-    expect(screen.getByRole('link', { name: home.hero.primaryCta })).toHaveAttribute('href', '#study');
-    expect(screen.getByRole('button', { name: 'Copy the email address' })).toBeInTheDocument();
-    expect(screen.getAllByText(personal.email).length).toBeGreaterThan(0);
-    expect(screen.queryByRole('link', { name: 'Download resume' })).toBeNull();
+    const text = document.body.textContent;
+    expect(text).not.toMatch(/\bTCS\b|\bTata\b/i);
+    expect(text).not.toMatch(/[–—]/);
   });
 });
 

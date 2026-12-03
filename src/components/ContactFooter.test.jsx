@@ -13,30 +13,37 @@ describe('ContactFooter', () => {
     expect(footerLinkHrefs()).toContain(`mailto:${personal.email}`);
   });
 
-  it('links to exactly email, LinkedIn and the one public-code line (the Look moves the GitHub mention here from the header), with no resume control', () => {
+  it('links to exactly email, LinkedIn and GitHub (the header no longer carries GitHub), with no resume control', () => {
     render(<ContactFooter />);
 
-    const hrefs = footerLinkHrefs();
-    expect(hrefs).toHaveLength(3);
-    expect(hrefs).toContain(`mailto:${personal.email}`);
-    expect(hrefs).toContain(personal.linkedin);
-    expect(hrefs).toContain(home.hero.codeLine.href);
-    expect(screen.queryByRole('link', { name: /resume/i })).toBeNull();
+    expect(footerLinkHrefs()).toEqual([`mailto:${personal.email}`, personal.linkedin, personal.github]);
+    const footer = within(screen.getByRole('contentinfo'));
+    expect(footer.getByRole('link', { name: 'github.com/muhibm1' })).toHaveAttribute('target', '_blank');
+    expect(footer.getByRole('link', { name: 'linkedin.com/in/muhibm1' })).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(footer.queryByText(/resume/i)).toBeNull();
   });
 
-  it('shows the location line', () => {
+  it('lists email, LinkedIn, GitHub and location as labelled rows, with the address as text', () => {
     render(<ContactFooter />);
 
-    expect(screen.getByText(home.contact.location)).toBeInTheDocument();
+    const footer = screen.getByRole('contentinfo');
+    const labels = [...footer.querySelectorAll('dt')].map((term) => term.textContent);
+    const values = [...footer.querySelectorAll('dd')].map((value) => value.textContent);
+    expect(labels).toEqual(['Email', 'LinkedIn', 'GitHub', 'Location']);
+    expect(values).toEqual([personal.email, 'linkedin.com/in/muhibm1', 'github.com/muhibm1', personal.location]);
+  });
+
+  it('is the #contact target, and takes a case study\'s own heading when given one', () => {
+    render(<ContactFooter heading="Want an agent near production? Let's talk." />);
+
+    expect(screen.getByRole('contentinfo')).toHaveAttribute('id', 'contact');
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent("Want an agent near production? Let's talk.");
+    expect(screen.queryByText(home.contact.heading)).toBeNull();
   });
 });
 
-function footer() {
-  return screen.getByRole('contentinfo');
-}
-
 function footerLinkHrefs() {
-  return within(footer())
+  return within(screen.getByRole('contentinfo'))
     .getAllByRole('link')
     .map((link) => link.getAttribute('href'));
 }

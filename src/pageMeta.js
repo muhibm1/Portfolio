@@ -58,8 +58,8 @@ export function headTags(meta) {
 
 function homeMeta() {
   return {
-    title: `${SITE_NAME}, Forward Deployed Engineer`,
-    description: portfolioData.home.hero.lead,
+    title: `${SITE_NAME}, ${portfolioData.personal.headerEyebrow}`,
+    description: portfolioData.home.metaDescription,
     canonical: SITE_URL,
     ogImage: OG_IMAGE,
   };

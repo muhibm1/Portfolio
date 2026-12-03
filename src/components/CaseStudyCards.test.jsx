@@ -1,153 +1,76 @@
-import { render, screen, within } from "@testing-library/react";
-import { MemoryRouter } from "react-router";
-import { describe, expect, it } from "vitest";
-import { portfolioData } from "../data/portfolioData.js";
-import CaseStudyCards from "./CaseStudyCards.jsx";
+import { render, screen, within } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
+import { describe, expect, it } from 'vitest';
+import { portfolioData } from '../data/portfolioData';
+import CaseStudyCards from './CaseStudyCards';
 
-const { caseStudies } = portfolioData;
-const listed = caseStudies.filter((study) => study.listed !== false);
-const featured = listed.filter((study) => study.card.featured);
-const more = listed.filter((study) => !study.card.featured);
+const { caseStudies, home } = portfolioData;
+const featured = home.caseStudiesIntro.featured.map((id) => caseStudies.find((study) => study.id === id));
+
+// The home page's three cards (owner's redesign, 2026-12-03): AgentOps, ClearLedger, CasePilot.
+describe('CaseStudyCards', () => {
+  it('renders one card per study it is given, in order, each a single link to its page', () => {
+    renderCards();
+
+    const links = screen.getAllByRole('link');
+    expect(links.map((link) => link.getAttribute('href'))).toEqual(['/work/agentops', '/work/clearledger', '/work/casepilot']);
+    for (const link of links) expect(link.querySelector('a')).toBeNull();
+  });
+
+  it('shows each card\'s tags, short name, summary and the read label from its row', () => {
+    renderCards();
+
+    for (const study of featured) {
+      const card = within(screen.getByRole('link', { name: new RegExp(`${study.row.name}`) }));
+      expect(card.getByRole('heading', { level: 3 })).toHaveTextContent(study.row.name);
+      expect(card.getByText(study.row.tags)).toBeInTheDocument();
+      expect(card.getByText(study.row.summary)).toBeInTheDocument();
+      expect(card.getByText('Read case study')).toBeInTheDocument();
+    }
+  });
+
+  it('shows one figure per card: 299 of 300, 192 of 200 and 39 of 40, each with what it counts', () => {
+    renderCards();
+
+    const figures = screen.getAllByRole('link').map((link) => link.querySelector('.st-stat b').textContent);
+    expect(figures).toEqual(['299 of 300', '192 of 200', '39 of 40']);
+    for (const study of featured) expect(screen.getByText(study.row.stat.label)).toBeInTheDocument();
+  });
+
+  it('links to no repository and no outside site from a card', () => {
+    const { container } = renderCards();
+
+    expect(container.querySelectorAll('a[href^="http"]')).toHaveLength(0);
+    expect(container.querySelectorAll('a[target="_blank"]')).toHaveLength(0);
+  });
+
+  it('gives every listed case study a row with a name, tags, a summary and a figure, and none to an unlisted one', () => {
+    for (const study of caseStudies) {
+      if (study.listed === false) {
+        expect(study.row, study.id).toBeUndefined();
+        continue;
+      }
+      expect(study.row.name, study.id).toEqual(expect.any(String));
+      expect(study.row.tags, study.id).toEqual(expect.any(String));
+      expect(study.row.summary.length, study.id).toBeLessThanOrEqual(170);
+      expect(study.row.stat.value, study.id).toEqual(expect.any(String));
+      expect(study.row.stat.label, study.id).toEqual(expect.any(String));
+    }
+  });
+
+  it('writes no dash in any row and no banned word', () => {
+    const rows = [...caseStudies.filter((study) => study.row).map((study) => study.row), ...home.caseStudiesIntro.extraRows];
+    for (const row of rows) {
+      const text = [row.name, row.tags, row.summary, row.stat.value, row.stat.rest ?? '', row.stat.label].join(' ');
+      expect(text).not.toMatch(/[–—]|\bvia\b|\bmessy\b/i);
+    }
+  });
+});
 
 function renderCards() {
   return render(
     <MemoryRouter>
-      <CaseStudyCards caseStudies={caseStudies} moreHeading="More work" />
+      <CaseStudyCards caseStudies={featured} linkText={home.caseStudiesIntro.cardLink} />
     </MemoryRouter>,
   );
 }
-
-describe("CaseStudyCards", () => {
-  // Owner's brief, 2026-11-24: the study leads, then the three deployments.
-  it("renders one route link per listed study in data order, the study and the three deployments as articles first (owner brief 2026-11-24)", () => {
-    renderCards();
-
-    const routeLinks = screen.getAllByRole("link", { name: /read the (case )?study/i });
-    expect(routeLinks.map((link) => link.getAttribute("href"))).toEqual(listed.map((study) => `/work/${study.id}`));
-    expect(featured.map((study) => study.id)).toEqual(["building-around-a-model", "casepilot", "clearledger", "agentops"]);
-
-    const articles = screen.getAllByRole("article");
-    expect(articles).toHaveLength(4);
-    articles.forEach((article, index) => {
-      expect(within(article).getByRole("link", { name: /read the (case )?study/i })).toHaveAttribute(
-        "href",
-        `/work/${featured[index].id}`,
-      );
-    });
-  });
-
-  // WorkHorse's page was removed on 2026-10-25 (owner's request); its address redirects to the
-  // work list, so it has neither a card nor a page.
-  it("gives no card to Atelier, whose page stays live, and none to WorkHorse or Neural Newsletters (removed 2026-10-25)", () => {
-    renderCards();
-
-    expect(caseStudies.find((study) => study.id === "workhorse")).toBeUndefined();
-    expect(document.querySelectorAll('a[href="/work/workhorse"]')).toHaveLength(0);
-    expect(caseStudies.find((study) => study.id === "neural-newsletters-llm")).toBeUndefined();
-    for (const id of ["atelier", "neural-newsletters-llm"]) {
-      expect(caseStudies.find((study) => study.id === id)?.listed ?? false).toBe(false);
-      expect(document.querySelectorAll(`a[href="/work/${id}"]`)).toHaveLength(0);
-    }
-  });
-
-  it("opens each deployment card with who uses it, what goes wrong, the rule in code and the result before the stats (owner brief 2026-11-25), and the study card with its summary", () => {
-    renderCards();
-
-    screen.getAllByRole("article").forEach((article, index) => {
-      const { deploymentSummary, card } = featured[index];
-      if (!deploymentSummary) {
-        expect(within(article).getByText(card.summary)).toBeInTheDocument();
-        return;
-      }
-      const summary = within(article).getByLabelText("Deployment summary");
-      expect(within(summary).getByText("Who uses it")).toBeInTheDocument();
-      expect(within(summary).getByText(deploymentSummary.customer)).toBeInTheDocument();
-      expect(within(summary).getByText(deploymentSummary.problem)).toBeInTheDocument();
-      expect(within(summary).getByText(deploymentSummary.integration)).toBeInTheDocument();
-      expect(within(summary).getByText(deploymentSummary.result)).toBeInTheDocument();
-      // The card keeps to four rows; the page shows all six.
-      expect(within(summary).queryByText("Testing")).toBeNull();
-      expect(within(summary).queryByText("Decision")).toBeNull();
-    });
-  });
-
-  it("shows four stats on every featured card, from the card where it carries its own", () => {
-    renderCards();
-
-    const articles = screen.getAllByRole("article");
-    articles.forEach((article, index) => {
-      const study = featured[index];
-      const stats = study.card.stats ?? study.stats;
-      expect(stats).toHaveLength(4);
-      for (const stat of stats) {
-        expect(within(article).getByText(stat.label)).toBeInTheDocument();
-      }
-    });
-    expect(featured[1].card.stats.map((stat) => stat.value)).toEqual(["39 of 40", "0", "34 of 35", "67% to 97%"]);
-  });
-
-  it("gives featured cards with a public repository one external code link, with no link nested in another", () => {
-    renderCards();
-
-    const articles = screen.getAllByRole("article");
-    articles.forEach((article, index) => {
-      const study = featured[index];
-      const codeLinks = within(article).queryAllByRole("link", { name: /public repository/i });
-      if (!study.codeLink) {
-        expect(codeLinks).toHaveLength(0);
-        return;
-      }
-      expect(codeLinks).toHaveLength(1);
-      expect(codeLinks[0]).toHaveAttribute("href", study.codeLink.href);
-      expect(codeLinks[0]).toHaveAttribute("target", "_blank");
-      expect(codeLinks[0]).toHaveAttribute("rel", "noopener noreferrer");
-      // R153/WCAG 2.5.3: the accessible name must name the repository, not just "View the code".
-      expect(codeLinks[0]).toHaveAttribute("aria-label", expect.stringContaining(study.codeLink.label));
-      for (const anchor of article.querySelectorAll("a")) {
-        expect(anchor.querySelector("a")).toBeNull();
-      }
-    });
-    // ClearLedger and AgentOps are public; the study and CasePilot carry no code link.
-    expect(screen.getAllByText("View the code")).toHaveLength(2);
-  });
-
-  it("puts the More work heading above the compact cards, each with its two tags and the read-more label", () => {
-    renderCards();
-
-    expect(screen.getByRole("heading", { name: "More work" })).toBeInTheDocument();
-    expect(more.map((study) => study.id)).toEqual([
-      "apple-decision-support-agent",
-      "erp-data-platform",
-      "analyst-agent",
-      "collections-agent",
-      "apple-integration",
-      "apple-data-health",
-    ]);
-    for (const study of more) {
-      const link = document.querySelector(`a[href="/work/${study.id}"]`);
-      for (const tag of study.card.tags) {
-        expect(within(link).getByText(tag)).toBeInTheDocument();
-      }
-      expect(within(link).getByText("Read the case study")).toBeInTheDocument();
-    }
-  });
-
-  it("shows CasePilot's status, gives Orion and Fathom no card, and links to none of the private repositories (TG-07, D2; owner 2026-11-24)", () => {
-    const { container } = renderCards();
-
-    const casepilot = caseStudies.find((candidate) => candidate.id === "casepilot");
-    expect(casepilot.status).toBe("Code available on request");
-    expect(casepilot.codeLink).toBeUndefined();
-    expect(within(container).getByText("Code available on request")).toBeInTheDocument();
-
-    expect(caseStudies.find((candidate) => candidate.id === "fathom")).toBeUndefined();
-    expect(document.querySelectorAll('a[href="/work/orion"]')).toHaveLength(0);
-    expect(document.querySelectorAll('a[href*="github.com/muhibm1/fathom"]')).toHaveLength(0);
-    expect(document.querySelectorAll('a[href*="github.com/muhibm1/casepilot"]')).toHaveLength(0);
-
-    expect(screen.queryAllByText("Ongoing project")).toHaveLength(0);
-    expect(document.querySelectorAll('a[href*="github.com/muhibm1/orion"]')).toHaveLength(0);
-    expect(document.querySelectorAll('a[href*="github.com/muhibm1/auspex"]')).toHaveLength(0);
-    expect(document.querySelectorAll('a[href*="github.com/muhibm1/tannhauser"]')).toHaveLength(0);
-  });
-});

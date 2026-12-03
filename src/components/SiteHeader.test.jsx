@@ -1,164 +1,93 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import App from '../App';
 import { portfolioData } from '../data/portfolioData';
 import { pageMetaFor } from '../pageMeta';
 import SiteLayout from './SiteLayout';
 
 // G8. SiteHeader renders inside SiteLayout, so these tests mount SiteLayout with a stub outlet.
+// The header is the owner's 2026-12-03 redesign: name and title on the left, three links in the
+// centre, and no GitHub link or theme switch (GitHub lives in the contact footer).
 describe('SiteHeader', () => {
-  it('shows the home section links, the GitHub profile link and the theme button on /, with no email link (owner, 2026-10-21; sections 2026-11-25)', () => {
-    renderSiteLayoutAt('/');
-
-    expect(headerLinkHref('How I work')).toBe('#approach');
-    expect(headerLinkHref('Experience')).toBe('#experience');
-    expect(headerLinkHref('Contact')).toBe('#contact');
-    expect(headerLinkHref('About')).toBe('#about');
-    // The owner's 2026-11-25 nav: Study, Deployments and Notes left the header.
-    const sections = within(screen.getByRole('navigation', { name: 'Sections' }));
-    expect(sections.getAllByRole('link').map((link) => link.textContent)).toEqual([
-      'About',
-      'How I work',
-      'Experience',
-      'Contact',
-    ]);
-    const banner = within(screen.getByRole('banner'));
-    const github = banner.getByRole('link', { name: 'github.com/muhibm1' });
-    expect(github).toHaveAttribute('href', portfolioData.home.hero.codeLine.href);
-    expect(github).toHaveAttribute('target', '_blank');
-    expect(github).toHaveAttribute('rel', 'noopener noreferrer');
-    expect(banner.queryByRole('link', { name: portfolioData.personal.email })).toBeNull();
-    expect(screen.queryByRole('link', { name: /resume/i })).toBeNull();
-  });
-
-  it('shows Home, All case studies and Contact on a case-study page, with the GitHub link', () => {
-    renderSiteLayoutAt('/work/agentops');
-
-    expect(headerLinkHref('Home')).toBe('/');
-    expect(headerLinkHref('All case studies')).toBe('/work');
-    expect(headerLinkHref('Contact')).toBe('#contact');
-    expect(screen.queryByRole('link', { name: 'Work' })).toBeNull();
-    expect(within(screen.getByRole('banner')).getByRole('link', { name: /github/i })).toHaveAttribute(
-      'href',
-      portfolioData.personal.github,
-    );
-  });
-
-  it('has no copy-email control', () => {
-    renderSiteLayoutAt('/');
-
-    expect(screen.queryByRole('button', { name: /copy email/i })).toBeNull();
-    expect(screen.queryByText(/copy email/i)).toBeNull();
-  });
-
-  it('has no mobile menu button, because the links sit inline at every width (the Look replaces the menu)', () => {
-    renderSiteLayoutAt('/');
-
-    expect(screen.queryByRole('button', { name: /menu/i })).toBeNull();
-    expect(document.querySelector('[data-testid="mobile-menu-panel"]')).toBeNull();
-  });
-});
-
-describe('ThemeButton in the header', () => {
   afterEach(() => {
-    document.documentElement.removeAttribute('data-theme');
-    localStorage.clear();
-    vi.restoreAllMocks();
+    document.documentElement.style.removeProperty('--headh');
   });
 
-  it('starts unpressed when the system is light and nothing is chosen', () => {
+  it.each(['/', '/work', '/work/agentops'])('shows Case studies, Experience and Contact, in that order, on %s', (path) => {
+    renderSiteLayoutAt(path);
+
+    const nav = within(screen.getByRole('navigation', { name: 'Main' }));
+    expect(nav.getAllByRole('link').map((link) => [link.textContent, link.getAttribute('href')])).toEqual([
+      ['Case studies', '/work'],
+      ['Experience', '/#experience'],
+      ['Contact', '#contact'],
+    ]);
+  });
+
+  it('shows the name with the resume title under it, as one link to About on the home page', () => {
+    renderSiteLayoutAt('/work');
+
+    const banner = within(screen.getByRole('banner'));
+    const nameLink = banner.getByRole('link', { name: /Muhammad Muhibullah/ });
+    expect(nameLink).toHaveAttribute('href', '/#about');
+    expect(nameLink).toHaveTextContent('Data Engineer | AI Solutions Deployment');
+    expect(portfolioData.personal.headerEyebrow).toBe('Data Engineer | AI Solutions Deployment');
+  });
+
+  it('carries no GitHub link, no email link and no theme switch', () => {
     renderSiteLayoutAt('/');
 
-    expect(themeButton()).toHaveAttribute('aria-pressed', 'false');
+    const banner = screen.getByRole('banner');
+    expect(banner.querySelectorAll('a[href*="github.com"]')).toHaveLength(0);
+    expect(banner.querySelectorAll('a[href^="mailto:"]')).toHaveLength(0);
+    expect(within(banner).queryByRole('button')).toBeNull();
+    expect(within(banner).getAllByRole('link')).toHaveLength(4);
   });
 
-  it('starts pressed when the page already carries data-theme dark', () => {
-    document.documentElement.setAttribute('data-theme', 'dark');
+  it('is clear at the top of the page and turns solid once the page scrolls', () => {
     renderSiteLayoutAt('/');
+    const banner = screen.getByRole('banner');
+    expect(banner).toHaveAttribute('data-scrolled', 'false');
 
-    expect(themeButton()).toHaveAttribute('aria-pressed', 'true');
-  });
-
-  it('sets data-theme dark and saves dark under the key theme when pressed once', () => {
-    renderSiteLayoutAt('/');
-
-    fireEvent.click(themeButton());
-
-    expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
-    expect(localStorage.getItem('theme')).toBe('dark');
-    expect(themeButton()).toHaveAttribute('aria-pressed', 'true');
-  });
-
-  it('goes back to light and saves light when pressed twice', () => {
-    renderSiteLayoutAt('/');
-
-    fireEvent.click(themeButton());
-    fireEvent.click(themeButton());
-
-    expect(document.documentElement.getAttribute('data-theme')).toBe('light');
-    expect(localStorage.getItem('theme')).toBe('light');
-    expect(themeButton()).toHaveAttribute('aria-pressed', 'false');
-  });
-
-  it('still switches the page for this visit when storage refuses the write', () => {
-    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
-      throw new Error('storage blocked');
+    act(() => {
+      Object.defineProperty(window, 'scrollY', { value: 120, configurable: true });
+      window.dispatchEvent(new Event('scroll'));
     });
+    expect(banner).toHaveAttribute('data-scrolled', 'true');
+
+    act(() => {
+      Object.defineProperty(window, 'scrollY', { value: 0, configurable: true });
+      window.dispatchEvent(new Event('scroll'));
+    });
+    expect(banner).toHaveAttribute('data-scrolled', 'false');
+  });
+
+  it('publishes its height as --headh, so the blue band of each page can sit under it', () => {
     renderSiteLayoutAt('/');
 
-    expect(() => fireEvent.click(themeButton())).not.toThrow();
+    expect(document.documentElement.style.getPropertyValue('--headh')).toMatch(/^\d+px$/);
+  });
 
-    expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
-    expect(themeButton()).toHaveAttribute('aria-pressed', 'true');
+  it('sets the tab title from the page meta on every route', () => {
+    render(
+      <MemoryRouter initialEntries={['/work']}>
+        <App />
+      </MemoryRouter>,
+    );
+
+    expect(document.title).toBe(pageMetaFor('/work').title);
   });
 });
-
-// E3. Renders the real App (not a stub outlet), so the header, the routed page and the title
-// wiring are exercised together, the way a visitor experiences them.
-describe('SiteHeader inside App (E3)', () => {
-  it('links Contact to an id="contact" element on the work index', () => {
-    renderAppAt('/work');
-
-    const contactLink = within(screen.getByRole('banner')).getByRole('link', { name: 'Contact' });
-    expect(contactLink).toHaveAttribute('href', '#contact');
-    expect(document.getElementById('contact')).not.toBeNull();
-  });
-
-  it('updates document.title after following Next case study', () => {
-    renderAppAt('/work/atelier');
-
-    fireEvent.click(screen.getByRole('link', { name: /next case study/i }));
-
-    expect(document.title).toBe(pageMetaFor('/work/building-around-a-model').title); // first since 2026-11-24
-  });
-});
-
-function renderAppAt(path) {
-  return render(
-    <MemoryRouter initialEntries={[path]}>
-      <App />
-    </MemoryRouter>,
-  );
-}
 
 function renderSiteLayoutAt(path) {
   return render(
     <MemoryRouter initialEntries={[path]}>
       <Routes>
         <Route element={<SiteLayout />}>
-          <Route index element={<div>Stub outlet</div>} />
-          <Route path="work/:slug" element={<div>Stub outlet</div>} />
+          <Route path="*" element={<main>page</main>} />
         </Route>
       </Routes>
     </MemoryRouter>,
   );
-}
-
-function headerLinkHref(name) {
-  return within(screen.getByRole('banner')).getByRole('link', { name }).getAttribute('href');
-}
-
-function themeButton() {
-  return screen.getByRole('button', { name: 'Dark theme' });
 }

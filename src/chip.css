@@ -8,10 +8,6 @@
   --cw-blk-ink: #8d8d94; --cw-cell: rgba(255,255,255,.06); --cw-trace: rgba(255,255,255,.08);
   --cw-shadow: rgba(20,20,40,.28); --cw-rim: 0;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .cw { --cw-pkg-0: #26262b; --cw-pkg-1: #1d1d21; --cw-pkg-2: #151518; --cw-pkg-3: #0d0d0f; --cw-shadow: rgba(0,0,0,.7); --cw-rim: .1; }
-}
-:root[data-theme="dark"] .cw { --cw-pkg-0: #26262b; --cw-pkg-1: #1d1d21; --cw-pkg-2: #151518; --cw-pkg-3: #0d0d0f; --cw-shadow: rgba(0,0,0,.7); --cw-rim: .1; }
 
 /* The framed plate and the readout beside it. */
 .cw { container: cw / inline-size; }

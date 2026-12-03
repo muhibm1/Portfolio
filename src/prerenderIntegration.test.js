@@ -16,8 +16,8 @@ const SHELL_HTML =
 
 function distinctiveTextFor(path) {
   if (path === '/') return portfolioData.home.hero.heading;
-  // The first card's eyebrow, not its title: React escapes the title's apostrophe in markup.
-  if (path === '/work') return portfolioData.caseStudies[0].card.eyebrow;
+  // The page's lead, which holds no character React escapes in markup.
+  if (path === '/work') return portfolioData.home.caseStudiesIntro.lead;
   const caseStudy = portfolioData.caseStudies.find((study) => `/work/${study.id}` === path);
   return caseStudy.title;
 }

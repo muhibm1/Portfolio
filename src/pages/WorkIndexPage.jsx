@@ -1,5 +1,4 @@
-import CaseStudyCards from '../components/CaseStudyCards';
-import { wrapClasses } from '../components/lookClasses';
+import CaseStudyRows from '../components/CaseStudyRows';
 import ContactFooter from '../components/ContactFooter';
 import { portfolioData } from '../data/portfolioData';
 import { pageMetaFor } from '../pageMeta';
@@ -9,21 +8,42 @@ import { pageMetaFor } from '../pageMeta';
 const PAGE_HEADING = pageMetaFor('/work').title.split(' | ')[0];
 
 /**
- * The /work index: the listed case studies using the home card style, the featured
- * ones first as wide cards, then "More work". No projects, demos, filter chips or ?type handling;
- * the plan names no heading of its own for this page, so an sr-only h1 gives it one for
- * assistive tech without changing the visual design.
+ * The /work page: every listed case study as one wide row. The three studies the home page
+ * leads with come first, in the same order, then the rest in data order. A study with
+ * `listed: false` keeps its page but gets no row. An entry of `extraRows` has no page of its
+ * own and is placed after the study its `after` names.
  */
 export default function WorkIndexPage() {
-  const { caseStudies } = portfolioData;
+  const { caseStudies, home } = portfolioData;
+  const intro = home.caseStudiesIntro;
 
   return (
     <>
-      <main className={`${wrapClasses} pt-32 pb-20 md:pt-40`}>
-        <h1 className="sr-only">{PAGE_HEADING}</h1>
-        <CaseStudyCards caseStudies={caseStudies} moreHeading={portfolioData.home.caseStudiesIntro.moreHeading} />
+      <main>
+        <div className="st-band">
+          <div className="st-wrap">
+            <h1>{PAGE_HEADING}</h1>
+            <p className="st-band-lead">{intro.lead}</p>
+          </div>
+        </div>
+        <CaseStudyRows rows={workRows(caseStudies, intro)} />
       </main>
       <ContactFooter />
     </>
   );
+}
+
+function workRows(caseStudies, intro) {
+  const listed = caseStudies.filter((study) => study.listed !== false);
+  const lead = intro.featured.map((id) => listed.find((study) => study.id === id));
+  const ordered = [...lead, ...listed.filter((study) => !intro.featured.includes(study.id))];
+
+  const rows = [];
+  for (const study of ordered) {
+    rows.push({ key: study.id, to: `/work/${study.id}`, ...study.row });
+    for (const extra of intro.extraRows.filter((row) => row.after === study.id)) {
+      rows.push({ key: extra.name, to: extra.to, name: extra.name, tags: extra.tags, summary: extra.summary, stat: extra.stat });
+    }
+  }
+  return rows;
 }

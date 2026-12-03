@@ -1,57 +1,83 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
 import { portfolioData } from '../data/portfolioData';
 import WorkIndexPage from './WorkIndexPage';
 
 const bannedNames = ['All', 'Case study', 'Project', 'Live demo'];
+const { caseStudies, home } = portfolioData;
 
+// The dedicated case studies page (owner's redesign, 2026-12-03): every listed study as a row.
 describe('WorkIndexPage', () => {
-  it('has a visually hidden h1 naming the page for assistive tech', () => {
+  it('has a visible h1 naming the page, with the lead under it', () => {
     renderWorkIndexAt('/work');
 
     const heading = screen.getByRole('heading', { level: 1 });
     expect(heading).toHaveTextContent('Case studies');
-    expect(heading).toHaveClass('sr-only');
+    expect(heading).not.toHaveClass('sr-only');
+    expect(screen.getByText(home.caseStudiesIntro.lead)).toBeInTheDocument();
   });
 
-  it('lists the ten listed case studies in data order, the study first as a featured card, then Earlier work (owner brief 2026-11-24)', () => {
+  it('lists every listed case study as one row, the three the home page leads with first, then the rest in data order', () => {
     renderWorkIndexAt('/work');
 
-    const links = caseStudyLinks();
-    expect(links).toHaveLength(10);
-    expect(links.map((link) => link.getAttribute('href'))).toEqual(listedPaths());
-    expect(links[0]).toHaveAttribute('href', '/work/building-around-a-model');
-    expect(screen.getByRole('heading', { name: 'Earlier work' })).toBeInTheDocument();
+    const hrefs = rowLinks().map((link) => link.getAttribute('href'));
+    expect(hrefs).toEqual(expectedPaths());
+    expect(hrefs.slice(0, 3)).toEqual(['/work/agentops', '/work/clearledger', '/work/casepilot']);
+    expect(hrefs.filter((href) => !href.includes('#'))).toHaveLength(10);
   });
 
-  it('has no type-filter controls and no Projects or Live demo heading', () => {
+  it('gives Agent Harbor a row after CasePilot that opens the crash results in the study', () => {
     renderWorkIndexAt('/work');
 
+    const links = rowLinks();
+    const harbor = links[3];
+    expect(within(harbor).getByRole('heading', { level: 3 })).toHaveTextContent('Agent Harbor');
+    expect(harbor).toHaveAttribute('href', '/work/building-around-a-model#crash-safety');
+    expect(harbor.querySelector('.st-stat b').textContent).toBe('174 of 174');
+    const study = caseStudies.find((candidate) => candidate.id === 'building-around-a-model');
+    expect(study.sections.some((section) => section.id === 'crash-safety')).toBe(true);
+  });
+
+  it('shows each row\'s name, tags, summary and figure, and gives no row to an unlisted study', () => {
+    renderWorkIndexAt('/work');
+
+    for (const study of caseStudies) {
+      const link = rowLinks().find((candidate) => candidate.getAttribute('href') === `/work/${study.id}`);
+      if (study.listed === false) {
+        expect(link, study.id).toBeUndefined();
+        continue;
+      }
+      expect(within(link).getByRole('heading', { level: 3 })).toHaveTextContent(study.row.name);
+      expect(within(link).getByText(study.row.tags)).toBeInTheDocument();
+      expect(within(link).getByText(study.row.summary)).toBeInTheDocument();
+      expect(within(link).getByText(study.row.stat.label)).toBeInTheDocument();
+    }
+  });
+
+  it('renders the same rows regardless of a ?type= address, with no filter control', () => {
+    renderWorkIndexAt('/work?type=demo');
+
+    expect(rowLinks().map((link) => link.getAttribute('href'))).toEqual(expectedPaths());
     for (const name of bannedNames) {
-      expect(screen.queryByRole('link', { name })).toBeNull();
       expect(screen.queryByRole('button', { name })).toBeNull();
     }
-    expect(screen.queryByRole('heading', { name: 'Projects' })).toBeNull();
-    expect(screen.queryByRole('heading', { name: 'Live demo' })).toBeNull();
-  });
-
-  it('renders the same listed case studies regardless of a ?type= address', () => {
-    renderWorkIndexAt('/work?type=project');
-
-    const links = caseStudyLinks();
-    expect(links.map((link) => link.getAttribute('href'))).toEqual(listedPaths());
   });
 });
 
-function listedPaths() {
-  return portfolioData.caseStudies.filter((study) => study.listed !== false).map((study) => `/work/${study.id}`);
+function rowLinks() {
+  return within(screen.getByRole('main')).getAllByRole('link');
 }
 
-function caseStudyLinks() {
-  return screen
-    .getAllByRole('link')
-    .filter((link) => link.getAttribute('href').startsWith('/work/'));
+function expectedPaths() {
+  const lead = home.caseStudiesIntro.featured;
+  const rest = caseStudies.filter((study) => study.listed !== false && !lead.includes(study.id)).map((study) => study.id);
+  const paths = [];
+  for (const id of [...lead, ...rest]) {
+    paths.push(`/work/${id}`);
+    if (id === 'casepilot') paths.push('/work/building-around-a-model#crash-safety');
+  }
+  return paths;
 }
 
 function renderWorkIndexAt(path) {
