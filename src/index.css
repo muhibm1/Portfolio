@@ -1,12 +1,14 @@
 @import "tailwindcss";
 @import "./look.css";
 @import "./chip.css";
+@import "./site.css";
 
-/* Bundled families (loaded in src/main.jsx), each with a system fallback. */
+/* One bundled family, Inter (loaded in src/main.jsx), with a system fallback. The three names
+   stay so existing font-sans, font-mono and font-display classes keep working. */
 @theme {
-  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --font-display: "Space Grotesk", "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 
   /* The Look's three breakpoints: phone below 760, tablet from 900, wide from 1100. */
   --breakpoint-tab: 760px;
@@ -15,7 +17,7 @@
 }
 
 /* Colour tokens: every name reads a variable from src/look.css, so each utility class
-   (bg-page, text-ink, border-line) follows the light or dark theme with no dark: variant.
+   (bg-page, text-ink, border-line) takes its colour from that one place.
    `ground`, `body` and `on-dark` are older names kept because index.html's body classes use
    them; they point at the nearest Look variable. */
 @theme inline {
@@ -41,6 +43,8 @@
   --color-dark-edge-strong: var(--dark-edge-strong);
   --color-peach: var(--peach);
   --color-lilac: var(--lilac);
+  --color-royal: var(--royal);
+  --color-royal-soft: var(--royal-soft);
   --color-ground: var(--page);
   --color-body: var(--ink-2);
   --color-on-dark: var(--on-ink);

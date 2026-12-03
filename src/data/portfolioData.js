@@ -19,13 +19,10 @@ const GITHUB_PROFILE = "https://github.com/muhibm1";
 
 const PUBLIC_DETAILS_DISCLAIMER = "Details are limited to what I can share publicly. Internal system names are withheld.";
 
-const HERO_LEAD =
-  "Most teams get AI as a chat window and a list of \"don't do that\" corrections in the prompt. A prompt is a request, and one odd email or one bad row of data can be enough to undo it. I connect agents to the systems a business already runs on, such as a Salesforce support queue, a finance warehouse or a live online shop, and put the rules that matter in code: what the agent may change, that a person approves it, and when it has to say it cannot answer. Then I test each one against a strong model with the same tools, and say where mine wins and where it doesn't. By day I'm a data engineer at Apple Maps.";
-
 export const portfolioData = {
   personal: {
     name: "Muhammad Muhibullah",
-    headerEyebrow: "Forward Deployed Engineer",
+    headerEyebrow: "Data Engineer | AI Solutions Deployment",
     email: "mmalqaim@gmail.com",
     location: "Austin, TX",
     linkedin: "https://www.linkedin.com/in/muhibm1/",
@@ -34,166 +31,130 @@ export const portfolioData = {
   },
 
   home: {
+    metaDescription:
+      "Data engineer who deploys AI into the systems a business runs. Case studies of AI agents built, deployed and measured, with guardrails and human approval enforced in code.",
     hero: {
-      eyebrow: "Forward deployed engineer · Austin, TX",
-      mobileEyebrow: "Forward deployed engineer",
-      heading: "I build AI agents nontechnical teams can trust, with the rules in code, not in the prompt.",
-      lead: HERO_LEAD,
-      mobileLead: HERO_LEAD,
-      primaryCta: "Start with the study",
-      primaryHref: "#study",
-      codeLine: { text: "The code is public on GitHub", href: GITHUB_PROFILE },
-      rightNow: {
-        eyebrow: "Right now",
-        items: [
-          {
-            title: "At Apple Maps",
-            text:
-              "Running a decision support agent and data health tooling for a pipeline spanning 50+ regions",
-          },
-          {
-            title: "Putting the rules in code",
-            text: "Which rules belong in code rather than the prompt, tested against a strong model with the same tools",
-          },
+      heading: "AI agents teams can trust.",
+      sub: "AgentOps investigates an outage, proposes a fix with evidence, and waits for a person to approve.",
+      primaryCta: "Read the case study",
+      primaryTo: "/work/agentops",
+      codeCta: "View the code",
+      codeHref: REPOSITORIES.agentops,
+      // The moving picture under the headline (src/components/HeroScene.jsx): four kinds of
+      // signal run in from the left, one line of resolved incidents runs out to the right, and
+      // the chip above the centre names the step AgentOps is on. The actions are the five the
+      // AgentOps runbook allows.
+      scene: {
+        description:
+          "Animation: alerts, logs, metrics and deploy records stream into AgentOps, and a single line of resolved incidents comes out, each one approved by the on-call engineer.",
+        inLabel: "An outage, as it arrives",
+        outLabel: "With AgentOps",
+        streams: [
+          { icon: "alert", label: "Alerts", messages: ["pager: checkout is failing · 5xx spike", "ingestion job wrote zero rows overnight"] },
+          { icon: "log", label: "Logs", messages: ["KeyError: shipping_option in checkout", "timeout calling inventory · retry 4 of 5"] },
+          { icon: "metric", label: "Metrics", messages: ["error rate rising since 14:02 · p95 up 4x", "db connections at the pool limit"] },
+          { icon: "deploy", label: "Deploys", messages: ["checkout v2.15.0 released at 14:01", "config change · search · 3 days ago"] },
+        ],
+        output: [
+          "INC-2291 · checkout v2.15.0 → rolled back · approved by on-call ✓",
+          "INC-2292 · inventory timeouts → circuit breaker opened ✓",
+          "INC-2293 · late partition → rerun approved ✓",
+          "INC-2294 · DB pool exhausted → scaled up ✓",
+        ],
+        chips: [
+          "Named the root cause",
+          "Cited the evidence",
+          "Asked on-call to approve",
+          "Approved by on-call",
+          "Rolled back once",
+          "Verified recovery",
         ],
       },
     },
 
-    stats: {
-      eyebrow: "Measured in production at Apple Maps",
-      caption: "From systems I built or run. Internal system names are withheld.",
-      items: [
-        {
-          value: "30 to 350+",
-          label: "Tickets a day",
-          context: "Decision support agent I built at Apple",
-          mobileText: "tickets a day, decision support agent at Apple",
-        },
-        {
-          value: "2 weeks",
-          label: "To clear 2 months of backlog",
-          context: "And the queue has stayed at zero",
-          mobileText: "to clear 2 months of backlog",
-        },
-        {
-          value: "~50%",
-          label: "Faster turnaround",
-          context: "On permission requests, after my integration tool",
-          mobileText: "faster permission turnaround",
-        },
-        {
-          value: "~40%",
-          label: "Fewer failures that block a release",
-          context: "After data checks moved earlier in the pipeline",
-          mobileText: "fewer failures that block a release after data checks moved earlier in the pipeline",
-        },
-      ],
-    },
-
-    studyIntro: {
-      eyebrow: "01 · The study",
-      heading: "The study behind the rule.",
-      lead:
-        "I put seven of my own agent systems against Claude Opus with the same tools. The ones that tried to reason better than the model lost. The ones that held a guarantee in code won. Those guarantees matter most to the teams that can't build them, which is why every agent below keeps its rules in code.",
-    },
-
     caseStudiesIntro: {
-      eyebrow: "02 · Deployments",
-      heading: "Three agents for teams that don't write prompts.",
-      lead:
-        "Each one opens the same way: who uses it, what goes wrong with plain Claude, the rule in code that stops it, and the measured result. Every number is one I can back up on a call.",
-      moreHeading: "Earlier work",
-    },
-
-    notes: {
-      eyebrow: "03 · Notes",
-      heading: "One shorter story: a guarantee that survives a crash.",
-      lead: "It doesn't get a full case study, but it shows the same rule at its sharpest: the agent can be wrong or the process can die, and the customer is still refunded once.",
-      items: [
+      eyebrow: "Case studies",
+      heading: "Agents built, deployed and measured.",
+      allLink: "All case studies",
+      cardLink: "Read case study",
+      // The /work page: its lead, and the order of its rows. Each row reads the study's `row`.
+      lead: "Each one opens with a summary of the problem, the approach and the result. The deep dive follows for those who want it.",
+      // The three cards on the home page, in this order.
+      featured: ["agentops", "clearledger", "casepilot"],
+      // A row on /work with no page of its own; it opens the crash results inside the study.
+      extraRows: [
         {
-          eyebrow: "Crash safety for agents",
-          title: "Agent Harbor",
-          figure: "174 of 174",
-          figureLabel: "crash trials passed with no action repeated, on 15 unseen agents from GitHub; the plain LangGraph server repeated an action on all 15",
-          paragraphs: [
-            "Agent Harbor runs an unmodified LangGraph agent and keeps its own record of every outside action, such as a refund. If it crashes and cannot tell whether the refund went through, a short lookup function checks the refund service, and if that cannot tell either, it stops for a person instead of guessing. On a refund agent killed 15 times around the refund, it paid a customer twice 0 times, against 10 of 15 for LangGraph's own checkpoint and for Temporal's LangGraph integration.",
-            "Then I tested it on agents I did not write: 15 LangGraph agents that take real actions, drawn from public GitHub repositories and never seen before, each crashed around its actions. Scored once on frozen code, Harbor passed 174 of 174 crash trials with no action repeated, and recovered 54 of 54 failed actions with no person involved. The plain LangGraph server passed 121 of 159 and repeated an action on all 15 agents, and on 52 of 52 unseen agents across four rounds of this test.",
-          ],
-          link: { text: "Read the crash results in the study", to: "/work/building-around-a-model#crash-safety" },
+          name: "Agent Harbor",
+          tags: "LangGraph · Crash safety",
+          summary: "Lets an agent recover from a crash without repeating an action, such as paying a refund twice.",
+          stat: { value: "174", rest: "of 174", label: "crash trials with no action repeated, on 15 unseen agents" },
+          to: "/work/building-around-a-model#crash-safety",
+          after: "casepilot",
         },
       ],
     },
 
     about: {
-      eyebrow: "04 · About",
-      heading: "A system isn't done until people trust it.",
+      eyebrow: "About",
+      heading: "Data engineer who deploys AI into the systems a business runs.",
       paragraphs: [
-        "I'm a deployment focused data engineer who loves building AI agents, automating workflows and keeping data platforms reliable. At Apple Maps I build decision support agents and lead automation that helps review teams move faster while people keep the final call. Before that I built an AI content pipeline at an early stage startup, taught AI and applied data engineering at edX, and took a client's education platform from discovery through launch and acquisition. Outside work I build what makes agents dependable: orchestration, context, evaluation and guardrails that keep a person in control. I'm happiest finding the step everyone is waiting on and fixing it alongside the people who use it.",
+        "I take AI solutions from scoping to production, including a decision support agent in daily use at Apple Maps.",
+        "I never take AI output on faith. Guardrails and human approval live in code, and every loop is tested on blind evals with results measured against a baseline.",
       ],
     },
 
     principles: {
-      eyebrow: "05 · How I work",
-      heading: "Start with how the work actually moves.",
+      eyebrow: "How I work",
       items: [
-        {
-          number: "01",
-          title: "Find the step everyone waits on",
-          text:
-            "At Apple, a review queue was blocking data changes from other teams. I built an agent that does the investigation and hands the reviewer a documented recommendation, and the backlog hasn't come back.",
-        },
-        {
-          number: "02",
-          title: "Connect what's already there",
-          text:
-            "Client data never lives in one place. I've wired ticketing, repository and map data systems together through their own OAuth2 APIs rather than asking anyone to change tools.",
-        },
-        {
-          number: "03",
-          title: "Put the rules in code, not the prompt",
-          text:
-            "Models reason; code enforces. A support rep shouldn't have to word a prompt carefully to keep an agent from promising a refund. In CasePilot, a policy file in code refuses that reply, a person approves every write, and the write lands once.",
-        },
-        {
-          number: "04",
-          title: "Measure before claiming",
-          text:
-            "Every agent is tested against a strong model given the same tools and a chance to check its work. ClearLedger beat plain Opus by 3 points on one company and by 6 on another, and I report the 3 as within run noise. An earlier, larger gap shrank once the baseline got a fairer setup. A result means little until you know what the baseline was allowed to do.",
-        },
+        { number: "01", title: "Find the step everyone waits on", text: "Start with the work that stalls a team, not with the model." },
+        { number: "02", title: "Connect what's already there", text: "The agent works inside the tools the team uses today." },
+        { number: "03", title: "Put the rules in code", text: "Approvals and limits are enforced by the system, not requested in a prompt." },
+        { number: "04", title: "Measure before claiming", text: "Blind evals, frozen code, and results measured against a baseline." },
       ],
     },
 
-    workingWithPeople: {
-      eyebrow: "Working with people",
-      text:
-        "I've taken a client's goals for an education platform redesign through to launch, taught AI and applied data engineering to cohorts of about 30 to get them job ready, and turned a CTO's business goals into technical requirements. Getting the room to understand a system is part of shipping it.",
-    },
-
     experience: {
-      eyebrow: "06 · Experience",
+      eyebrow: "Experience",
       heading: "Where the work happened.",
+      lead: "Open any role for the highlights.",
       roles: [
         {
           company: "Apple Maps",
           title: "Data Engineer",
           period: "Feb 2025 to present",
-          subheading: "Data Health team · Austin, TX",
           highlights: [
-            "Identified a review bottleneck blocking data changes from other teams, then deployed an agent that checks each request to unlock a protected map feature against the surrounding map data and the internal specification, flags effects on other features, and returns a documented recommendation a reviewer approves or overrides. Reviewers accept 94% of its recommendations, and each override becomes a new rule. Two month backlog cleared in two weeks; 30 to 350+ tickets a day.",
-            "Built a Python tool that manages map edit permissions for protected features: it lets an approved editor make a change, then locks the feature again. It connects ticketing, repository and map data systems over OAuth2 and cut turnaround time by about 50%.",
-            "Run and tune machine learning jobs that automatically fix data check failures. They have resolved hundreds of thousands of failures across a 50+ region pipeline on Spark, Iceberg on S3 and Snowflake.",
-            "Cut failures that block a release by about 40% by moving validation checks upstream and making them more robust, using root cause analysis and the remediation from each incident to refine every check. I also led the response to a building generation incident affecting tens of thousands of buildings, scoping the impact in SQL and QGIS and driving the fix for each.",
+            {
+              label: "Decision Support Agent",
+              text: "Built and rolled out a production agent that reviews every editing team request to change protected map data: it checks the blast radius against existing data, internal specs, org wide policy and leadership direction, and recommends approve or reject. Recommendations accepted 94% of the time; overrides become new rules. Volume rose from 30 to 350+ tickets a day, clearing a growing two month backlog in two weeks.",
+            },
+            {
+              label: "Enterprise Integration",
+              text: "Built a Python tool linking ticketing, code and map data systems over OAuth2, replacing a manual ticket workflow to modify feature states. Cut turnaround 50%.",
+            },
+            {
+              label: "Reliability",
+              text: "Moved data validation checks earlier in the pipeline so production failures surface sooner, refining each check through root cause analysis, cutting failures that block data promotion by more than 40%.",
+            },
+            {
+              label: "Automation",
+              text: "Run rule based remediation through Jenkins that has fixed hundreds of thousands of data errors across a 50+ region pipeline built on Spark, Iceberg on S3 and Snowflake.",
+            },
           ],
         },
         {
           company: "Neural Newsletters",
           title: "Software Engineer",
           period: "May 2024 to Feb 2025",
+          subheading: "Early stage startup",
           highlights: [
-            "Owned the connection to a large language model that powered the product's core personalization feature, refining its instructions against how it behaved in real use.",
-            "Rebuilt an LLM content pipeline that shipped malformed output on nearly every run. A new Postgres schema, CI/CD quality gates and prompt tuning took it to structured output on every run.",
-            "Fixed an N+1 query in the personalization fetch, cutting its latency by about 80%, from 2 s to 400 ms.",
-            "Built the REST API layer and the WebSocket live update infrastructure on Elixir Phoenix and Postgres.",
+            {
+              label: "Pipeline Recovery",
+              text: "Rebuilt an LLM content pipeline that produced broken output on nearly every run. A new Postgres schema, automated quality checks in CI/CD and prompt tuning made the output well formed on every run.",
+            },
+            {
+              label: "Performance",
+              text: "Fixed an N+1 database query in personalization, cutting latency about 80%, from 2 s to 400 ms.",
+            },
           ],
         },
         {
@@ -201,8 +162,7 @@ export const portfolioData = {
           title: "AI Instructor",
           period: "Oct 2023 to Mar 2025",
           highlights: [
-            "Taught AI and applied data engineering to two cohorts of about 30, built to get graduates job ready.",
-            "Ran 4.5 hours a week of office hours and 1:1 mentorship with hands on code review.",
+            { text: "Taught AI and applied data engineering to two cohorts of about 30 students, focused on job readiness." },
           ],
         },
         {
@@ -210,15 +170,9 @@ export const portfolioData = {
           title: "Software Consultant",
           period: "Dec 2022 to May 2024",
           highlights: [
-            "Turned a client's goals for an education platform redesign into scoped work, modernized its frontend and built the backend connectivity it needed, and owned delivery through launch to a few hundred users. QA and reporting workflows kept delivery visible to the client, and I stayed on to support the migration after its acquisition in May 2024.",
-          ],
-        },
-        {
-          company: "Emerald Labs",
-          title: "Software Engineering Intern",
-          period: "May 2022 to Sep 2022",
-          highlights: [
-            "Built frontend components and backend APIs for a decentralized platform redesign in Web3.js, and contributed to integration testing for secure, real time features.",
+            {
+              text: "Scoped the redesign of a client's education platform with their founders, delivered it through launch to a few hundred users, and stayed on to support the migration after its May 2024 acquisition.",
+            },
           ],
         },
       ],
@@ -226,54 +180,14 @@ export const portfolioData = {
 
     education: {
       items: [
-        {
-          degree: "B.S. Computer Science · University of Texas at Dallas",
-          date: "Dec 2022",
-        },
-        {
-          degree: "A.A.S. Business Administration · Austin Community College",
-          date: "May 2020",
-        },
-      ],
-    },
-
-    toolkit: {
-      eyebrow: "Toolkit, grouped by what it's for",
-      columns: [
-        {
-          title: "Build",
-          items: "Python, SQL, TypeScript, JavaScript, React, Node.js, FastAPI, Elixir and Phoenix",
-        },
-        {
-          title: "Data",
-          items: "Spark, Iceberg, Snowflake, Kafka, Airflow, dbt, Postgres, pgvector",
-        },
-        {
-          title: "AI",
-          items:
-            "LangGraph, LangSmith, agent orchestration, MCP servers, RAG, hybrid retrieval and reranking, evals, guardrails, prompt injection, human approval steps",
-        },
-        {
-          title: "Ship",
-          items: "AWS (S3, Lambda), Docker, Jenkins, CI/CD, OAuth2, REST, WebSockets",
-        },
-        {
-          title: "People",
-          items:
-            "Requirements from ambiguous goals, stakeholder partnership, delivery management, teaching, incident response",
-        },
+        { degree: "B.S. Computer Science · UT Dallas", date: "2022" },
+        { degree: "A.A.S. Business Admin · Austin Community College", date: "2020" },
       ],
     },
 
     contact: {
-      eyebrow: "07 · Contact",
-      heading: "Have a team that needs an agent it can trust? Let's talk.",
-      lead: "I reply to email within a day. References are available on request.",
-      mobileLead: "I reply within a day.",
-      emailButton: "Email mmalqaim@gmail.com",
-      mobileEmailButton: "Email me",
-      linkedinButton: "LinkedIn",
-      location: "Austin, TX",
+      heading: "Have a process your team needs to trust? Let's talk.",
+      rows: { email: "Email", linkedin: "LinkedIn", github: "GitHub", location: "Location" },
     },
   },
 
@@ -479,6 +393,17 @@ export const portfolioData = {
   caseStudies: [
     {
       id: "building-around-a-model",
+      // The short form shown on the home cards and the /work rows.
+      row: {
+        name: "Fair baseline study",
+        tags: "Seven systems · One strong baseline",
+        summary: "Seven of my agent systems tested against a strong model given the same tools. The ones that held a guarantee in code were the only ones that won.",
+        stat: {
+          value: "0",
+          rest: "of 4",
+          label: "systems that tried to reason better than the model and beat it",
+        },
+      },
       home: "study",
       card: {
         featured: true,
@@ -906,6 +831,17 @@ export const portfolioData = {
 
     {
       id: "casepilot",
+      // The short form shown on the home cards and the /work rows.
+      row: {
+        name: "CasePilot",
+        tags: "Salesforce · MCP · TypeScript",
+        summary: "Support agent inside Salesforce that sorts cases and drafts replies. Code holds every change for a person to approve.",
+        stat: {
+          value: "39",
+          rest: "of 40",
+          label: "new cases right on every measure, with 0 unapproved changes",
+        },
+      },
       home: "deployment",
       deploymentSummary: {
         customer:
@@ -1108,6 +1044,17 @@ export const portfolioData = {
 
     {
       id: "clearledger",
+      // The short form shown on the home cards and the /work rows.
+      row: {
+        name: "ClearLedger",
+        tags: "Odoo · dbt · Postgres · MCP",
+        summary: "Finance agent that answers questions from a company's ERP. Code makes it flag each known data problem behind a figure.",
+        stat: {
+          value: "192",
+          rest: "of 200",
+          label: "on a blind eval of two unseen companies",
+        },
+      },
       home: "deployment",
       deploymentSummary: {
         customer:
@@ -1298,6 +1245,17 @@ export const portfolioData = {
 
     {
       id: "agentops",
+      // The short form shown on the home cards and the /work rows.
+      row: {
+        name: "AgentOps",
+        tags: "LangGraph · LangSmith",
+        summary: "Incident response agent for on call engineers. Code sets the order of work, blocks any action without approval and logs every step for audit.",
+        stat: {
+          value: "299",
+          rest: "of 300",
+          label: "root causes named correctly on RCAEval, a public benchmark",
+        },
+      },
       home: "deployment",
       deploymentSummary: {
         customer:
@@ -1811,6 +1769,17 @@ export const portfolioData = {
     {
       // The old address apple-llm-triage serves a redirect page (REDIRECTS in src/routePaths.js).
       id: "apple-decision-support-agent",
+      // The short form shown on the home cards and the /work rows.
+      row: {
+        name: "Decision support agent",
+        tags: "Apple Maps · Review queue",
+        summary: "A manual review queue was holding up data changes from other teams. An agent now does the investigation and hands the reviewer a documented recommendation.",
+        stat: {
+          value: "30",
+          rest: "to 350+",
+          label: "tickets a day, more than tenfold the manual rate",
+        },
+      },
       deploymentSummary: {
         problem:
           "Data changes from other teams waited behind a manual review queue. Each unlock request took 5 to 15 minutes of real investigation, the team cleared about 30 a day, and two months of tickets had piled up.",
@@ -2022,6 +1991,17 @@ export const portfolioData = {
 
     {
       id: "erp-data-platform",
+      // The short form shown on the home cards and the /work rows.
+      row: {
+        name: "ERP data platform",
+        tags: "Open source · ERP data engineering",
+        summary: "An ERP's data made traceable for finance and for AI: extraction, finance tables, monitors, failure drills and tools an agent can answer from.",
+        stat: {
+          value: "5",
+          rest: "of 5",
+          label: "deliberate failures caught and recovered from",
+        },
+      },
       deploymentSummary: {
         problem:
           "A company's ERP holds its orders, invoices and payments, but finance cannot trust a number it cannot trace, and an AI assistant built on that data is only as good as the records it reads and the checks around it.",
@@ -2393,6 +2373,17 @@ export const portfolioData = {
 
     {
       id: "analyst-agent",
+      // The short form shown on the home cards and the /work rows.
+      row: {
+        name: "Analyst agent",
+        tags: "Open source · Question to SQL · LangGraph",
+        summary: "Answers business questions by writing SQL, checking it, running it read only and explaining the result, with the query behind every answer.",
+        stat: {
+          value: "102",
+          rest: "of 103",
+          label: "unseen questions answered correctly",
+        },
+      },
       card: {
         featured: false,
         eyebrow: "Open source · Question to SQL · LangGraph",
@@ -2581,6 +2572,17 @@ export const portfolioData = {
 
     {
       id: "collections-agent",
+      // The short form shown on the home cards and the /work rows.
+      row: {
+        name: "Remit",
+        tags: "Open source · Collections agent · Odoo",
+        summary: "Works a finance team's late invoices every morning and writes into the ERP only after a person says yes.",
+        stat: {
+          value: "5",
+          rest: "to 1",
+          label: "days from an invoice going late to its first contact",
+        },
+      },
       card: {
         featured: false,
         eyebrow: "Open source · Collections agent · Odoo",
@@ -3387,6 +3389,16 @@ export const portfolioData = {
 
     {
       id: "apple-integration",
+      // The short form shown on the home cards and the /work rows.
+      row: {
+        name: "Permissions tool",
+        tags: "Apple Maps · Systems integration",
+        summary: "One tool that replaced long command line scripts for permissions on protected map features, and records why each change was made.",
+        stat: {
+          value: "~50%",
+          label: "faster turnaround on lock and unlock requests",
+        },
+      },
       card: {
         featured: false,
         eyebrow: "Apple Maps · Systems integration",
@@ -3530,6 +3542,17 @@ export const portfolioData = {
 
     {
       id: "apple-data-health",
+      // The short form shown on the home cards and the /work rows.
+      row: {
+        name: "Pipeline reliability",
+        tags: "Apple Maps · Data reliability",
+        summary: "Automated repair jobs, release checks and incident response that keep a 50+ region data pipeline shippable.",
+        stat: {
+          value: "~40%",
+          rest: "fewer",
+          label: "failures that block a release",
+        },
+      },
       card: {
         featured: false,
         eyebrow: "Apple Maps · Data reliability",

@@ -1,7 +1,7 @@
-// Tests the approved Look's tokens (TG-06, replacing the R130 twelve-hex tests, which pinned a
-// palette the owner has since replaced): src/look.css holds the Look's colours as variables in a
-// light set and a dark set, src/index.css maps Tailwind's theme onto those variables, and every
-// text and background pair the pages use meets 4.5:1 in both themes (R148, G13). Reads the two
+// Tests the Look's tokens (TG-06, replacing the R130 twelve-hex tests, which pinned a palette
+// the owner has since replaced): src/look.css holds the Look's colours as variables in one set,
+// src/index.css maps Tailwind's theme onto those variables, and every text and background pair
+// the pages use meets 4.5:1 (R148, G13). Reads the two
 // stylesheets and src/components/buttonClasses.js as text; contrast is computed from the parsed
 // hex values, nothing is rendered.
 import fs from 'node:fs';
@@ -18,57 +18,30 @@ const indexHtmlText = fs.readFileSync(path.join(repositoryRoot, 'index.html'), '
 const THEME_BLOCK = indexCssText.match(/@theme\s*\{([\s\S]*?)\n\}/)?.[1] ?? '';
 const INLINE_THEME_BLOCK = indexCssText.match(/@theme inline\s*\{([\s\S]*?)\n\}/)?.[1] ?? '';
 
-// The three declaration blocks of the Look: the light default, the dark set that follows the
-// system unless the visitor picked light, and the dark set a visitor's own pick applies.
+// The Look's one declaration block. The owner's redesign of 2026-12-03 has a single look for
+// every visitor (royal blue bands, pale pages), so there is no dark set to keep in step.
 const LIGHT_BLOCK = blockAfter(lookCssText, /^:root\s*\{/m);
-const SYSTEM_DARK_BLOCK = blockAfter(lookCssText, /:root:not\(\[data-theme="light"\]\)\s*\{/);
-const PICKED_DARK_BLOCK = blockAfter(lookCssText, /:root\[data-theme="dark"\]\s*\{/);
-
-// Variables that do not change with the theme: type families, easings and radii.
-const THEME_INDEPENDENT = ['display', 'body', 'mono', 'glide', 'spring', 'out', 'r-md', 'r-lg', 'r-xl'];
 
 const light = variablesIn(LIGHT_BLOCK);
-const systemDark = variablesIn(SYSTEM_DARK_BLOCK);
-const pickedDark = variablesIn(PICKED_DARK_BLOCK);
 
-describe('the Look has a light and a dark value for every themed variable (TG-06)', () => {
-  it('declares the light set, the system dark set and the picked dark set', () => {
+describe('the Look is one set of variables for every visitor (owner redesign 2026-12-03)', () => {
+  it('declares the set, with the royal blues the bands use', () => {
     expect(Object.keys(light).length).toBeGreaterThan(30);
-    expect(Object.keys(systemDark).length).toBeGreaterThan(20);
-    expect(Object.keys(pickedDark).length).toBeGreaterThan(20);
+    for (const name of ['royal', 'royal-deep', 'royal-night', 'royal-soft']) {
+      expect(light[name]).toMatch(/^#[0-9a-f]{6}$/i);
+    }
   });
 
-  it('gives every themed light variable a value in the system dark set', () => {
-    const themed = Object.keys(light).filter((name) => !THEME_INDEPENDENT.includes(name));
-    const missing = themed.filter((name) => !(name in systemDark));
-    expect(missing).toEqual([]);
-  });
-
-  it('gives every themed light variable a value in the picked dark set', () => {
-    const themed = Object.keys(light).filter((name) => !THEME_INDEPENDENT.includes(name));
-    const missing = themed.filter((name) => !(name in pickedDark));
-    expect(missing).toEqual([]);
-  });
-
-  it('keeps the system dark set and the picked dark set identical so both routes look the same', () => {
-    expect(pickedDark).toEqual(systemDark);
-  });
-
-  it('declares no dark variable that the light set lacks', () => {
-    const unknown = Object.keys(pickedDark).filter((name) => !(name in light));
-    expect(unknown).toEqual([]);
-  });
-
-  it('turns the dark sets on color-scheme dark and the light set on color-scheme light', () => {
+  it('declares color-scheme light', () => {
     expect(LIGHT_BLOCK).toMatch(/color-scheme:\s*light/);
-    expect(SYSTEM_DARK_BLOCK).toMatch(/color-scheme:\s*dark/);
-    expect(PICKED_DARK_BLOCK).toMatch(/color-scheme:\s*dark/);
   });
 
-  it('applies the system dark set only when the visitor has not picked light', () => {
-    expect(lookCssText).toMatch(
-      /@media \(prefers-color-scheme: dark\)\s*\{\s*:root:not\(\[data-theme="light"\]\)/,
-    );
+  it('carries no dark set in any stylesheet, so a system or saved dark setting cannot change the page', () => {
+    for (const name of ['look.css', 'chip.css', 'site.css', 'index.css']) {
+      const cssText = fs.readFileSync(path.join(repositoryRoot, 'src', name), 'utf8');
+      expect(cssText).not.toMatch(/prefers-color-scheme/);
+      expect(cssText).not.toMatch(/data-theme/);
+    }
   });
 
   it('stills every animation and transition under prefers-reduced-motion', () => {
@@ -111,16 +84,16 @@ describe('Tailwind reads the Look through variables (TG-06)', () => {
 });
 
 describe('type, focus and motion rules', () => {
-  it('names the three family stacks', () => {
-    expect(THEME_BLOCK).toMatch(/--font-sans:\s*["']?IBM Plex Sans/i);
-    expect(THEME_BLOCK).toMatch(/--font-mono:\s*["']?IBM Plex Mono/i);
-    expect(THEME_BLOCK).toMatch(/--font-display:\s*["']?Space Grotesk/i);
+  it('names Inter in all three family stacks', () => {
+    expect(THEME_BLOCK).toMatch(/--font-sans:\s*["']?Inter/i);
+    expect(THEME_BLOCK).toMatch(/--font-mono:\s*["']?Inter/i);
+    expect(THEME_BLOCK).toMatch(/--font-display:\s*["']?Inter/i);
   });
 
-  it('names the same three families in the Look variables', () => {
-    expect(light.display).toMatch(/Space Grotesk/);
-    expect(light.body).toMatch(/IBM Plex Sans/);
-    expect(light.mono).toMatch(/IBM Plex Mono/);
+  it('names the same family in the Look variables', () => {
+    expect(light.display).toMatch(/^"Inter"/);
+    expect(light.body).toMatch(/^"Inter"/);
+    expect(light.mono).toMatch(/^"Inter"/);
   });
 
   it('declares a global :focus-visible rule with an outline', () => {
@@ -140,8 +113,9 @@ describe('type, focus and motion rules', () => {
   });
 });
 
-// R148's pairs, now checked in both themes: ink, ink-2 and muted on page, surface and surface-2;
-// on-ink on ink (a filled button); dark-ink and dark-muted on the dark band.
+// R148's pairs: ink, ink-2 and muted on page, surface and surface-2; on-ink on ink (a filled
+// button); dark-ink and dark-muted on the dark band; white on the royal button; the royal
+// eyebrow and link colour on the page and on a surface.
 const PAIRS = [
   ['ink', 'page'],
   ['ink-2', 'page'],
@@ -154,18 +128,16 @@ const PAIRS = [
   ['on-ink', 'ink'],
   ['dark-ink', 'dark'],
   ['dark-muted', 'dark'],
+  ['dark-ink', 'royal-deep'],
+  ['dark-muted', 'royal-mid'],
+  ['on-ink', 'royal'],
+  ['royal', 'page'],
+  ['royal', 'surface'],
 ];
 
-describe('contrast (R148, G13) in both themes', () => {
-  describe.each([
-    ['light', light],
-    ['dark', pickedDark],
-  ])('the %s theme', (themeName, values) => {
-    it.each(PAIRS)('%s on %s meets 4.5:1', (foregroundName, backgroundName) => {
-      const foreground = values[foregroundName] ?? light[foregroundName];
-      const background = values[backgroundName] ?? light[backgroundName];
-      expect(contrastRatio(foreground, background)).toBeGreaterThanOrEqual(4.5);
-    });
+describe('contrast (R148, G13)', () => {
+  it.each(PAIRS)('%s on %s meets 4.5:1', (foregroundName, backgroundName) => {
+    expect(contrastRatio(light[foregroundName], light[backgroundName])).toBeGreaterThanOrEqual(4.5);
   });
 });
 

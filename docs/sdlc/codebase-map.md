@@ -25,7 +25,7 @@ shape. In summary, **confirmed** by reading the tree at this change's head:
   `src/pageMeta.js` writes each page's own title, description, canonical link and Open Graph and
   Twitter tags into the served HTML, so a non-JS reader and a link-preview bot see the real page.
   `src/main.jsx` hydrates that markup instead of rendering from an empty root.
-- Typefaces are IBM Plex Sans, IBM Plex Mono and Space Grotesk, self-hosted through
+- The typeface is Inter (since the 2026-12-03 redesign), self-hosted through
   `@fontsource`, never loaded from Google (ADR 0002, this change).
 - `scripts/forbidden-copy.mjs` and `scripts/check-forbidden-copy.mjs` scan source and built HTML
   for a list of banned strings and both dash characters, so a removed claim cannot come back

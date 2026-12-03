@@ -8,7 +8,7 @@ import CaseStudyTable from './CaseStudyTable';
 import CaseStudyComparisonChart from './CaseStudyComparisonChart';
 import WalkthroughBlock from './WalkthroughBlock';
 import AgentOpsReplay from './AgentOpsReplay';
-import ContactBand from './ContactBand';
+import ContactFooter from './ContactFooter';
 import DeploymentSummary from './DeploymentSummary';
 
 // Literal Tailwind class names, one per supported column count, so Tailwind's scanner sees them
@@ -21,6 +21,9 @@ const DESKTOP_COLUMNS_CLASS = {
   4: 'md:grid-cols-4',
 };
 
+// The page width of a case study, matching the header band above it.
+const pageClasses = 'st-wrap';
+
 function githubSnapshotLabel(linkText) {
   return `${linkText} on GitHub, public repository`;
 }
@@ -32,7 +35,7 @@ function githubSnapshotLabel(linkText) {
  */
 export default function CaseStudyPage() {
   const { slug } = useParams();
-  const { caseStudies, personal } = portfolioData;
+  const { caseStudies } = portfolioData;
   const position = caseStudies.findIndex((study) => study.id === slug);
   if (position === -1) return <NotFoundPage />;
 
@@ -42,33 +45,49 @@ export default function CaseStudyPage() {
   const shownSections = caseStudy.sections.filter((section) => !section.hidden);
 
   return (
-    <main>
-      {caseStudy.banner && <RetiredBanner text={caseStudy.banner} link={caseStudy.bannerLink} />}
-      <CaseStudyHeader caseStudy={caseStudy} />
-      {caseStudy.deploymentSummary && (
-        <section aria-label="Deployment summary" className="px-4 pb-10 sm:px-8 md:px-16">
-          <div className="max-w-4xl rounded-[10px] border border-line bg-surface p-5 sm:p-7">
-            <DeploymentSummary summary={caseStudy.deploymentSummary} />
+    <>
+      <main>
+        <CaseStudyHeader caseStudy={caseStudy} />
+        {caseStudy.banner && <RetiredBanner text={caseStudy.banner} link={caseStudy.bannerLink} />}
+
+        {/* Page one: the summary a reader needs before deciding to go further. */}
+        <div className={`${pageClasses} flex flex-col gap-6 pt-12 pb-14 tab:pt-16`}>
+          {caseStudy.deploymentSummary && (
+            <section
+              aria-label="Deployment summary"
+              className="rounded-[var(--r-lg)] border border-line bg-surface p-5 sm:p-7"
+            >
+              <DeploymentSummary summary={caseStudy.deploymentSummary} />
+            </section>
+          )}
+          <AtAGlanceAndStats caseStudy={caseStudy} />
+        </div>
+
+        {/* Page two: the deep dive. */}
+        <section aria-labelledby="deep-dive-heading" className="border-t border-line bg-surface">
+          <div className={`${pageClasses} pt-12 tab:pt-16`}>
+            <p className="st-eyebrow">The deep dive</p>
+            <h2 id="deep-dive-heading" className="st-h2 mt-3.5">
+              How it works, and how it was tested.
+            </h2>
+          </div>
+          <div className={`${pageClasses} grid grid-cols-1 gap-8 pt-10 md:grid-cols-[220px_1fr] md:gap-12`}>
+            <OnThisPageNav sections={shownSections} />
+            <div className="flex min-w-0 flex-col gap-16 pb-16">
+              {shownSections.map((section) => (
+                <CaseStudySection key={section.id} section={section} />
+              ))}
+
+              <Callout callout={caseStudy.callout} />
+              {caseStudy.disclaimer && <p className="text-sm text-muted">{caseStudy.disclaimer}</p>}
+            </div>
           </div>
         </section>
-      )}
-      <AtAGlanceAndStats caseStudy={caseStudy} />
 
-      <section className="grid grid-cols-1 gap-8 px-4 sm:px-8 md:grid-cols-[220px_1fr] md:gap-12 md:px-16">
-        <OnThisPageNav sections={shownSections} />
-        <div className="flex min-w-0 flex-col gap-16 pb-16">
-          {shownSections.map((section) => (
-            <CaseStudySection key={section.id} section={section} />
-          ))}
-
-          <Callout callout={caseStudy.callout} />
-          {caseStudy.disclaimer && <p className="text-sm text-muted">{caseStudy.disclaimer}</p>}
-        </div>
-      </section>
-
-      <CaseStudyNeighbours previous={previous} next={next} />
-      <ContactBand heading={caseStudy.contactHeading} email={personal.email} />
-    </main>
+        <CaseStudyNeighbours previous={previous} next={next} />
+      </main>
+      <ContactFooter heading={caseStudy.contactHeading} />
+    </>
   );
 }
 
@@ -94,8 +113,8 @@ function RetiredBanner({ text, link }) {
     throw new Error(`Banner link text "${link.text}" must occur exactly once in the banner.`);
   }
   return (
-    <div role="note" className="border-b border-line bg-surface-2 px-4 pt-24 pb-4 sm:px-8 md:px-16">
-      <p className="max-w-4xl text-base text-ink">
+    <div role="note" className="border-b border-line bg-surface-2 py-4">
+      <p className={`${pageClasses} text-base text-ink`}>
         {parts[0]}
         {link && (
           <>
@@ -110,30 +129,33 @@ function RetiredBanner({ text, link }) {
   );
 }
 
+// The blue band at the top: where the study sits, its title, the two-line version of it, and the
+// link to its code where the code is public (or the line saying how to get it).
 function CaseStudyHeader({ caseStudy }) {
   return (
-    <header className={`flex flex-col gap-6 px-4 pb-8 sm:px-8 md:px-16 ${caseStudy.banner ? 'pt-10' : 'pt-24'}`}>
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <p className="font-mono text-xs uppercase tracking-widest text-muted">{caseStudy.eyebrow}</p>
-        {caseStudy.codeLink && (
-          <a
-            href={caseStudy.codeLink.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={githubSnapshotLabel(caseStudy.codeLink.label)}
-            className="font-mono text-xs uppercase tracking-widest text-muted transition-colors hover:text-ink"
-          >
-            {caseStudy.codeLink.label}
-          </a>
-        )}
-        {!caseStudy.codeLink && caseStudy.status && (
-          <span className="font-mono text-xs uppercase tracking-widest text-muted">{caseStudy.status}</span>
-        )}
+    <header className="st-band st-band-study">
+      <div className="st-wrap">
+        <p className="st-band-eyebrow">{caseStudy.eyebrow}</p>
+        <h1>{caseStudy.title}</h1>
+        <p className="st-band-lead">{caseStudy.intro}</p>
+        <div className="st-band-actions">
+          {caseStudy.codeLink && (
+            <a
+              href={caseStudy.codeLink.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={githubSnapshotLabel(caseStudy.codeLink.label)}
+              className="st-btn st-btn-light"
+            >
+              View the code on GitHub
+            </a>
+          )}
+          {!caseStudy.codeLink && caseStudy.status && <span className="st-band-status">{caseStudy.status}</span>}
+          <Link to="/work" className="st-band-back">
+            <span aria-hidden="true">←</span> All case studies
+          </Link>
+        </div>
       </div>
-      <h1 className="max-w-4xl font-display text-4xl font-medium leading-[1.04] tracking-tight text-ink sm:text-6xl">
-        {caseStudy.title}
-      </h1>
-      <p className="max-w-3xl text-lg leading-relaxed text-ink-2 sm:text-xl">{caseStudy.intro}</p>
     </header>
   );
 }
@@ -141,10 +163,13 @@ function CaseStudyHeader({ caseStudy }) {
 function AtAGlanceAndStats({ caseStudy }) {
   const desktopColumnsClass = DESKTOP_COLUMNS_CLASS[caseStudy.atAGlance.length] ?? 'md:grid-cols-4';
   return (
-    <section className="flex flex-col gap-4 px-4 pb-10 sm:px-8 md:px-16">
+    <section aria-label="At a glance" className="flex flex-col gap-4">
       <div className={`grid grid-cols-1 border-y border-line-mid sm:grid-cols-2 ${desktopColumnsClass}`}>
         {caseStudy.atAGlance.map((item, index) => (
-          <div key={item.label} className={`flex flex-col gap-1.5 py-5 ${index > 0 ? 'border-t border-line-mid sm:border-l sm:border-t-0 sm:pl-5' : ''}`}>
+          <div
+            key={item.label}
+            className={`flex flex-col gap-1.5 py-5 ${index > 0 ? 'border-t border-line-mid sm:border-l sm:border-t-0 sm:pl-5' : ''}`}
+          >
             <span className="font-mono text-xs uppercase tracking-widest text-muted">{item.label}</span>
             <span className="text-base text-ink-2">{item.value}</span>
           </div>
@@ -215,13 +240,19 @@ function Block({ block }) {
       return <WalkthroughBlock block={block} />;
     case 'replay':
       // The home page's AgentOps replay, with its skip link pointed at the next section here.
-      return <AgentOpsReplay replay={{ ...portfolioData.homeReplay, skip: { text: 'Skip to the next section', href: block.skipHref } }} />;
+      return (
+        <AgentOpsReplay
+          replay={{ ...portfolioData.homeReplay, skip: { text: 'Skip to the next section', href: block.skipHref } }}
+        />
+      );
     case 'comparison':
       return <CaseStudyComparisonChart {...block} />;
     case 'references':
       return <ReferencesBlock items={block.items} />;
     case 'note':
-      return <p className="border-l-2 border-line-mid pl-4 text-sm leading-relaxed text-muted sm:text-base">{block.text}</p>;
+      return (
+        <p className="border-l-2 border-line-mid pl-4 text-sm leading-relaxed text-muted sm:text-base">{block.text}</p>
+      );
     default:
       throw new Error(`Unknown case-study block type "${block.type}".`);
   }
@@ -309,7 +340,10 @@ function CardsBlock({ items }) {
         const note = isString ? item : item.note;
         const emphasis = !isString && item.emphasis;
         return (
-          <div key={index} className={`rounded-[10px] border bg-surface p-4 ${emphasis ? 'border-ink' : 'border-line'}`}>
+          <div
+            key={index}
+            className={`rounded-[10px] border bg-surface p-4 ${emphasis ? 'border-ink' : 'border-line'}`}
+          >
             {title && <p className="font-display text-sm font-semibold text-ink">{title}</p>}
             <p className="text-sm text-ink-2">{note}</p>
           </div>
@@ -363,15 +397,17 @@ function Callout({ callout }) {
 
 function CaseStudyNeighbours({ previous, next }) {
   return (
-    <nav aria-label="Case studies" className="flex flex-col gap-4 border-t border-line-mid px-4 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-8 md:px-16">
-      <Link to={`/work/${previous.id}`} rel="prev" className="flex flex-col gap-1">
-        <span className="font-mono text-xs uppercase tracking-widest text-muted">Previous</span>
-        <span className="font-display text-base font-semibold text-ink">{previous.title}</span>
-      </Link>
-      <Link to={`/work/${next.id}`} rel="next" className="flex flex-col gap-1 sm:items-end sm:text-right">
-        <span className="font-mono text-xs uppercase tracking-widest text-muted">Next case study</span>
-        <span className="font-display text-base font-semibold text-ink">{next.title}</span>
-      </Link>
+    <nav aria-label="Case studies" className="border-t border-line bg-surface">
+      <div className={`${pageClasses} flex flex-col gap-4 py-10 sm:flex-row sm:items-center sm:justify-between`}>
+        <Link to={`/work/${previous.id}`} rel="prev" className="flex flex-col gap-1">
+          <span className="font-mono text-xs uppercase tracking-widest text-muted">Previous</span>
+          <span className="font-display text-base font-semibold text-ink">{previous.title}</span>
+        </Link>
+        <Link to={`/work/${next.id}`} rel="next" className="flex flex-col gap-1 sm:items-end sm:text-right">
+          <span className="font-mono text-xs uppercase tracking-widest text-muted">Next case study</span>
+          <span className="font-display text-base font-semibold text-ink">{next.title}</span>
+        </Link>
+      </div>
     </nav>
   );
 }

@@ -11,8 +11,8 @@ const SITE_NAME = portfolioData.personal.name;
 describe('pageMetaFor (G16)', () => {
   it('describes the home page', () => {
     expect(pageMetaFor('/')).toEqual({
-      title: `${SITE_NAME}, Forward Deployed Engineer`,
-      description: portfolioData.home.hero.lead,
+      title: `${SITE_NAME}, Data Engineer | AI Solutions Deployment`,
+      description: portfolioData.home.metaDescription,
       canonical: SITE_URL,
       ogImage: `${SITE_URL}og.png`,
     });

@@ -44,16 +44,11 @@ const KNOWN_BLOCK_TYPES = new Set([
   "note",
 ]);
 
-// Copied verbatim from plan section 4.3 (home stats) and plan section 6 (approved facts table).
-// 2026-10-21: the Studbook 100% stat removed at the owner's word; Apple numbers only.
-const pinnedHomeStats = ["30 to 350+", "2 weeks", "~50%", "~40%"];
-
 const pinnedRoleDates = [
   "Feb 2025 to present",
   "May 2024 to Feb 2025",
   "Oct 2023 to Mar 2025",
   "Dec 2022 to May 2024",
-  "May 2022 to Sep 2022",
 ];
 
 const pinnedRoleTitles = [
@@ -61,15 +56,6 @@ const pinnedRoleTitles = [
   "Software Engineer",
   "AI Instructor",
   "Software Consultant",
-  "Software Engineering Intern",
-];
-
-const pinnedToolkit = [
-  "Python, SQL, TypeScript, JavaScript, React, Node.js, FastAPI, Elixir and Phoenix",
-  "Spark, Iceberg, Snowflake, Kafka, Airflow, dbt, Postgres, pgvector",
-  "LangGraph, LangSmith, agent orchestration, MCP servers, RAG, hybrid retrieval and reranking, evals, guardrails, prompt injection, human approval steps",
-  "AWS (S3, Lambda), Docker, Jenkins, CI/CD, OAuth2, REST, WebSockets",
-  "Requirements from ambiguous goals, stakeholder partnership, delivery management, teaching, incident response",
 ];
 
 // R154: the featured card's four values (D52: 40, not 28) and the WorkHorse case-study stats.
@@ -109,14 +95,13 @@ const DECISION_SITUATION =
 const DECISION_SITUATION_PARAGRAPHS = ["Some features in the map, such as buildings and roads, are locked so they can't be edited by accident. When a team needs to change one, they file an unlock request, and someone on our side reviews it before the edit can go ahead.", "The review was not a rubber stamp. For each request someone had to pull up the feature and everything around it, check the proposed edit against internal specification, and work out what else it would affect, including problems that would only show up further down the pipeline. Each review took 5 to 15 minutes, depending on the request, and the team got through about 30 a day. The queue grew faster than that. About two months of tickets had piled up, and teams across the pipeline were waiting on them.", "Building a fix was not part of my assigned role. I took it on anyway."];
 const DECISION_CALLOUT =
   "Find the review step everyone waits on, then separate the investigation from the judgment. Most review bottlenecks are not slow because the decision is hard, they are slow because the work required to make the decision has to be redone by hand every time. Automate that work, leave the judgment with the person accountable for it, and give them the evidence to disagree.";
-const PRINCIPLE_ONE =
-  "At Apple, a review queue was blocking data changes from other teams. I built an agent that does the investigation and hands the reviewer a documented recommendation, and the backlog hasn't come back.";
-// 2026-11-25: the non-technical angle (owner brief): headline and lead replace the 2026-11-24 ones.
-const HERO_HEADING = "I build AI agents nontechnical teams can trust, with the rules in code, not in the prompt.";
-const HERO_LEAD =
-  "Most teams get AI as a chat window and a list of \"don't do that\" corrections in the prompt. A prompt is a request, and one odd email or one bad row of data can be enough to undo it. I connect agents to the systems a business already runs on, such as a Salesforce support queue, a finance warehouse or a live online shop, and put the rules that matter in code: what the agent may change, that a person approves it, and when it has to say it cannot answer. Then I test each one against a strong model with the same tools, and say where mine wins and where it doesn't. By day I'm a data engineer at Apple Maps.";
+const PRINCIPLE_ONE = "Start with the work that stalls a team, not with the model.";
+// 2026-12-03 (owner): the redesign's headline and its two lines on AgentOps.
+const HERO_HEADING = "AI agents teams can trust.";
+const HERO_SUB =
+  "AgentOps investigates an outage, proposes a fix with evidence, and waits for a person to approve.";
 const RESUME_BULLET =
-  "Identified a review bottleneck blocking data changes from other teams, then deployed an agent that checks each request to unlock a protected map feature against the surrounding map data and the internal specification, flags effects on other features, and returns a documented recommendation a reviewer approves or overrides. Reviewers accept 94% of its recommendations, and each override becomes a new rule. Two month backlog cleared in two weeks; 30 to 350+ tickets a day.";
+  "Built and rolled out a production agent that reviews every editing team request to change protected map data: it checks the blast radius against existing data, internal specs, org wide policy and leadership direction, and recommends approve or reject. Recommendations accepted 94% of the time; overrides become new rules. Volume rose from 30 to 350+ tickets a day, clearing a growing two month backlog in two weeks.";
 const DECISION_FLOW_TITLES = [
   "Unlock request",
   "Map snapshot of the target feature and its neighbors",
@@ -535,16 +520,12 @@ function findSection(caseStudy, id) {
 // line and principles 03 and 04.
 function workhorseAndStudbookStrings(data) {
   const workhorse = data.caseStudies.find((study) => study.id === "workhorse");
-  const buildingWorkHorse = data.home.hero.rightNow.items.find(
-    (item) => item.title === "Building WorkHorse",
-  );
   const principles03and04 = data.home.principles.items.filter((item) =>
     ["03", "04"].includes(item.number),
   );
 
   return [
     ...collectStrings(workhorse),
-    ...collectStrings(buildingWorkHorse),
     ...collectStrings(principles03and04),
   ];
 }
@@ -633,22 +614,12 @@ describe("portfolioData", () => {
     expect(collectStrings(portfolioData).join(" ")).not.toMatch(/\bresume\b/i);
   });
 
-  it("carries the five pinned home stat values in order (R138, G14)", () => {
-    expect(portfolioData.home.stats.items.map((item) => item.value)).toEqual(pinnedHomeStats);
-  });
-
-  it("carries the five pinned role date strings and titles in order (R138, G14)", () => {
+  it("carries the four pinned role date strings and titles in order (R138, G14)", () => {
     expect(portfolioData.home.experience.roles.map((role) => role.period)).toEqual(
       pinnedRoleDates,
     );
     expect(portfolioData.home.experience.roles.map((role) => role.title)).toEqual(
       pinnedRoleTitles,
-    );
-  });
-
-  it("carries the five pinned toolkit lists in order (R138, G14)", () => {
-    expect(portfolioData.home.toolkit.columns.map((column) => column.items)).toEqual(
-      pinnedToolkit,
     );
   });
 
@@ -744,16 +715,12 @@ describe("portfolioData", () => {
     });
   });
 
-  it("keeps tens of thousands as the incident count in all three places (R162)", () => {
-    const appleRole = portfolioData.home.experience.roles.find((role) =>
-      role.highlights?.some((text) => text.includes("building generation incident")),
-    );
+  // 2026-12-03: the experience bullets now follow the resume, which does not carry the incident,
+  // so the count lives in the two places on the data health page.
+  it("keeps tens of thousands as the incident count in both places on the data health page (R162)", () => {
     const dataHealth = findCaseStudy("apple-data-health");
     const incidentText = findSection(dataHealth, "incident").blocks[0].text;
 
-    expect(appleRole.highlights.join(" ")).toContain(
-      "led the response to a building generation incident affecting tens of thousands of buildings, scoping the impact in SQL and QGIS",
-    );
     expect(dataHealth.stats[2]).toEqual({
       value: "Tens of thousands",
       label: "buildings triaged in one incident I led",
@@ -794,11 +761,12 @@ describe("portfolioData", () => {
   });
 
   // The WorkHorse case study and its code link were removed on 2026-10-25 (owner's request).
-  it("carries the hero's codeLine (R153, R154)", () => {
-    expect(portfolioData.home.hero.codeLine).toEqual({
-      text: "The code is public on GitHub",
-      href: portfolioData.personal.github,
-    });
+  it("points the hero's code button at the public AgentOps repository (R153, R154)", () => {
+    const { hero } = portfolioData.home;
+
+    expect(hero.codeCta).toBe("View the code");
+    expect(hero.codeHref).toBe(portfolioData.personal.repositories.agentops);
+    expect(hero.primaryTo).toBe("/work/agentops");
   });
 
   it("has every paragraph link.text occur exactly once in its own text (interface (f), R153)", () => {
@@ -840,11 +808,12 @@ describe("portfolioData", () => {
     expect(JSON.stringify(portfolioData)).not.toMatch(/paddock/i);
   });
 
-  it("writes the edX bullet as 1:1 mentorship, never 1 Technical Mentorship (R138, G14)", () => {
+  it("writes the edX bullet in the resume's words, never 1 Technical Mentorship (R138, G14)", () => {
     const edx = portfolioData.home.experience.roles.find((role) => role.company === "edX");
-    const bulletText = edx.highlights.join(" ");
 
-    expect(bulletText).toContain("1:1 mentorship");
+    expect(edx.highlights).toEqual([
+      { text: "Taught AI and applied data engineering to two cohorts of about 30 students, focused on job readiness." },
+    ]);
     expect(collectStrings(portfolioData).join(" ")).not.toContain("1 Technical Mentorship");
   });
 
@@ -908,13 +877,13 @@ describe("portfolioData", () => {
     expect(personal.email).toBe("mmalqaim@gmail.com");
   });
 
-  it("carries the document's hero h1 and lead word for word, with the mobile lead identical (R1)", () => {
+  // 2026-12-03 (owner): the hero is one short headline and two lines on AgentOps.
+  it("carries the hero headline and its two lines on AgentOps word for word (R1)", () => {
     const { hero } = portfolioData.home;
 
     expect(hero.heading).toBe(HERO_HEADING);
-    expect(hero.lead).toBe(HERO_LEAD);
-    expect(hero.mobileLead).toBe(hero.lead);
-    for (const text of [hero.heading, hero.lead, hero.mobileLead]) {
+    expect(hero.sub).toBe(HERO_SUB);
+    for (const text of [hero.heading, hero.sub]) {
       expect(text).not.toMatch(/messy|\bvia\b|[–—]/i);
     }
   });
@@ -978,34 +947,15 @@ describe("portfolioData", () => {
   it("replaces every deciding description with the resume's or document's words (R8)", () => {
     const { home } = portfolioData;
 
-    expect(home.stats.items[0]).toEqual({
-      value: "30 to 350+",
-      label: "Tickets a day",
-      context: "Decision support agent I built at Apple",
-      mobileText: "tickets a day, decision support agent at Apple",
-    });
-    expect(home.hero.rightNow.items[0]).toEqual({
-      title: "At Apple Maps",
-      text: "Running a decision support agent and data health tooling for a pipeline spanning 50+ regions",
-    });
-    // 2026-11-25: the non-technical angle; the line names the rule the deployments follow.
-    expect(home.hero.rightNow.items[1]).toEqual({
-      title: "Putting the rules in code",
-      text: "Which rules belong in code rather than the prompt, tested against a strong model with the same tools",
-    });
     expect(home.principles.items[0].text).toBe(PRINCIPLE_ONE);
     expect(home.experience.roles[0].company).toBe("Apple Maps");
-    expect(home.experience.roles[0].highlights[0]).toBe(RESUME_BULLET);
-    expect(home.toolkit.columns[2].items).toBe(
-      "LangGraph, LangSmith, agent orchestration, MCP servers, RAG, hybrid retrieval and reranking, evals, guardrails, prompt injection, human approval steps",
-    );
+    expect(home.experience.roles[0].highlights[0]).toEqual({ label: "Decision Support Agent", text: RESUME_BULLET });
   });
 
   it("names the employer Apple Maps in every slot and never via TCS (R2)", () => {
     const appleStudies = ["apple-decision-support-agent", "apple-integration", "apple-data-health"].map(findCaseStudy);
 
     expect(portfolioData.home.experience.roles[0].company).toBe("Apple Maps");
-    expect(portfolioData.home.hero.rightNow.items[0].title).toBe("At Apple Maps");
     for (const study of appleStudies) {
       expect(study.eyebrow.startsWith("Case study · Apple Maps · ")).toBe(true);
       expect(study.card.eyebrow.startsWith("Apple Maps · ")).toBe(true);

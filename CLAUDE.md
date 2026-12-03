@@ -26,7 +26,7 @@ recruiters. No backend, no database, no auth, no visitor data collection.
    `src/components/`, one file each.
 4. All copy, metrics and case studies come from `src/data/portfolioData.js`.
    Nothing is fetched at runtime.
-5. The only outbound calls are the self-hosted IBM Plex and Space Grotesk typefaces (served from
+5. The only outbound calls are the self-hosted Inter typeface (served from
    this site, not Google), a LinkedIn link, and `mailto:` links. Full detail in
    `docs/sdlc/codebase-map.md`.
 
@@ -34,7 +34,9 @@ recruiters. No backend, no database, no auth, no visitor data collection.
 
 - Branches: `wh/<change-id>`; commits: conventional
 - Content changes go in `src/data/portfolioData.js`, never inline in a component
-- Styling is Tailwind utility classes in JSX; shared tokens and keyframes in `src/index.css`
+- Styling is Tailwind utility classes in JSX; shared tokens and keyframes in `src/index.css`.
+  The header, hero, home sections, case-study rows and footer use the `st-` classes in
+  `src/site.css`; colours come from the variables in `src/look.css` (one look, no dark set)
 - Tests, when they exist, live next to the component as `*.test.jsx`; never edit a test to make
   it pass
 - No analytics, cookies, tracking pixels, embedded widgets or hosted forms. Ever.

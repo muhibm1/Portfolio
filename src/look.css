@@ -1,92 +1,42 @@
-/* The approved Look (TG-06): every colour, radius, shadow and easing the site uses, as variables.
-   Light is the default. Dark follows the visitor's system setting unless they picked light, and a
-   picked dark always wins. public/theme-init.js sets data-theme on <html> before first paint.
+/* The site's look: every colour, radius, shadow and easing it uses, as variables. One look for
+   every visitor: royal blue bands with white type, and pale blue-white pages with navy ink.
    src/index.css maps these variables onto Tailwind's theme, so classes such as bg-page and
-   text-ink read the variable and change with the theme. The values below are the Look's own,
-   copied word for word. Fonts are the bundled ones loaded in src/main.jsx, never a Google host. */
+   text-ink read the variable. Fonts are the bundled ones loaded in src/main.jsx, never a Google
+   host. */
 :root {
   color-scheme: light;
-  --page: #fbfbfd; --surface: #ffffff; --surface-2: #f5f5f7; --surface-log: #fdfdfe;
-  --line: #e3e3e8; --line-soft: #f0f0f3; --line-mid: #d2d2d7; --line-strong: #c7c7cc; --hairline: rgba(0,0,0,.07);
-  --ink: #1d1d1f; --ink-2: #424245; --muted: #6e6e73; --ink-hover: #000000; --on-ink: #ffffff;
-  --grey: #8e8e93; --grey-2: #aeaeb2; --was: #8e8e93;
-  --underline: rgba(29,29,31,.3); --ring-soft: rgba(29,29,31,.08); --edge: rgba(0,0,0,0);
-  --dark: #0b0b0d; --dark-2: #161618; --dark-ink: #f5f5f7; --dark-muted: #a1a1a6;
-  --dark-edge: rgba(245,245,247,.15); --dark-edge-strong: rgba(245,245,247,.4);
-  --peach: #f7bea9; --haze: #f0ecf3; --lilac: #d8c3f3; --glow-base: #f6f2f3; --peach-ring: rgba(247,190,169,.38);
-  --glow-1: rgba(247,190,169,.95); --glow-1-out: rgba(247,190,169,0);
-  --glow-2: rgba(216,195,243,.95); --glow-2-out: rgba(216,195,243,0);
-  --glow-3: rgba(240,236,243,.95); --glow-3-out: rgba(240,236,243,0);
+  --royal: #2348d8; --royal-hover: #1b3bb8; --royal-top: #1a36a8; --royal-mid: #0e2170;
+  --royal-deep: #0c1c5c; --royal-night: #081240; --royal-soft: #a9bcff; --royal-accent: #8fa8ff;
+  --page: #f5f7fd; --surface: #ffffff; --surface-2: #edf1fb; --surface-log: #fafbfe;
+  --line: #dbe1f3; --line-soft: #e9edf8; --line-mid: #c9d2ea; --line-strong: #b3bedd; --hairline: rgba(12,28,92,.08);
+  --ink: #0d1530; --ink-2: #4a5474; --muted: #5d6786; --ink-hover: #1b3bb8; --on-ink: #ffffff;
+  --grey: #8791ad; --grey-2: #a9b2ca; --was: #8791ad;
+  --underline: rgba(13,21,48,.3); --ring-soft: rgba(13,21,48,.08); --edge: rgba(0,0,0,0);
+  --dark: #081240; --dark-2: #0c1c5c; --dark-ink: #eef2ff; --dark-muted: #b3bfe8;
+  --dark-edge: rgba(169,188,255,.2); --dark-edge-strong: rgba(169,188,255,.45);
+  --peach: #8fa8ff; --haze: #e9eefc; --lilac: #a9bcff; --glow-base: #eef2fd; --peach-ring: rgba(143,168,255,.38);
+  --glow-1: rgba(143,168,255,.9); --glow-1-out: rgba(143,168,255,0);
+  --glow-2: rgba(169,188,255,.9); --glow-2-out: rgba(169,188,255,0);
+  --glow-3: rgba(233,238,252,.95); --glow-3-out: rgba(233,238,252,0);
   --cool-1: .45; --cool-2: .2; --cool-3: .1;
-  --f-paper: #ffffff; --f-face: #ffffff; --f-s0: #d9d9dd; --f-s1: #e4e4e8; --f-s2: #ededf0; --f-s3: #f4f4f6;
-  --f-hi: #26262a; --f-mid: #8a8a8f; --f-lo: #b4b4b8; --f-faint: #d8d8dc; --f-lit: #000000; --f-halo: #8a8a80; --f-halo-o: .32; --f-dot: #3a3a3e;
-  --f-on-top: #fdebe3; --f-on-shade: #f6ddd2;
-  --f-lit-top: #ffffff; --f-lit-shade: #eeeeeb;
-  --display: "Space Grotesk", "IBM Plex Sans", system-ui, sans-serif;
-  --body: "IBM Plex Sans", system-ui, sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --f-paper: #ffffff; --f-face: #ffffff; --f-s0: #d5dbee; --f-s1: #e0e5f4; --f-s2: #eaeef8; --f-s3: #f2f5fb;
+  --f-hi: #17204a; --f-mid: #7f89a8; --f-lo: #aab3cc; --f-faint: #d3d9ea; --f-lit: #000000; --f-halo: #7f89a8; --f-halo-o: .32; --f-dot: #2a3460;
+  --f-on-top: #e3eaff; --f-on-shade: #d2dcfb;
+  --f-lit-top: #ffffff; --f-lit-shade: #eaeef8;
+  --display: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --glide: cubic-bezier(0.22, 1, 0.36, 1);
   --spring: cubic-bezier(0.34, 1.32, 0.64, 1);
   --out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  --r-md: 8px; --r-lg: 14px; --r-xl: 32px;
-  --shadow-window: 0 1px 2px rgba(0,0,0,.04), 0 24px 60px -24px rgba(20,20,40,.18);
-  --shadow-lift: 0 1px 2px rgba(0,0,0,.05), 0 10px 30px -12px rgba(20,20,40,.22);
-  --shadow-warm: 0 40px 80px -40px rgba(120,70,60,.35);
-  --shadow-flat: 0 1px 2px rgba(0,0,0,.05);
-  --shadow-curtain: 0 30px 60px -30px rgba(0,0,0,.35);
+  --r-md: 8px; --r-lg: 16px; --r-xl: 32px;
+  --shadow-window: 0 1px 2px rgba(12,28,92,.05), 0 24px 60px -24px rgba(12,28,92,.2);
+  --shadow-lift: 0 1px 2px rgba(12,28,92,.05), 0 24px 40px -30px rgba(12,28,92,.45);
+  --shadow-warm: 0 40px 80px -40px rgba(35,72,216,.35);
+  --shadow-flat: 0 1px 2px rgba(12,28,92,.05);
+  --shadow-curtain: 0 30px 60px -30px rgba(8,18,64,.35);
 }
 
-/* Dark theme: follows the system unless the visitor picked light; the visitor's dark pick always wins. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-color-scheme: dark;
-    --page: #0f0f11; --surface: #18181b; --surface-2: #212125; --surface-log: #141417;
-    --line: #2e2e33; --line-soft: #26262a; --line-mid: #3c3c42; --line-strong: #55555c; --hairline: rgba(255,255,255,.09);
-    --ink: #f5f5f7; --ink-2: #d2d2d7; --muted: #a8a8ae; --ink-hover: #ffffff; --on-ink: #0b0b0d;
-    --grey: #7c7c82; --grey-2: #636368; --was: #77777d;
-    --underline: rgba(245,245,247,.35); --ring-soft: rgba(245,245,247,.12); --edge: rgba(255,255,255,.08);
-    --dark: #000000; --dark-2: #111113; --dark-ink: #f5f5f7; --dark-muted: #a1a1a6;
-    --dark-edge: rgba(245,245,247,.15); --dark-edge-strong: rgba(245,245,247,.4);
-    --peach: #f7bea9; --haze: #f0ecf3; --lilac: #d8c3f3; --glow-base: #251a22; --peach-ring: rgba(247,190,169,.26);
-    --glow-1: rgba(247,190,169,.46); --glow-1-out: rgba(247,190,169,0);
-    --glow-2: rgba(216,195,243,.38); --glow-2-out: rgba(216,195,243,0);
-    --glow-3: rgba(240,236,243,.1); --glow-3-out: rgba(240,236,243,0);
-    --cool-1: .28; --cool-2: .15; --cool-3: .08;
-    --f-paper: #18181b; --f-face: #1f1f23; --f-s0: #111114; --f-s1: #151518; --f-s2: #1a1a1e; --f-s3: #1e1e22;
-    --f-hi: #d6d6da; --f-mid: #6c6c72; --f-lo: #424248; --f-faint: #2c2c31; --f-lit: #ffffff; --f-halo: #050505; --f-halo-o: .9; --f-dot: #e6e6e6;
-    --f-on-top: #4a332b; --f-on-shade: #35251f;
-    --f-lit-top: #2c2c31; --f-lit-shade: #232327;
-    --shadow-window: 0 1px 2px rgba(0,0,0,.5), 0 24px 60px -24px rgba(0,0,0,.75), inset 0 0 0 1px rgba(255,255,255,.02);
-    --shadow-lift: 0 1px 2px rgba(0,0,0,.5), 0 10px 30px -12px rgba(0,0,0,.65);
-    --shadow-warm: 0 40px 80px -40px rgba(247,190,169,.22);
-    --shadow-flat: 0 1px 2px rgba(0,0,0,.4);
-    --shadow-curtain: 0 30px 60px -30px rgba(0,0,0,.8);
-  }
-}
-:root[data-theme="dark"] {
-color-scheme: dark;
-    --page: #0f0f11; --surface: #18181b; --surface-2: #212125; --surface-log: #141417;
-    --line: #2e2e33; --line-soft: #26262a; --line-mid: #3c3c42; --line-strong: #55555c; --hairline: rgba(255,255,255,.09);
-    --ink: #f5f5f7; --ink-2: #d2d2d7; --muted: #a8a8ae; --ink-hover: #ffffff; --on-ink: #0b0b0d;
-    --grey: #7c7c82; --grey-2: #636368; --was: #77777d;
-    --underline: rgba(245,245,247,.35); --ring-soft: rgba(245,245,247,.12); --edge: rgba(255,255,255,.08);
-    --dark: #000000; --dark-2: #111113; --dark-ink: #f5f5f7; --dark-muted: #a1a1a6;
-    --dark-edge: rgba(245,245,247,.15); --dark-edge-strong: rgba(245,245,247,.4);
-    --peach: #f7bea9; --haze: #f0ecf3; --lilac: #d8c3f3; --glow-base: #251a22; --peach-ring: rgba(247,190,169,.26);
-    --glow-1: rgba(247,190,169,.46); --glow-1-out: rgba(247,190,169,0);
-    --glow-2: rgba(216,195,243,.38); --glow-2-out: rgba(216,195,243,0);
-    --glow-3: rgba(240,236,243,.1); --glow-3-out: rgba(240,236,243,0);
-    --cool-1: .28; --cool-2: .15; --cool-3: .08;
-    --f-paper: #18181b; --f-face: #1f1f23; --f-s0: #111114; --f-s1: #151518; --f-s2: #1a1a1e; --f-s3: #1e1e22;
-    --f-hi: #d6d6da; --f-mid: #6c6c72; --f-lo: #424248; --f-faint: #2c2c31; --f-lit: #ffffff; --f-halo: #050505; --f-halo-o: .9; --f-dot: #e6e6e6;
-    --f-on-top: #4a332b; --f-on-shade: #35251f;
-    --f-lit-top: #2c2c31; --f-lit-shade: #232327;
-    --shadow-window: 0 1px 2px rgba(0,0,0,.5), 0 24px 60px -24px rgba(0,0,0,.75), inset 0 0 0 1px rgba(255,255,255,.02);
-    --shadow-lift: 0 1px 2px rgba(0,0,0,.5), 0 10px 30px -12px rgba(0,0,0,.65);
-    --shadow-warm: 0 40px 80px -40px rgba(247,190,169,.22);
-    --shadow-flat: 0 1px 2px rgba(0,0,0,.4);
-    --shadow-curtain: 0 30px 60px -30px rgba(0,0,0,.8);
-}
 
 html { background: var(--page); scroll-padding-top: 76px; }
 @media (max-width: 759px) { html { scroll-padding-top: 100px; } }
@@ -568,29 +518,13 @@ summary.wt-steps-h { cursor: pointer; font-size: 17px; color: var(--ink-2, var(-
 
 /* The architecture drawing (CaseStudyArchitecture): the owner's own diagram, kept as he drew it
    (purple for his data, teal for code with no model, orange for the retrieval path, blue for the
-   agent interface), with each colour pair redefined for dark mode. */
+   agent interface). */
 :root {
   --arch-data: #7c6fd6; --arch-data-bg: #efecfb;
   --arch-code: #3d9b8b; --arch-code-bg: #e9f5f2;
   --arch-rag: #cf4e1c; --arch-rag-bg: #fdf1e9; --arch-rag-ink: #c2410c;
   --arch-agent: #4a6fe0; --arch-agent-bg: #eef2fd;
   --arch-edge: #6b7280;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --arch-data: #9d92ec; --arch-data-bg: #221f38;
-    --arch-code: #4fb8a6; --arch-code-bg: #12302b;
-    --arch-rag: #ef7a45; --arch-rag-bg: #37200f; --arch-rag-ink: #f59a6c;
-    --arch-agent: #7d9bff; --arch-agent-bg: #172040;
-    --arch-edge: #9a9aa2;
-  }
-}
-:root[data-theme="dark"] {
-  --arch-data: #9d92ec; --arch-data-bg: #221f38;
-  --arch-code: #4fb8a6; --arch-code-bg: #12302b;
-  --arch-rag: #ef7a45; --arch-rag-bg: #37200f; --arch-rag-ink: #f59a6c;
-  --arch-agent: #7d9bff; --arch-agent-bg: #172040;
-  --arch-edge: #9a9aa2;
 }
 .arch-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); }
 .arch-legend li { display: flex; align-items: center; gap: 7px; }
