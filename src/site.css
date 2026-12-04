@@ -170,3 +170,37 @@ a:hover > .st-arrow, a:hover .st-go { transform: translateX(3px); }
   .st-hero h1 { font-size: 40px; }
   .st-who span { font-size: 12px; }
 }
+
+/* System design drawings in case studies (CaseStudySystemDiagram). One shared language for every
+   project: blue marks where a person decides and where a guarantee is held in code. */
+.sd-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0; padding: 0; list-style: none; font-size: 13px; color: var(--ink-2); }
+.sd-legend li { display: inline-flex; align-items: center; gap: 8px; }
+.sd-swatch { display: inline-block; width: 24px; height: 14px; border-radius: 4px; }
+.sd-swatch-system { background: var(--surface-2); border: 1px solid var(--line-strong); }
+.sd-swatch-model { background: var(--haze); border: 1px solid var(--royal-accent); }
+.sd-swatch-code { background: var(--surface); border: 1.5px solid var(--ink); }
+.sd-swatch-key { background: var(--surface); outline: 1.5px solid var(--ink); border: 2px solid var(--royal); outline-offset: 1px; }
+.sd-swatch-person { background: var(--royal-deep); }
+.sd-swatch-store { background: var(--surface); border: 1px solid var(--ink-2); box-shadow: inset 0 3px 0 var(--line-mid); }
+.sd-swatch-obs { background: var(--surface); border: 1.5px dashed var(--royal); }
+.sd-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 12px; }
+.sd-svg { display: block; width: 100%; min-width: 760px; height: auto; font-family: var(--body); }
+.sd-box { stroke-width: 1.4; }
+.sd-system .sd-box { fill: var(--surface-2); stroke: var(--line-strong); stroke-width: 1; }
+.sd-model .sd-box { fill: var(--haze); stroke: var(--royal-accent); stroke-width: 1.2; }
+.sd-code .sd-box, .sd-key .sd-box { fill: var(--surface); stroke: var(--ink); }
+.sd-key-ring { fill: none; stroke: var(--royal); stroke-width: 2; }
+.sd-person .sd-box { fill: var(--royal-deep); stroke: var(--royal-deep); }
+.sd-store .sd-box { fill: var(--surface); stroke: var(--ink-2); stroke-width: 1; }
+.sd-store-lid { stroke: var(--line-mid); stroke-width: 5; }
+.sd-obs .sd-box { fill: var(--surface); stroke: var(--royal); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.sd-title { font-size: 14px; font-weight: 600; fill: var(--ink); }
+.sd-sub { font-size: 12px; fill: var(--ink-2); }
+.sd-person .sd-title { fill: #fff; }
+.sd-person .sd-sub { fill: var(--royal-soft); }
+.sd-edge { fill: none; stroke: var(--ink-2); stroke-width: 1.4; }
+.sd-dashed { stroke-dasharray: 5 4; }
+.sd-head { fill: var(--ink-2); }
+.sd-edge-label { font-size: 12px; fill: var(--ink-2); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.sd-zone { fill: none; stroke: var(--royal-accent); stroke-width: 1.2; stroke-dasharray: 2 4; }
+.sd-zone-label { font-size: 12px; font-weight: 600; fill: var(--royal); }

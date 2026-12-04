@@ -42,6 +42,8 @@ const KNOWN_BLOCK_TYPES = new Set([
   "comparison",
   "references",
   "note",
+  // Added 2026-12-04 for the system design drawing in each case study, in one shared legend.
+  "system",
 ]);
 
 const pinnedRoleDates = [

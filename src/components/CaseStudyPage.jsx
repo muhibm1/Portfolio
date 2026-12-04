@@ -4,6 +4,7 @@ import NotFoundPage from '../pages/NotFoundPage';
 import CaseStudyFlowDiagram, { CaseStudyHubDiagram } from './CaseStudyFlowDiagram';
 import CaseStudyBarChart from './CaseStudyBarChart';
 import CaseStudyArchitecture from './CaseStudyArchitecture';
+import CaseStudySystemDiagram from './CaseStudySystemDiagram';
 import CaseStudyTable from './CaseStudyTable';
 import CaseStudyComparisonChart from './CaseStudyComparisonChart';
 import WalkthroughBlock from './WalkthroughBlock';
@@ -194,10 +195,10 @@ function OnThisPageNav({ sections }) {
 }
 
 // A section is `{ id, heading, eyebrow?, subtitle?, blocks }`; the subtitle is one line that
-// sits between the heading and the first block. A section that holds a walkthrough, replay or architecture diagram runs the full
+// sits between the heading and the first block. A section that holds a walkthrough, replay, architecture or system diagram runs the full
 // width of the column, because its console needs the room the prose measure does not.
 function CaseStudySection({ section }) {
-  const hasWalkthrough = section.blocks.some((block) => ['walkthrough', 'replay', 'architecture'].includes(block.type));
+  const hasWalkthrough = section.blocks.some((block) => ['walkthrough', 'replay', 'architecture', 'system'].includes(block.type));
   return (
     <div id={section.id} className={`flex flex-col gap-5 ${hasWalkthrough ? 'min-w-0' : 'max-w-3xl'}`}>
       {section.eyebrow && <p className="font-mono text-xs uppercase tracking-widest text-muted">{section.eyebrow}</p>}
@@ -234,6 +235,8 @@ function Block({ block }) {
       return <SplitBlock table={block.table} stats={block.stats} />;
     case 'architecture':
       return <CaseStudyArchitecture block={block} />;
+    case 'system':
+      return <CaseStudySystemDiagram block={block} />;
     case 'bars':
       return <CaseStudyBarChart charts={block.charts} caption={block.caption} />;
     case 'walkthrough':
