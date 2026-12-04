@@ -23,13 +23,14 @@ describe('CaseStudyPage', () => {
       expect(screen.getByText(study.intro)).toBeInTheDocument();
     });
 
-    it('shows the four at-a-glance labels', () => {
+    it('shows the at-a-glance labels, none of them My role', () => {
       renderCaseStudyAt(`/work/${study.id}`);
 
       for (const item of study.atAGlance) {
         expect(screen.getByText(item.label)).toBeInTheDocument();
       }
-      expect(study.atAGlance).toHaveLength(4);
+      expect(study.atAGlance.length).toBeGreaterThanOrEqual(3);
+      expect(study.atAGlance.map((item) => item.label)).not.toContain('My role');
     });
 
     it('shows one stat card per stat', () => {

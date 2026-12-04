@@ -881,7 +881,6 @@ export const portfolioData = {
       metaDescription:
         "A support agent in a real Salesforce org: 39 of 40 on every score, and 0 writes without approval against 98 for plain Opus with the same tools.",
       atAGlance: [
-        { label: "My role", value: "Designed, built and tested it end to end" },
         { label: "Connects to", value: "Salesforce REST API (OAuth client credentials, SOQL queries), signed in as a dedicated user that can change only a few case fields" },
         { label: "Ships as", value: "An MCP server (the open standard that lets an AI assistant use outside tools), written in TypeScript" },
         { label: "Models", value: "Claude Opus sorts each case, asked three times with the majority answer kept; Claude Sonnet drafts and checks the reply" },
@@ -1094,7 +1093,6 @@ export const portfolioData = {
       metaDescription:
         "A finance agent on a company's own books: 192 of 200 right on two companies it had never seen, against 183 for plain Opus on the same warehouse.",
       atAGlance: [
-        { label: "My role", value: "Designed, built and tested it end to end" },
         { label: "Connects to", value: "Odoo 17 through its own API, with no direct access to its database" },
         { label: "Stack", value: "Python, Postgres, dbt, MCP, Claude" },
         { label: "Checked by", value: "29 automated data checks, 5 monitors and 5 deliberate failure drills, run on every change" },
@@ -1295,7 +1293,6 @@ export const portfolioData = {
       metaDescription:
         "An incident response agent on LangGraph that investigates an outage, then waits for a person. In 24 of 24 live runs, nothing changed before someone approved.",
       atAGlance: [
-        { label: "My role", value: "Designed and built it end to end" },
         {
           label: "What it is",
           value:
@@ -1804,7 +1801,6 @@ export const portfolioData = {
       metaDescription:
         "An agent that investigates map data unlock requests and hands the reviewer a recommendation. 30 to 350+ tickets a day; a two month backlog cleared in two weeks.",
       atAGlance: [
-        { label: "My role", value: "My own initiative; I selected the model, built, deployed and own it" },
         { label: "Live since", value: "November 2025" },
         { label: "Stack", value: "Python, an open source language model, REST APIs" },
         { label: "Status", value: "In production, with a person making every decision by design" },
@@ -2027,7 +2023,6 @@ export const portfolioData = {
       metaDescription:
         "An ERP's data made trustworthy: API extraction, dbt finance tables that trace to their records, five failure drills, and cited read only tools for AI agents.",
       atAGlance: [
-        { label: "My role", value: "Designed and built it in October 2026 on a simulated company, run as the first weeks of a client engagement would be" },
         {
           label: "What it is",
           value: "An open source data platform for an ERP: extraction, dbt models, monitoring, failure drills, evaluation and training data, and MCP tools for AI agents",
@@ -2401,7 +2396,6 @@ export const portfolioData = {
       metaDescription:
         "An agent that turns business questions in everyday words into checked, read only SQL and answers with the query it used. 102 of 103 unseen questions right.",
       atAGlance: [
-        { label: "My role", value: "Designed, built and evaluated it in October 2026" },
         {
           label: "What it is",
           value: "A question to SQL agent with retrieval, a repair loop, read only execution, privacy enforced in the tool, conversation memory, and an evaluation that isolates what each part adds",
@@ -2600,7 +2594,6 @@ export const portfolioData = {
       metaDescription:
         "A collections agent on Odoo: it plans and drafts reminders for late invoices, a person approves, and it writes each one into the ERP exactly once.",
       atAGlance: [
-        { label: "My role", value: "Designed and built it in November 2026, from discovery memo and playbook to the runbook for the team that runs it" },
         {
           label: "What it is",
           value: "An agent that plans, drafts and queues collections reminders for approval, then writes the approved ones into Odoo once each, with an append only audit log",
@@ -2779,7 +2772,6 @@ export const portfolioData = {
       metaDescription:
         "A LangGraph research agent where every sentence cites a checked quote. 79% of its sentences were backed by their source, against 29% for Open Deep Research.",
       atAGlance: [
-        { label: "My role", value: "Designed and built it end to end, with an agent doing the typing" },
         {
           label: "What it is",
           value:
@@ -2962,7 +2954,6 @@ export const portfolioData = {
       metaDescription:
         "My context layer for coding agents: one cited record of 16 repositories' commits, pull requests, notes and sessions, kept current with no model calls.",
       atAGlance: [
-        { label: "My role", value: "My own system, designed and built in October 2026 and used every day since" },
         {
           label: "What it is",
           value: "A personal context layer over my engineering record, served to any coding agent through MCP",
@@ -3415,7 +3406,6 @@ export const portfolioData = {
       metaDescription:
         "One Python tool that changes protected map feature permissions across three systems through their official APIs, cutting turnaround by about half.",
       atAGlance: [
-        { label: "My role", value: "Built it end to end" },
         { label: "Systems", value: "Ticketing, code repository, map data" },
         { label: "Stack", value: "Python, REST APIs, OAuth2" },
         { label: "Result", value: "A scripted process replaced by access on demand, with the reason recorded" },
@@ -3569,7 +3559,6 @@ export const portfolioData = {
       metaDescription:
         "Keeping bad data from blocking Apple Maps releases across 50+ regions: automated fixes, earlier checks, and about 40% fewer failures that block a release.",
       atAGlance: [
-        { label: "My role", value: "Data Engineer, Data Health team" },
         { label: "Partners", value: "DataOps and the data evaluation team" },
         { label: "Stack", value: "Python, SQL, machine learning remediation jobs, distributed data processing, a job orchestration server" },
         { label: "Incident tools", value: "SQL (database queries), QGIS (a mapping tool)" },
@@ -3717,7 +3706,6 @@ export const portfolioData = {
       intro:
         "A design studio made of AI agents, programs that each do one job on their own. You give it inspiration (screenshots, links, Notion notes, Figma frames) and a brief; it designs websites and web apps with Apple-product-page polish: motion that explains, visuals that pull you in, and pages that stay fast and easy to use.",
       atAGlance: [
-        { label: "My role", value: "My own project, built in stages" },
         { label: "What it is", value: "A design studio made of agents" },
         { label: "Where it stands", value: "An ongoing project" },
         { label: "What it makes", value: "Websites and web apps" },
