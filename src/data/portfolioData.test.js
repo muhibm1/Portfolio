@@ -169,10 +169,6 @@ const pinnedCaseStudyNarratives = {
     "lead": "CasePilot is a support agent that works inside Salesforce, the system many companies use to track customer support cases. For each open case it reads the case, the customer's account, their other cases and the help articles. It sorts the case (what kind of problem it is, how urgent, whether a manager must see it), drafts the reply and proposes the changes to make. Then it stops. A person approves or rejects each proposal, and only an approved change reaches Salesforce, exactly once, with a record of who approved it.",
     "atAGlance": [
       {
-        "label": "My role",
-        "value": "Designed, built and tested it end to end"
-      },
-      {
         "label": "Connects to",
         "value": "Salesforce REST API (OAuth client credentials, SOQL queries), signed in as a dedicated user that can change only a few case fields"
       },
@@ -194,10 +190,6 @@ const pinnedCaseStudyNarratives = {
     "title": "ClearLedger: finance answers that hold up when the books don't",
     "lead": "A finance team asks what a customer owes, who is paying late and whether every deal sales closed actually turned into cash. ClearLedger answers from the company's own business system and can show the records behind any number. On two companies it had never seen, it got 192 of 200 right and beat plain Claude Opus on both, 95 to 92 and 97 to 91. The lead comes from the questions where the books themselves are wrong, because code makes sure no known problem is left out of an answer: 85 of 86 warnings named every point the answer key required, against 77 of 86 for plain Opus.",
     "atAGlance": [
-      {
-        "label": "My role",
-        "value": "Designed, built and tested it end to end"
-      },
       {
         "label": "Connects to",
         "value": "Odoo 17 through its own API, with no direct access to its database"
@@ -221,10 +213,6 @@ const pinnedCaseStudyNarratives = {
     "lead": "When production breaks, an agent can read logs, metrics and deploy history faster than a person. An agent that also applies the fix on its own will eventually roll back the wrong deploy, or follow an instruction someone left in a log line. AgentOps keeps the agent for the reading and takes the decisions away from it.",
     "atAGlance": [
       {
-        "label": "My role",
-        "value": "Designed and built it end to end"
-      },
-      {
         "label": "What it is",
         "value": "An incident response agent built on LangGraph, with a human approval step, a fixed list of allowed actions and a test setup that scores it"
       },
@@ -246,10 +234,6 @@ const pinnedCaseStudyNarratives = {
     "title": "A review backlog, turned into an analysis the reviewer can trust",
     "lead": "Some map data is protected: before anyone can edit it, a person reviews a request to unlock it. That review was real work, and data changes from other teams piled up behind it. I built an agent that does the investigation for each request and hands the reviewer a documented recommendation with its evidence. The reviewer still makes every call. Throughput went from about 30 requests a day to over 350, and two months of backlog cleared in two weeks.",
     "atAGlance": [
-      {
-        "label": "My role",
-        "value": "My own initiative; I selected the model, built, deployed and own it"
-      },
       {
         "label": "Live since",
         "value": "November 2025"
@@ -273,10 +257,6 @@ const pinnedCaseStudyNarratives = {
     "lead": "Companies run on an ERP, the system that holds their orders, invoices and books, usually with a CRM for customers and deals beside it. Before anyone builds AI on that data, someone has to get it out, make it trustworthy, and keep it that way. I built that data side end to end against a real Odoo 17 running a simulated year of business: extraction through Odoo's API, finance tables built with dbt (a standard tool that turns raw records into tested tables) where every number traces to the exact records behind it, a pipeline that runs on a schedule and watches itself, five failure drills, a question set for judging and training models, and read only tools that let an AI agent answer from the warehouse and cite its sources. Agents reach those tools through MCP, the open standard AI assistants use to connect to outside tools and data.",
     "atAGlance": [
       {
-        "label": "My role",
-        "value": "Designed and built it in October 2026 on a simulated company, run as the first weeks of a client engagement would be"
-      },
-      {
         "label": "What it is",
         "value": "An open source data platform for an ERP: extraction, dbt models, monitoring, failure drills, evaluation and training data, and MCP tools for AI agents"
       },
@@ -298,10 +278,6 @@ const pinnedCaseStudyNarratives = {
     "title": "An analyst agent: ask a warehouse a question in plain English",
     "lead": "Most first attempts at letting people ask a database questions in everyday words write one SQL query and show whatever comes back. That is fine until the query is slightly wrong, the money is in four currencies, or the answer would expose a handful of people. I built the next step up on the finance warehouse from my ERP data platform: an agent that finds the right tables and business terms, writes a query, has code check and run it read only, repairs it on error, reads the rows, and answers with the query it used. When the data cannot answer, it says so. Then I added a second dataset, a simulated search ads account with A/B tests and a privacy rule, by writing one configuration file.",
     "atAGlance": [
-      {
-        "label": "My role",
-        "value": "Designed, built and evaluated it in October 2026"
-      },
       {
         "label": "What it is",
         "value": "A question to SQL agent with retrieval, a repair loop, read only execution, privacy enforced in the tool, conversation memory, and an evaluation that isolates what each part adds"
@@ -325,10 +301,6 @@ const pinnedCaseStudyNarratives = {
     "lead": "Most of my agents read, advise or check. This one takes action in a business system. Chasing late invoices is routine work every finance team does by hand: find who is late, decide how firm to be, write the reminder, log the call. I built Remit to do that work on the Odoo company from my ERP data platform, run the way a client engagement would be: a discovery memo and a written playbook first, then an agent that proposes and a person who approves. Every change it makes in Odoo happens exactly once, leaves a record, and is one of the three kinds the playbook allows.",
     "atAGlance": [
       {
-        "label": "My role",
-        "value": "Designed and built it in November 2026, from discovery memo and playbook to the runbook for the team that runs it"
-      },
-      {
         "label": "What it is",
         "value": "An agent that plans, drafts and queues collections reminders for approval, then writes the approved ones into Odoo once each, with an append only audit log"
       },
@@ -350,10 +322,6 @@ const pinnedCaseStudyNarratives = {
     "title": "Esper: a research agent that proves every sentence",
     "lead": "A research agent that writes a confident report is easy to build. One whose every sentence can be traced to a quote on a real page is not, and the difference is the whole value of the thing. Esper is my attempt at the second kind. It is a pipeline built on LangGraph. The writer may only use claims that a separate checker has verified. Code confirms every quote exists on the saved page. A reviewer and a red team attack the draft before it is delivered. On eleven questions it backed 79% of its sentences with the page it cites, meaning the page supports the sentence. That compares with 29% for Open Deep Research, a research agent from LangChain, and 35% for a single model call. Against a coding agent with web search, told to cite, Esper backed 82% of its sentences to the agent's 58%.",
     "atAGlance": [
-      {
-        "label": "My role",
-        "value": "Designed and built it end to end, with an agent doing the typing"
-      },
       {
         "label": "What it is",
         "value": "An AI research agent whose every sentence cites a quote found on a saved copy of the web page, with a library that remembers the facts it has checked"
@@ -377,10 +345,6 @@ const pinnedCaseStudyNarratives = {
     "lead": "Every coding agent starts a session knowing nothing about my work: not the design decisions, not the bug fixed last week, not the rule that came out of an incident. Orion closes that gap. It reads everything my projects have written down and done into one record, keeps it current with an always-on service, and gives an agent the context a new engineer would spend weeks picking up, before it touches a file. Every passage carries an id that reads back to its source, and no model is called on the way. Auspex, my trace viewer, grades each finished turn, and a mistake that repeats comes back through Orion as a lesson.",
     "atAGlance": [
       {
-        "label": "My role",
-        "value": "My own system, designed and built in October 2026 and used every day since"
-      },
-      {
         "label": "What it is",
         "value": "A personal context layer over my engineering record, served to any coding agent through MCP"
       },
@@ -402,10 +366,6 @@ const pinnedCaseStudyNarratives = {
     "title": "Three systems, one tool, half the turnaround",
     "lead": "Once someone decides a protected map feature can be edited, its permissions have to actually change, in three separate systems. That already worked, but it ran on long scripts run from a command line and extra tickets raised just to carry the change. I built one Python tool that does it on demand through each system's own official API, signed in properly, and records why each change was made. Turnaround dropped by about half.",
     "atAGlance": [
-      {
-        "label": "My role",
-        "value": "Built it end to end"
-      },
       {
         "label": "Systems",
         "value": "Ticketing, code repository, map data"
@@ -429,10 +389,6 @@ const pinnedCaseStudyNarratives = {
     "lead": "Apple Maps is built from data covering more than 50 regions, and every release has to pass automated quality checks before it ships. Apple's Data Health team helps set those standards. My part is keeping bad data from blocking releases: fixing it once it's live, stopping it at the gate, and cleaning up fast when something slips through.",
     "atAGlance": [
       {
-        "label": "My role",
-        "value": "Data Engineer, Data Health team"
-      },
-      {
         "label": "Partners",
         "value": "DataOps and the data evaluation team"
       },
@@ -454,10 +410,6 @@ const pinnedCaseStudyNarratives = {
     "title": "Atelier",
     "lead": "A design studio made of AI agents, programs that each do one job on their own. You give it inspiration (screenshots, links, Notion notes, Figma frames) and a brief; it designs websites and web apps with Apple-product-page polish: motion that explains, visuals that pull you in, and pages that stay fast and easy to use.",
     "atAGlance": [
-      {
-        "label": "My role",
-        "value": "My own project, built in stages"
-      },
       {
         "label": "What it is",
         "value": "A design studio made of agents"
@@ -515,7 +467,7 @@ function findSection(caseStudy, id) {
 }
 
 // The `measured` section's own paragraphs, stat labels and table cells only (D50's ownership
-// ban is scoped here; it never reaches the `mcp` paragraphs or the "My role" at-a-glance labels).
+// ban is scoped here; it never reaches the `mcp` paragraphs).
 // Overlay 8.5's scope: the WorkHorse case study, the featured card, the "Building WorkHorse"
 // line and principles 03 and 04.
 function workhorseAndStudbookStrings(data) {
@@ -673,8 +625,7 @@ describe("portfolioData", () => {
     expect(integration.eyebrow).toBe(
       "Case study · Apple Maps · Systems integration · Feb 2025 to present",
     );
-    expect(integration.atAGlance.slice(0, 3)).toEqual([
-      { label: "My role", value: "Built it end to end" },
+    expect(integration.atAGlance.slice(0, 2)).toEqual([
       { label: "Systems", value: "Ticketing, code repository, map data" },
       { label: "Stack", value: "Python, REST APIs, OAuth2" },
     ]);
@@ -748,12 +699,12 @@ describe("portfolioData", () => {
     );
   });
 
-  it("keeps the twelve 'My role' at-a-glance labels, outside the ownership ban's scope (D55, TG-08; Fathom added and Neural Newsletters removed 2026-10-25; the ERP data platform added fifth and featured 2026-10-27; the collections agent 2026-11-05)", () => {
+  it("shows no 'My role' row in any case study's at-a-glance list (owner's word, 2026-12-04)", () => {
     const myRoleLabels = portfolioData.caseStudies.map(
       (study) => study.atAGlance.find((row) => row.label === "My role")?.value,
     );
 
-    expect(myRoleLabels.filter(Boolean)).toHaveLength(12);
+    expect(myRoleLabels.filter(Boolean)).toHaveLength(0);
   });
 
   it("names personal.repositories with the seven public repositories, held once (R153; snapshots retired 2026-10-26; erp-data-platform added 2026-10-27)", () => {
@@ -902,7 +853,6 @@ describe("portfolioData", () => {
     expect(decision.title).toBe(DECISION_TITLE);
     expect(decision.intro).toBe(DECISION_LEAD);
     expect(decision.atAGlance).toEqual([
-      { label: "My role", value: "My own initiative; I selected the model, built, deployed and own it" },
       { label: "Live since", value: "November 2025" },
       { label: "Stack", value: "Python, an open source language model, REST APIs" },
       { label: "Status", value: "In production, with a person making every decision by design" },
