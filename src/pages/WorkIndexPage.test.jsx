@@ -23,15 +23,15 @@ describe('WorkIndexPage', () => {
 
     const hrefs = rowLinks().map((link) => link.getAttribute('href'));
     expect(hrefs).toEqual(expectedPaths());
-    expect(hrefs.slice(0, 3)).toEqual(['/work/agentops', '/work/clearledger', '/work/casepilot']);
-    expect(hrefs.filter((href) => !href.includes('#'))).toHaveLength(10);
+    expect(hrefs.slice(0, 3)).toEqual(['/work/agentops', '/work/agent-access-gateway', '/work/casepilot']);
+    expect(hrefs.filter((href) => !href.includes('#'))).toHaveLength(13);
   });
 
-  it('gives Agent Harbor a row after CasePilot that opens the crash results in the study', () => {
+  it('gives Agent Harbor a row after ClearLedger that opens the crash results in the study', () => {
     renderWorkIndexAt('/work');
 
     const links = rowLinks();
-    const harbor = links[3];
+    const harbor = links[links.findIndex((link) => link.getAttribute('href') === '/work/clearledger') + 1];
     expect(within(harbor).getByRole('heading', { level: 3 })).toHaveTextContent('Agent Harbor');
     expect(harbor).toHaveAttribute('href', '/work/building-around-a-model#crash-safety');
     expect(harbor.querySelector('.st-stat b').textContent).toBe('174 of 174');
@@ -75,7 +75,7 @@ function expectedPaths() {
   const paths = [];
   for (const id of [...lead, ...rest]) {
     paths.push(`/work/${id}`);
-    if (id === 'casepilot') paths.push('/work/building-around-a-model#crash-safety');
+    if (id === 'clearledger') paths.push('/work/building-around-a-model#crash-safety');
   }
   return paths;
 }

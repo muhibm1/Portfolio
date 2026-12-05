@@ -62,6 +62,9 @@ const pinnedRoleTitles = [
 
 // R154: the featured card's four values (D52: 40, not 28) and the WorkHorse case-study stats.
 const pinnedCaseStudyStats = {
+  "agent-access-gateway": ["149 of 150","0 vs 16","0 vs 13","92 of 92"],
+  "phone-support-agent": ["150 of 150","0 vs 16","200","142, 144, 150"],
+  "permission-aware-search": ["0","98.0%","95.3%","109%"],
   // 2026-11-24 (owner's brief): the study and the two new deployments; AgentOps drops its
   // cost stat for the live shop result.
   "building-around-a-model": ["0 of 4", "192 vs 183", "9 vs 10", "0 vs 10"],
@@ -139,6 +142,72 @@ const INTEGRATION_CROSS_REFERENCE =
 // Regenerated 2026-11-30 from the data after the owner's latest results update; earlier, 2026-11-25, after the readability pass (plain words, terms
 // defined, no hyphens or dashes, the private delivery pipeline comparison removed).
 const pinnedCaseStudyNarratives = {
+  "agent-access-gateway": {
+    "eyebrow": "Deployment case study · ServiceNow · Access control",
+    "title": "Agent Access Gateway: AI agents in ServiceNow without a master key",
+    "lead": "Companies want AI agents to do small jobs for staff, such as looking up an IT ticket or adding a note to it. The Agent Access Gateway sits between any agent and ServiceNow, the IT ticketing system many large companies run on. The agent never holds a master key. Every request runs as the real person, follows a written rulebook, and is written to a log that shows any tampering. Risky changes wait for a second person to approve them.",
+    "atAGlance": [
+      {
+        "label": "Connects to",
+        "value": "ServiceNow Table API, called as the signed in person through OAuth token exchange (RFC 8693), so ServiceNow applies that person's own permissions"
+      },
+      {
+        "label": "Ships as",
+        "value": "An MCP server (the open standard that lets an AI assistant use outside tools) in a container, with Docker Compose and Kubernetes kits for a customer's own cloud"
+      },
+      {
+        "label": "Works with",
+        "value": "Any agent and any model. Eleven tools, and none that approves a change"
+      }
+    ],
+    "calloutEyebrow": "The decision",
+    "calloutText": "The point is not a smarter agent. It is that a company can let an agent work in its system of record and still say, for every action, who asked, who approved and what was refused.",
+    "contactHeading": "Want agents in your systems without a master key? Let's talk."
+  },
+  "phone-support-agent": {
+    "eyebrow": "Deployment case study · Voice · Customer support",
+    "title": "A phone support agent that keeps its promises in code",
+    "lead": "A small kitchenware shop gets calls like \"where is my order?\" and \"please cancel it before it ships\". This phone agent answers those calls on its own. It talks with the caller, checks who they are, looks up their order, and cancels an order that has not shipped. Anything else goes to a person. Four promises are kept by ordinary code, not by instructions to the model, so the model can be confused, rushed or misled and the promises still hold.",
+    "atAGlance": [
+      {
+        "label": "Connects to",
+        "value": "A shop's order system, through one controller that every tool call passes through. Tested against a simulated shop"
+      },
+      {
+        "label": "Models",
+        "value": "Claude Haiku 4.5 holds the conversation. Speech to text and text to speech run locally for testing"
+      },
+      {
+        "label": "Hands off to",
+        "value": "A person, with a summary that code writes from the audit log"
+      }
+    ],
+    "calloutEyebrow": "The decision",
+    "calloutText": "The model holds the conversation. Code holds the promises, so a confused, rushed or misled model still cannot share the wrong order, cancel on a maybe or act twice.",
+    "contactHeading": "Want a phone agent you can trust with your customers? Let's talk."
+  },
+  "permission-aware-search": {
+    "eyebrow": "Deployment case study · Company search · Access control",
+    "title": "Permission aware search: answers only from what you may read",
+    "lead": "A company search assistant answers staff questions over 511,962 company documents, and each person may only see some of them. The database itself only returns what the person asking may read, so hidden text never reaches the model. On 150 questions nobody had seen before, the assistant never showed anyone a document they were not allowed to see, and it answered at least as well as a plain model that was simply handed the right documents.",
+    "atAGlance": [
+      {
+        "label": "Runs on",
+        "value": "Postgres with row level security, with each passage's access list held in the search index itself"
+      },
+      {
+        "label": "Who is asking",
+        "value": "A signed token for the person asking, never a value the model supplies"
+      },
+      {
+        "label": "Models",
+        "value": "Claude Opus runs the same search loop a plain model would"
+      }
+    ],
+    "calloutEyebrow": "The decision",
+    "calloutText": "Put the access rule where the model cannot argue with it. When the database only returns what the person may read, a leak is not something the model has to avoid. It is something that cannot happen.",
+    "contactHeading": "Need search your whole company can use safely? Let's talk."
+  },
   "building-around-a-model": {
     "eyebrow": "Study · November 2026",
     "title": "When does building around a model beat a plain model?",
@@ -489,9 +558,12 @@ describe("portfolioData", () => {
     expect(staticRoutePaths(portfolioData.caseStudies)).toEqual([
       "/",
       "/work",
-      "/work/building-around-a-model",
       "/work/casepilot",
+      "/work/agent-access-gateway",
+      "/work/phone-support-agent",
+      "/work/permission-aware-search",
       "/work/clearledger",
+      "/work/building-around-a-model",
       "/work/agentops",
       "/work/apple-decision-support-agent",
       "/work/erp-data-platform",
@@ -504,13 +576,16 @@ describe("portfolioData", () => {
       "/work/atelier",
     ]);
     expect(portfolioData.caseStudies.filter((study) => study.card.featured).map((study) => study.id)).toEqual([
-      "building-around-a-model",
       "casepilot",
       "clearledger",
+      "building-around-a-model",
       "agentops",
     ]);
     expect(portfolioData.caseStudies.filter((study) => study.home === "deployment").map((study) => study.id)).toEqual([
       "casepilot",
+      "agent-access-gateway",
+      "phone-support-agent",
+      "permission-aware-search",
       "clearledger",
       "agentops",
     ]);
@@ -534,11 +609,11 @@ describe("portfolioData", () => {
     expect(collectStrings(findCaseStudy("casepilot")).join("\n")).not.toMatch(/98%/);
   });
 
-  it("carries the AgentOps case study fourth, the last of the three deployments (owner brief 2026-11-24), with its repository codeLink and a `measured` section holding its table (2026-10-12)", () => {
+  it("carries the AgentOps case study seventh, after the three deployments added on 2026-12-05 (owner brief 2026-11-24), with its repository codeLink and a `measured` section holding its table (2026-10-12)", () => {
     const agentops = findCaseStudy("agentops");
 
     expect(agentops).toBeDefined();
-    expect(portfolioData.caseStudies[3].id).toBe("agentops");
+    expect(portfolioData.caseStudies[6].id).toBe("agentops");
     expect(agentops.codeLink).toEqual({
       label: "Code: agentops",
       href: "https://github.com/muhibm1/agentops",

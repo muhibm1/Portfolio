@@ -7,13 +7,13 @@ import CaseStudyCards from './CaseStudyCards';
 const { caseStudies, home } = portfolioData;
 const featured = home.caseStudiesIntro.featured.map((id) => caseStudies.find((study) => study.id === id));
 
-// The home page's three cards (owner's redesign, 2026-12-03): AgentOps, ClearLedger, CasePilot.
+// The home page's three cards (owner's order, 2026-12-05): AgentOps, Agent Access Gateway, CasePilot.
 describe('CaseStudyCards', () => {
   it('renders one card per study it is given, in order, each a single link to its page', () => {
     renderCards();
 
     const links = screen.getAllByRole('link');
-    expect(links.map((link) => link.getAttribute('href'))).toEqual(['/work/agentops', '/work/clearledger', '/work/casepilot']);
+    expect(links.map((link) => link.getAttribute('href'))).toEqual(['/work/agentops', '/work/agent-access-gateway', '/work/casepilot']);
     for (const link of links) expect(link.querySelector('a')).toBeNull();
   });
 
@@ -29,11 +29,11 @@ describe('CaseStudyCards', () => {
     }
   });
 
-  it('shows one figure per card: 299 of 300, 192 of 200 and 39 of 40, each with what it counts', () => {
+  it('shows one figure per card: 299 of 300, 149 of 150 and 39 of 40, each with what it counts', () => {
     renderCards();
 
     const figures = screen.getAllByRole('link').map((link) => link.querySelector('.st-stat b').textContent);
-    expect(figures).toEqual(['299 of 300', '192 of 200', '39 of 40']);
+    expect(figures).toEqual(['299 of 300', '149 of 150', '39 of 40']);
     for (const study of featured) expect(screen.getByText(study.row.stat.label)).toBeInTheDocument();
   });
 

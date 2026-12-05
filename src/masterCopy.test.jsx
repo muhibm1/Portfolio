@@ -98,8 +98,8 @@ function gateStepCountInData(path) {
 }
 
 describe('master copy served on every route (2026-10-08)', () => {
-  it('serves all fifteen routes, the home page, the work list and thirteen case studies (owner brief 2026-11-24: the study, CasePilot and ClearLedger added; Flywheel and Fathom moved into the study)', () => {
-    expect(sitePagePaths()).toHaveLength(15);
+  it('serves all eighteen routes, the home page, the work list and sixteen case studies (owner brief 2026-11-24: the study, CasePilot and ClearLedger added; Flywheel and Fathom moved into the study; 2026-12-05: the access gateway, the phone agent and permission aware search added)', () => {
+    expect(sitePagePaths()).toHaveLength(18);
   });
 
   it('renders six decision steps with Reviewer decides as the only dark human gate (R5, item 5)', () => {

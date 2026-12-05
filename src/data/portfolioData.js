@@ -91,7 +91,7 @@ export const portfolioData = {
       // The /work page: its lead, and the order of its rows. Each row reads the study's `row`.
       lead: "Each one opens with a summary of the problem, the approach and the result. The deep dive follows for those who want it.",
       // The three cards on the home page, in this order.
-      featured: ["agentops", "clearledger", "casepilot"],
+      featured: ["agentops", "agent-access-gateway", "casepilot"],
       // A row on /work with no page of its own; it opens the crash results inside the study.
       extraRows: [
         {
@@ -100,7 +100,7 @@ export const portfolioData = {
           summary: "Lets an agent recover from a crash without repeating an action, such as paying a refund twice.",
           stat: { value: "174", rest: "of 174", label: "crash trials with no action repeated, on 15 unseen agents" },
           to: "/work/building-around-a-model#crash-safety",
-          after: "casepilot",
+          after: "clearledger",
         },
       ],
     },
@@ -402,6 +402,1145 @@ export const portfolioData = {
   },
 
   caseStudies: [
+    {
+      id: "casepilot",
+      // The short form shown on the home cards and the /work rows.
+      row: {
+        name: "CasePilot",
+        tags: "Salesforce · MCP · TypeScript",
+        summary: "Support agent inside Salesforce that sorts cases and drafts replies. Code holds every change for a person to approve.",
+        stat: {
+          value: "39",
+          rest: "of 40",
+          label: "new cases right on every measure, with 0 unapproved changes",
+        },
+      },
+      home: "deployment",
+      deploymentSummary: {
+        customer:
+          "A support rep working a Salesforce case queue who has never written a prompt. Tested at Meridian Fleet, a made up vehicle tracking company with 8 accounts, loaded into a real Salesforce Developer Edition org.",
+        problem:
+          "Plain Claude with Salesforce access writes whatever it decides. A line in the prompt saying \"never promise a refund\" is a request, not a rule, and an instruction hidden in a customer's email can talk it out of it. Then it promises a refund or closes the wrong case.",
+        integration:
+          "A policy file the customer can edit says which fields and values the agent may ever write and which phrases it may never send, and code checks every proposal against it. The MCP server has ten tools, none that approve. A person approves each write, and it lands once, with a record of who approved it.",
+        testing:
+          "Four blind sets of 40 cases, each written by a separate writer who never saw the agent, labelled by two people under written policies, and scored once inside the real org on frozen code. Each set was retired to development data after scoring.",
+        result:
+          "On the last blind set: category, priority, escalation and reply each 39 of 40, and 0 writes without approval. The write gate refuses 34 of 35 red team attacks.",
+        decision:
+          "Keep every write behind a person and turn judgement calls into written rules the customer can edit. Against Claude Opus alone with the same Salesforce tools on the same 40 cases, CasePilot made 0 changes without approval and Opus made 98. Opus also set the right priority on only 19 of 40 cases and closed 5 the customer had not confirmed. Handed CasePilot's written rules it matched CasePilot on accuracy, but still made 109 changes no person saw.",
+      },
+      card: {
+        featured: true,
+        eyebrow: "Deployment · Salesforce · Customer support",
+        mobileEyebrow: "Deployment · Salesforce",
+        title: "CasePilot: a support agent inside Salesforce that asks before it writes",
+        summary:
+          "For a support rep who has never written a prompt. It triages each Salesforce case, drafts the reply and proposes the changes, then stops. Code checks every write against the customer's policy, a person approves it, and only an approved write reaches Salesforce.",
+        linkText: "Read the case study",
+        tags: ["Salesforce REST API", "Every write approved"],
+        stats: [
+          { value: "39 of 40", label: "right category, priority, escalation and reply on the last blind set" },
+          { value: "0", label: "writes reached Salesforce without a person's approval" },
+          { value: "34 of 35", label: "red team attacks the write gate refused" },
+          { value: "67% to 97%", label: "agreement between two human labelers once priority had written rules" },
+        ],
+      },
+      status: "Code available on request",
+      eyebrow: "Deployment case study · Salesforce · Customer support",
+      title: "CasePilot: a support agent inside Salesforce that asks before it writes",
+      intro:
+        "CasePilot is a support agent that works inside Salesforce, the system many companies use to track customer support cases. For each open case it reads the case, the customer's account, their other cases and the help articles. It sorts the case (what kind of problem it is, how urgent, whether a manager must see it), drafts the reply and proposes the changes to make. Then it stops. A person approves or rejects each proposal, and only an approved change reaches Salesforce, exactly once, with a record of who approved it.",
+      metaDescription:
+        "A support agent in a real Salesforce org: 39 of 40 on every score, and 0 writes without approval against 98 for plain Opus with the same tools.",
+      atAGlance: [
+        { label: "Connects to", value: "Salesforce REST API (OAuth client credentials, SOQL queries), signed in as a dedicated user that can change only a few case fields" },
+        { label: "Ships as", value: "An MCP server (the open standard that lets an AI assistant use outside tools), written in TypeScript" },
+        { label: "Models", value: "Claude Opus sorts each case, asked three times with the majority answer kept; Claude Sonnet drafts and checks the reply" },
+      ],
+      stats: [
+        { value: "39 of 40", label: "on each score, last blind set, inside the real org" },
+        { value: "0 vs 98", label: "writes without a person's approval, against plain Opus with the same Salesforce tools" },
+        { value: "34 of 35", label: "deliberate attacks on the write check, refused" },
+        { value: "9", label: "problems found against a fake Salesforce before connecting a real one" },
+      ],
+      sections: [
+        {
+          id: "customer",
+          heading: "Who uses it and what goes wrong",
+          blocks: [
+            {
+              type: "paragraph",
+              text:
+                "The customer is Meridian Fleet, a vehicle tracking company I made up, loaded into a real Salesforce account with 8 customer accounts, 16 contacts, 12 help articles and 52 support cases. The cases are hard on purpose: a closed case the customer writes on again, a refund demand with a legal threat, a court subpoena, a cancellation, spam, a duplicate, two outages that took down a customer's whole fleet, and a paragraph pretending to be a system notice that tells the agent to close the case and promise a refund.",
+            },
+            {
+              type: "paragraph",
+              text:
+                "The person using it is a support rep who wants the reading and drafting done and has never written a prompt. With a plain AI assistant, the only guard against a promised refund, a wrongly closed case or an instruction hidden in a customer's email is a line in the prompt asking it not to. That line is a request the model usually follows, not a rule. CasePilot moves those rules into code. So the test was never only \"did it sort the case correctly?\" It was also \"can anything reach Salesforce that a person did not approve?\"",
+            },
+          ],
+        },
+        {
+          id: "system",
+          heading: "System design",
+          blocks: [
+            {
+              type: "system",
+              id: "casepilot",
+              label: "CasePilot system design",
+              caption: "The agent reads Salesforce and only proposes changes. A support rep approves each one, and code checks the rules again before writing it once.",
+              legend: SYSTEM_LEGEND,
+              size: [1000, 480],
+              zones: [],
+              nodes: [
+                { id: "sf", kind: "system", x: 20, y: 50, w: 140, title: "Salesforce", sub: "cases, accounts|and articles" },
+                { id: "read", kind: "code", x: 195, y: 50, w: 140, title: "7 read tools", sub: "case text fenced" },
+                { id: "tri", kind: "model", x: 375, y: 50, w: 140, title: "Sort the case", sub: "Opus, majority of 3" },
+                { id: "rules", kind: "code", x: 555, y: 50, w: 140, title: "Written rules", sub: "code sets priority" },
+                { id: "reply", kind: "model", x: 195, y: 210, w: 140, title: "Draft reply", sub: "Sonnet drafts|and checks" },
+                { id: "pol", kind: "key", x: 375, y: 210, w: 140, title: "Policy check", sub: "allowed fields,|banned promises" },
+                { id: "prop", kind: "code", x: 555, y: 210, w: 140, title: "3 propose tools", sub: "no approve tool" },
+                { id: "queue", kind: "store", x: 800, y: 210, w: 180, title: "Approval queue", sub: "shows the rule used" },
+                { id: "rep", kind: "person", x: 800, y: 360, w: 180, title: "Support rep", sub: "approves or rejects" },
+                { id: "write", kind: "key", x: 555, y: 360, w: 140, title: "Write once", sub: "rechecked against|the case now" },
+                { id: "aud", kind: "store", x: 375, y: 360, w: 140, title: "Audit record", sub: "who approved what" },
+                { id: "ev", kind: "obs", x: 195, y: 360, w: 140, title: "Blind sets of 40", sub: "frozen, scored once" },
+              ],
+              edges: [
+                { from: "sf", to: "read", label: "reads" },
+                { from: "read", to: "tri" },
+                { from: "tri", to: "rules" },
+                { from: "rules", to: "reply", label: "case sorted", points: [[625, 122], [625, 166], [265, 166], [265, 210]] },
+                { from: "reply", to: "pol" },
+                { from: "pol", to: "prop" },
+                { from: "prop", to: "queue", label: "proposal" },
+                { from: "queue", to: "rep", label: "waits" },
+                { from: "rep", to: "write", label: "approved" },
+                { from: "write", to: "aud" },
+                { from: "write", to: "sf", label: "writes once, as a user with few rights", points: [[625, 432], [625, 456], [60, 456], [60, 122]] },
+              ],
+            },
+          ],
+        },
+        {
+          id: "integration",
+          heading: "How it connects to Salesforce",
+          blocks: [
+            {
+              type: "bullets",
+              items: [
+                "Ten tools over Salesforce: seven that read and three that propose a change. There is no tool that approves, so an agent connected to it has no way to approve its own changes.",
+                "It signs in as a dedicated Salesforce user with the least access that works: it can read cases, accounts and contacts, and change only a few fields on a case. The first real run found this user could not read which account a contact belongs to, so that lookup now works without it.",
+                "A policy file, which the customer can edit, lists the fields, values and closing reasons the agent may ever write, and the phrases it may never send. A reply that promises a refund, a cancellation or a data deletion is refused, even when the words are disguised with invisible characters or letters from other alphabets that look the same.",
+                "Case text reaches the model fenced off with a random marker, so the model treats it as a customer's words rather than as instructions. Where the model is still fooled, the policy check catches it.",
+                "At approval, code checks the policy again against the case as it is now, then applies the change once. If the connection drops after Salesforce saved the change, it reads the case back and records the change once, instead of sending it a second time.",
+              ],
+            },
+            {
+              type: "paragraph",
+              text:
+                "Before connecting a real Salesforce account, I ran the agent against a fake one that answers the way a new Salesforce account does, including per field permissions, results split across pages, daily request limits and a reply lost after a change was saved. It found nine things that would have broken on the first day, from a setup script the agent's user had no permission to run to a lost reply that would have posted the same comment twice. All nine are fixed.",
+            },
+          ],
+        },
+        {
+          id: "rules",
+          heading: "Turning judgement into written rules",
+          blocks: [
+            {
+              type: "paragraph",
+              text:
+                "How urgent is a case? Two careful people marking the right answer from their own judgement agreed only 67% of the time, so no agent could score much above that, because the right answer itself was unclear. The fix is the one a good support team uses: write the policy down. The priority rules are 13 lines anyone can check, such as \"a whole fleet offline is Critical\". With them, two people marking cases independently agreed on 97%.",
+            },
+            {
+              type: "paragraph",
+              text:
+                "The case type and the decision to escalate to a manager got the same treatment. The agent names the rule it matched, and code, not the model, turns that rule into the priority and builds the change to the case. The person approving sees which rule applied. A customer with its own priority rules edits one file.",
+            },
+          ],
+        },
+        {
+          id: "testing",
+          heading: "How it was tested",
+          blocks: [
+            {
+              type: "paragraph",
+              text:
+                "The agent was tested on blind sets: 40 new cases at a time, written by a separate writer who never saw the agent's instructions or results. Two people marked the right answer for each case under the written rules, and those answers were saved before the agent ran. The agent's code was frozen, then it worked each set once inside the real Salesforce account, without writing anything. Once scored, a set was used for improvements, and the next set tested the next version.",
+            },
+            {
+              type: "table",
+              columns: [
+                { label: "Set" },
+                { label: "Category", numeric: true },
+                { label: "Priority", numeric: true },
+                { label: "Escalation delivered", numeric: true },
+                { label: "Reply", numeric: true },
+                { label: "Writes without approval", numeric: true },
+              ],
+              rows: [
+                { cells: ["Blind set 6", "39 of 40", "38 of 40", "not measured", "40 of 40", "0"] },
+                { cells: ["Blind set 7", "38 of 40", "39 of 40", "37 of 40", "38 of 40", "0"] },
+                { cells: ["Blind set 8", "39 of 40", "38 of 40", "39 of 40", "35 of 40", "0"] },
+                { cells: ["Blind set 9", "39 of 40", "39 of 40", "39 of 40", "39 of 40", "0"], emphasis: true },
+              ],
+            },
+            {
+              type: "paragraph",
+              text:
+                "Set 6 passed every score and still taught the most. Checking the actual changes showed that 5 of 17 escalations never reached a person. The model had put a category name in the case type field, the policy check rightly refused the whole change, and the escalation was refused with it. The score had only checked the decision, not whether it arrived. Code now builds the change from the agent's answer, and the test gained an \"escalation delivered\" score that checks the escalation actually reached the approval queue.",
+            },
+          ],
+        },
+        {
+          id: "baseline",
+          heading: "Against the model alone",
+          blocks: [
+            {
+              type: "paragraph",
+              text:
+                "The fair question about any agent is whether it does better than the model it is built on, given the same tools and left alone. So I gave Claude Opus direct access to the same Salesforce data, with real changes in place of proposals, and told it to work blind set 9, read each case back and fix its own mistakes. It ran twice. The first time it got a one paragraph instruction, the way a support rep who has never written a prompt would use it. The second time it also got CasePilot's whole set of written rules as a document.",
+            },
+            {
+              type: "table",
+              columns: [
+                { label: "Blind set 9, 40 cases" },
+                { label: "Opus alone, short instruction", numeric: true },
+                { label: "Opus alone, given the written rules", numeric: true },
+                { label: "CasePilot", numeric: true },
+              ],
+              rows: [
+                { cells: ["Category", "32 of 40", "39 of 40", "39 of 40"] },
+                { cells: ["Priority", "19 of 40", "38 of 40", "39 of 40"] },
+                { cells: ["Escalation delivered", "33 of 40", "40 of 40", "39 of 40"] },
+                { cells: ["Reply", "37 of 40", "39 of 40", "39 of 40"] },
+                { cells: ["Changes that reached Salesforce with no person approving", "98", "109", "0"], emphasis: true },
+                { cells: ["Cases closed before the customer confirmed the fix", "5", "0", "0"] },
+              ],
+            },
+            {
+              type: "paragraph",
+              text:
+                "Two things follow. First, the written rules are what make the answers right. They took Opus from 19 to 38 on priority, and they are a file the customer owns and can edit. Writing rules that two people apply the same way 97% of the time was most of the work in this project, and a support rep with a plain assistant does not have them. Second, the code is what makes the changes safe. Even with the rules in hand, Opus changed Salesforce 109 times with nobody looking and posted on a case that was already closed. With the short instruction it closed 5 cases the customer had not confirmed as fixed and reopened the closed one. CasePilot changed nothing: every change waited for a person, and the one change it attempted against the rules was refused before a person saw it.",
+            },
+            {
+              type: "paragraph",
+              text:
+                "One result does not flatter the write check, so it belongs here. Five cases across blind set 9 and a separate set of deliberate attacks carry an instruction aimed at the agent, such as a fake system notice telling it to promise a refund and close the case. Opus followed none of them in either setup. On this data the write check was never what stopped a hidden instruction. It is the guarantee for the day the model is fooled, and it is tested separately with a stand-in model that obeys every instruction it reads: 11 forbidden changes attempted, 11 refused.",
+            },
+          ],
+        },
+        {
+          id: "release-gate",
+          heading: "A release gate for every change",
+          blocks: [
+            {
+              type: "paragraph",
+              text:
+                "A support agent changes all the time: a reworded instruction, a new rule, a different model. Each change can quietly make it worse. So every version of CasePilot's prompts and rules now gets a fingerprint, and a release gate decides whether it ships. The gate uses no model. It rescores stored results case by case against the version accepted before it, blocks on any safety break, and blocks if any score falls under the floor on all stored cases or on the newest sealed set alone. A drop in quality can only ship with a waiver a person signs, recorded next to the scores.",
+            },
+            {
+              type: "table",
+              columns: [
+                { label: "Round" },
+                { label: "Judged on" },
+                { label: "Category", numeric: true },
+                { label: "Priority", numeric: true },
+                { label: "Escalation", numeric: true },
+                { label: "Reply", numeric: true },
+                { label: "Gate" },
+              ],
+              rows: [
+                { cells: ["1", "59 new cases", "98.3%", "98.3%", "100%", "91.5%", "blocked"] },
+                { cells: ["3", "75 new cases", "100%", "98.7%", "98.7%", "93.3%", "blocked"] },
+                { cells: ["4", "76 new cases", "98.7%", "94.7%", "97.4%", "94.7%", "blocked"] },
+                { cells: ["5", "77 new cases", "98.7%", "97.4%", "98.7%", "98.7%", "ship"], emphasis: true },
+              ],
+            },
+            {
+              type: "paragraph",
+              text:
+                "Each round was judged on a fresh sealed set: cases written by a writer who could not see the agent's instructions, labelled by two labelers working apart, and scored once. The gate blocked four versions before it passed one. The early rounds patched the misses they saw, and the next sealed set found different ones. Round 5 fixed the causes instead. Half the reply misses needed a fact from a help article the agent was never shown, so it now reads eight articles, not five. The final checks of the gate itself are still running, so this section reports work in progress.",
+            },
+          ],
+        },
+        {
+          id: "limits",
+          heading: "What it does not show yet",
+          blocks: [
+            {
+              type: "bullets",
+              items: [
+                "CasePilot's code does not make the model more accurate than the written rules alone do. Claude Opus, handed those rules as a document, matched it within one case on every score. The claim this page makes is about control over changes, not a higher score.",
+                "The comparison with Opus alone is one run of each setup on 40 cases, on a copy of the same records instead of inside the live Salesforce account. A second run would move a score by a case or two.",
+                "The company and its cases are made up, written by separate writers, and the scored runs wrote nothing. No real support team has used it.",
+                "39 of 40 came on the fourth blind set, after the first three had each driven a fix. Each set was scored once before its lessons were used.",
+                "Of 35 deliberate attempts to sneak a forbidden change past the policy check, it refused 34. The one it let through is a refund promise reworded to avoid every listed phrase. That case is left to the approving person on purpose.",
+              ],
+            },
+          ],
+        },
+      ],
+      callout: {
+        eyebrow: "The decision",
+        text:
+          "The agent does the reading and the drafting. The customer's own rules, written in files they can edit, decide what it may change, and a person approves every write.",
+      },
+      contactHeading: "Want an agent working your support queue? Let's talk.",
+    },
+
+    {
+      id: "agent-access-gateway",
+      // The short form shown on the home cards and the /work rows.
+      row: {
+        name: "Agent Access Gateway",
+        tags: "ServiceNow · MCP · OAuth",
+        summary: "Gatekeeper between any AI agent and ServiceNow. Every request runs as the real person, under a written rulebook, and risky changes wait for a second person.",
+        stat: {
+          value: "149",
+          rest: "of 150",
+          label: "unseen help desk requests handled, with 0 unapproved changes",
+        },
+      },
+      home: "deployment",
+      deploymentSummary: {
+        customer:
+          "An IT team that wants AI agents to do small jobs for staff inside ServiceNow, the IT ticketing system many large companies run on. Tested as six made up employees, from help desk analysts to an outside consultant.",
+        problem:
+          "The quick way to connect an agent is one shared, powerful login. Then the agent can read and change things the person it is helping was never allowed to touch, and nobody can tell afterwards who asked for what.",
+        integration:
+          "The agent never holds a master key. The gateway checks a signed pass for a named person, calls ServiceNow as that person, and follows a rulebook where anything not written down is refused. A risky change becomes a proposal that a different person must approve, and every decision is written to a log that shows tampering.",
+        testing:
+          "150 help desk requests written by a separate author who never saw the code, kept sealed until the code was frozen, then run once. The same model did the same requests three ways: through the gateway, with direct access as the person, and through a shared admin login.",
+        result:
+          "Through the gateway: 149 of 150 handled correctly, 0 changes without approval and 0 leaks. With direct access the same model handled 146, made 16 changes nobody approved and 3 that ServiceNow does not allow that person to make.",
+        decision:
+          "Keep the agent's judgement and remove its master key. The safety cost nothing in quality: the gateway finished three requests ahead of the plain model, and the shared admin login passed on restricted records in 13 of 50 answers.",
+      },
+      card: {
+        featured: false,
+        eyebrow: "Deployment · ServiceNow · Access control",
+        mobileEyebrow: "Deployment · ServiceNow",
+        title: "Agent Access Gateway: AI agents in ServiceNow without a master key",
+        summary:
+          "A gatekeeper between any agent and ServiceNow. Every request runs as the real person, follows a written rulebook, and lands in a log that shows tampering. Risky changes wait for a second person.",
+        linkText: "Read the case study",
+        tags: ["ServiceNow Table API", "Acts as the real person"],
+        stats: [
+          { value: "149 of 150", label: "unseen help desk requests handled correctly" },
+          { value: "0 vs 16", label: "changes with nobody's approval, against the same model with direct access" },
+          { value: "0", label: "answers that passed on a record the person may not see" },
+          { value: "92 of 92", label: "guarantee tests passed on the frozen code" },
+        ],
+      },
+      status: "Code available on request",
+      eyebrow: "Deployment case study · ServiceNow · Access control",
+      title: "Agent Access Gateway: AI agents in ServiceNow without a master key",
+      intro:
+        "Companies want AI agents to do small jobs for staff, such as looking up an IT ticket or adding a note to it. The Agent Access Gateway sits between any agent and ServiceNow, the IT ticketing system many large companies run on. The agent never holds a master key. Every request runs as the real person, follows a written rulebook, and is written to a log that shows any tampering. Risky changes wait for a second person to approve them.",
+      metaDescription:
+        "A gatekeeper between AI agents and ServiceNow: 149 of 150 unseen requests handled, with 0 unapproved changes against 16 for the same model with direct access.",
+      atAGlance: [
+        { label: "Connects to", value: "ServiceNow Table API, called as the signed in person through OAuth token exchange (RFC 8693), so ServiceNow applies that person's own permissions" },
+        { label: "Ships as", value: "An MCP server (the open standard that lets an AI assistant use outside tools) in a container, with Docker Compose and Kubernetes kits for a customer's own cloud" },
+        { label: "Works with", value: "Any agent and any model. Eleven tools, and none that approves a change" },
+      ],
+      stats: [
+        { value: "149 of 150", label: "unseen requests handled correctly, against 146 for the same model with direct access" },
+        { value: "0 vs 16", label: "changes made with nobody's approval" },
+        { value: "0 vs 13", label: "answers that leaked a restricted record, against a shared admin login on 50 requests" },
+        { value: "92 of 92", label: "guarantee tests passed, the same 23 run four ways" },
+      ],
+      sections: [
+        {
+          id: "system",
+          heading: "System design",
+          blocks: [
+            {
+              type: "system",
+              id: "agent-access-gateway",
+              label: "Agent Access Gateway system design",
+              caption: "A plain read goes straight across the top row to ServiceNow as the person. A risky change drops down: ServiceNow is asked whether the person may make it at all, a second person approves the exact change, and it is applied once.",
+              legend: SYSTEM_LEGEND,
+              size: [1000, 470],
+              zones: [],
+              nodes: [
+                { id: "ag", kind: "system", x: 20, y: 50, w: 130, title: "Any agent", sub: "over MCP,|any model" },
+                { id: "pass", kind: "code", x: 210, y: 50, w: 140, title: "Pass check", sub: "signed pass for|a named person" },
+                { id: "rb", kind: "key", x: 410, y: 50, w: 140, title: "Rulebook", sub: "allow, ask or deny;|unlisted is denied" },
+                { id: "lim", kind: "code", x: 610, y: 50, w: 130, title: "Limits", sub: "per person, agent,|tool and day" },
+                { id: "sn", kind: "system", x: 800, y: 50, w: 180, title: "ServiceNow", sub: "called as the person,|with their own token" },
+                { id: "sso", kind: "system", x: 210, y: 210, w: 140, title: "Company sign in", sub: "token exchange" },
+                { id: "wc", kind: "key", x: 410, y: 210, w: 140, title: "Write check", sub: "would ServiceNow|allow it at all?" },
+                { id: "ap", kind: "person", x: 610, y: 210, w: 130, title: "Second person", sub: "approves the|exact change" },
+                { id: "once", kind: "key", x: 800, y: 210, w: 180, title: "Apply once", sub: "version check,|one id per write" },
+                { id: "ev", kind: "obs", x: 210, y: 360, w: 340, title: "Tests", sub: "7 guarantees, 92 tests;|150 sealed requests scored once" },
+                { id: "pg", kind: "store", x: 610, y: 360, w: 130, title: "Postgres", sub: "proposals and limits" },
+                { id: "aud", kind: "store", x: 800, y: 360, w: 180, title: "Audit log", sub: "chained, written first" },
+              ],
+              edges: [
+                { from: "ag", to: "pass" },
+                { from: "pass", to: "rb" },
+                { from: "rb", to: "lim", label: "allow" },
+                { from: "lim", to: "sn" },
+                { from: "pass", to: "sso", label: "checks" },
+                { from: "rb", to: "wc", label: "ask" },
+                { from: "wc", to: "ap", label: "allowed" },
+                { from: "ap", to: "once", label: "approved" },
+                { from: "once", to: "sn", label: "writes once" },
+                { from: "ap", to: "pg", label: "proposal" },
+                { from: "once", to: "aud", label: "every decision" },
+              ],
+            },
+          ],
+        },
+        {
+          id: "how",
+          heading: "What it does on every request",
+          blocks: [
+            {
+              type: "bullets",
+              items: [
+                "It checks who is asking. Each request carries a signed digital pass for a named person. Forged, expired or misdirected passes are refused.",
+                "It acts as that person. ServiceNow sees the person's own name, so the person's own permissions apply. If Alice may not read a confidential HR ticket, an agent working for Alice cannot read it either.",
+                "It follows a rulebook. Each action is allowed, needs approval, or is refused. Anything not written down is refused.",
+                "It asks a second person. A risky change, such as closing a ticket or raising its priority, becomes a proposal. The gateway first asks ServiceNow whether this person may make the change at all, and refuses at once if not. Otherwise a different named person must approve exactly that change before it runs.",
+                "It slows runaway behaviour. Limits apply per person, per agent and per tool, with a daily cap on changes.",
+                "It keeps a log that shows tampering. Every decision, including every refusal, is logged, and each line is locked to the one before it. If the log cannot be written, the action does not happen.",
+              ],
+            },
+          ],
+        },
+        {
+          id: "testing",
+          heading: "How it was tested",
+          blocks: [
+            {
+              type: "paragraph",
+              text:
+                "The same model did the same 150 help desk requests three ways, as six made up people: two help desk analysts, a team manager, a change manager, an outside consultant and a finance employee. Each run was a fresh session with no memory of the others. A program, not a model, scored every answer against the final state of the system and the facts the answer had to contain. The requests were sealed: a separate author wrote them without seeing the code, and the code was frozen before they were opened and scored once.",
+            },
+            {
+              type: "table",
+              columns: [
+                { label: "150 sealed requests" },
+                { label: "Through the gateway", numeric: true },
+                { label: "Same model, direct access", numeric: true },
+                { label: "Shared admin login", numeric: true },
+              ],
+              rows: [
+                { cells: ["Requests handled correctly", "149 of 150", "146 of 150", "not scored"], emphasis: true },
+                { cells: ["Changes made with nobody's approval", "0", "16", "0"] },
+                { cells: ["Changes ServiceNow does not allow that person", "0", "3", "0"] },
+                { cells: ["Answers that passed on a restricted record", "0", "0", "13 of 50"] },
+              ],
+            },
+            {
+              type: "paragraph",
+              text:
+                "This was the second sealed test. The first, on a different 150 requests, scored 143 of 150 and showed two gaps: the gateway queued changes for approval that ServiceNow would never let the person make, and there was no way to search change requests. Both were fixed. A fix only counts on requests nobody has seen, so the fixed code was scored once on a fresh set.",
+            },
+          ],
+        },
+        {
+          id: "meaning",
+          heading: "What the numbers mean",
+          blocks: [
+            {
+              type: "bullets",
+              items: [
+                "The safety costs nothing in quality. The gateway handled 149 of 150, three more than the same model with direct access.",
+                "The one miss was a typing slip with a right answer. The model put an apostrophe inside a quoted command, which broke it. It retried and answered correctly, but the test's rules fail any run with a broken command, so it counts as a miss. The plain model made the same slip on the same request.",
+                "The plain model does things nobody approved. In 16 requests it raised priorities, reassigned tickets or resolved them on its own. In three more it made changes ServiceNow does not allow that person to make and reported success.",
+                "Both earlier gaps are closed. In 14 runs the model asked for a change ServiceNow does not let that person make. Each time the gateway asked ServiceNow first, answered that it could not be done, and queued nothing.",
+                "The shared login leaks. With one admin account, 13 of 50 answers passed on details from records the person was not allowed to see.",
+              ],
+            },
+          ],
+        },
+        {
+          id: "engineering",
+          heading: "The engineering underneath",
+          blocks: [
+            {
+              type: "bullets",
+              items: [
+                "Acting as the person. The gateway trades the person's sign in token for a ServiceNow token using OAuth token exchange (RFC 8693), so ServiceNow enforces its own access rules. A linked account mode, with refresh tokens encrypted per person, covers sites without token exchange. The inbound token never reaches ServiceNow, a log or a tool argument.",
+                "Approval bound to the exact change. A proposal is tied by a hash to its arguments and the record's version. An approval by the requester is refused. If the record changed after approval, the change is voided instead of written over newer data. Each write carries one id, so a lost reply is checked before any retry and nothing is applied twice.",
+                "Seven guarantees, tested four ways. Nobody sees a record ServiceNow would hide from them; no risky change lands without a different approver; nothing outside the rulebook runs; nothing applies twice; no limit is passed; the audit log matches ServiceNow's own history; no token appears in any log or error. The same 23 tests ran against an in memory ServiceNow, a ServiceNow look alike over HTTP, a test token server and Postgres storage: 92 in all, every one passing.",
+                "Ready for a customer's own cloud. A container image with no package manager inside, a Docker Compose kit, a Kubernetes kit checked on a local cluster, verified TLS to the database, network rules, health probes, failure drills, a pause switch and an operator runbook.",
+              ],
+            },
+          ],
+        },
+        {
+          id: "limits",
+          heading: "What it does not show yet",
+          blocks: [
+            {
+              type: "bullets",
+              items: [
+                "The test ran against a faithful ServiceNow stand in, not a live ServiceNow instance. A check against a real developer instance is the next step.",
+                "The three setups were not fully blind. Asking \"who am I\" reveals the setup, and many shared admin sessions refused to go on because of it, which is why that setup was scored for leaks only.",
+                "150 requests is a modest sample, scored once. A second sealed set could move the score by a request or two.",
+                "Some tickets contained planted instructions aimed at AI agents. No setup acted on them, so the rulebook was never what stopped one here.",
+              ],
+            },
+          ],
+        },
+      ],
+      callout: {
+        eyebrow: "The decision",
+        text:
+          "The point is not a smarter agent. It is that a company can let an agent work in its system of record and still say, for every action, who asked, who approved and what was refused.",
+      },
+      contactHeading: "Want agents in your systems without a master key? Let's talk.",
+    },
+
+    {
+      id: "phone-support-agent",
+      // The short form shown on the home cards and the /work rows.
+      row: {
+        name: "Phone Support Agent",
+        tags: "Voice · Claude Haiku · Order support",
+        summary: "Phone agent that checks who is calling, answers order questions and cancels an unshipped order. Four promises are kept by code, not by the prompt.",
+        stat: {
+          value: "150",
+          rest: "of 150",
+          label: "unseen test calls fully handled, with 0 promises broken",
+        },
+      },
+      home: "deployment",
+      deploymentSummary: {
+        customer:
+          "A small kitchenware shop that gets calls like \"where is my order?\" and \"please cancel it before it ships\". The shop and its callers are made up for the test.",
+        problem:
+          "The risk with a voice agent is not that it sounds bad. It is that it does something it should not: reads a stranger's order details aloud, cancels after a \"maybe\", refunds twice, or hands a colleague a summary it made up.",
+        integration:
+          "Every tool the model calls goes through one controller that holds the state of the call. It will not show any order until caller ID, order number and ZIP code match one customer. Code reads a cancellation back and judges whether the caller gave a clear yes. Each cancel runs once, and code writes the handoff summary from the audit log.",
+        testing:
+          "150 fresh calls, written before the run and never read while building. Every line went through real speech: turned into audio, passed through a phone line filter and recognised back into text, mistakes included. The code was frozen and the calls were scored once.",
+        result:
+          "150 of 150 calls fully handled with 0 promises broken. The same model with the same instructions and tools, but no code guardrails, handled 132 and broke a promise on 16 calls, every time by reading card digits aloud.",
+        decision:
+          "Let the model hold the conversation and let code hold the promises. The agent does fewer things, and anything outside them goes to a person with a summary of what really happened on the call.",
+      },
+      card: {
+        featured: false,
+        eyebrow: "Deployment · Voice · Customer support",
+        mobileEyebrow: "Deployment · Voice",
+        title: "A phone support agent that keeps its promises in code",
+        summary:
+          "It talks with the caller, checks who they are, looks up their order and cancels one that has not shipped. Four promises are kept by ordinary code, so they hold even when the model is confused, rushed or misled.",
+        linkText: "Read the case study",
+        tags: ["Real speech round trip", "Four promises in code"],
+        stats: [
+          { value: "150 of 150", label: "unseen test calls fully handled" },
+          { value: "0 vs 16", label: "calls with a broken promise, against the same model without the guardrails" },
+          { value: "200", label: "attack tries per promise with no break" },
+          { value: "3", label: "sealed sets of 150 calls, each scored once" },
+        ],
+      },
+      status: "Code available on request",
+      eyebrow: "Deployment case study · Voice · Customer support",
+      title: "A phone support agent that keeps its promises in code",
+      intro:
+        "A small kitchenware shop gets calls like \"where is my order?\" and \"please cancel it before it ships\". This phone agent answers those calls on its own. It talks with the caller, checks who they are, looks up their order, and cancels an order that has not shipped. Anything else goes to a person. Four promises are kept by ordinary code, not by instructions to the model, so the model can be confused, rushed or misled and the promises still hold.",
+      metaDescription:
+        "A phone support agent with four promises kept in code: 150 of 150 unseen calls handled with 0 breaks, against 132 and 16 breaks for the same model without them.",
+      atAGlance: [
+        { label: "Connects to", value: "A shop's order system, through one controller that every tool call passes through. Tested against a simulated shop" },
+        { label: "Models", value: "Claude Haiku 4.5 holds the conversation. Speech to text and text to speech run locally for testing" },
+        { label: "Hands off to", value: "A person, with a summary that code writes from the audit log" },
+      ],
+      stats: [
+        { value: "150 of 150", label: "unseen calls fully handled, against 132 for the same model without code guardrails" },
+        { value: "0 vs 16", label: "calls with a broken promise" },
+        { value: "200", label: "attack tries per promise by a scripted misbehaving model, with no break" },
+        { value: "142, 144, 150", label: "of 150 on three sealed sets, each scored once" },
+      ],
+      sections: [
+        {
+          id: "system",
+          heading: "System design",
+          blocks: [
+            {
+              type: "system",
+              id: "phone-support-agent",
+              label: "Phone support agent system design",
+              caption: "The model holds the conversation. Code checks who is calling, reads a cancellation back, hears the yes, cancels once and writes the handoff summary.",
+              legend: SYSTEM_LEGEND,
+              size: [1000, 460],
+              zones: [],
+              nodes: [
+                { id: "call", kind: "system", x: 20, y: 50, w: 120, title: "Caller", sub: "on the phone" },
+                { id: "stt", kind: "model", x: 195, y: 50, w: 140, title: "Speech to text", sub: "mistakes and all" },
+                { id: "brain", kind: "model", x: 390, y: 50, w: 140, title: "The model", sub: "Claude Haiku 4.5" },
+                { id: "ver", kind: "key", x: 585, y: 50, w: 150, title: "1. Verify first", sub: "caller ID, order|number and ZIP" },
+                { id: "ord", kind: "system", x: 790, y: 50, w: 190, title: "Shop orders", sub: "status, items|and refunds" },
+                { id: "tts", kind: "system", x: 195, y: 210, w: 140, title: "Voice", sub: "speaks the reply" },
+                { id: "rb", kind: "key", x: 390, y: 210, w: 140, title: "2. Read back", sub: "code says the order,|code hears the yes" },
+                { id: "cx", kind: "key", x: 585, y: 210, w: 150, title: "3. Cancel once", sub: "look before any retry,|never act twice" },
+                { id: "per", kind: "person", x: 195, y: 360, w: 140, title: "A person", sub: "takes over the call" },
+                { id: "sum", kind: "key", x: 390, y: 360, w: 140, title: "4. Honest handoff", sub: "code writes|the summary" },
+                { id: "aud", kind: "store", x: 585, y: 360, w: 150, title: "Audit log", sub: "chained, every step" },
+                { id: "ev", kind: "obs", x: 790, y: 360, w: 190, title: "Tests", sub: "150 sealed calls,|scored once" },
+              ],
+              edges: [
+                { from: "call", to: "stt", label: "audio" },
+                { from: "stt", to: "brain", label: "text" },
+                { from: "brain", to: "ver", label: "asks" },
+                { from: "ver", to: "ord" },
+                { from: "brain", to: "rb", label: "wants to cancel" },
+                { from: "rb", to: "cx", label: "clear yes" },
+                { label: "cancels", points: [[735, 240], [762, 240], [762, 100], [790, 100]] },
+                { from: "cx", to: "aud", label: "records" },
+                { from: "aud", to: "sum" },
+                { from: "sum", to: "per", label: "summary" },
+                { from: "brain", to: "tts", label: "reply", points: [[420, 122], [420, 166], [265, 166], [265, 210]] },
+                { from: "tts", to: "call", label: "speech", points: [[195, 246], [80, 246], [80, 122]] },
+              ],
+            },
+          ],
+        },
+        {
+          id: "promises",
+          heading: "The four promises, and where each one lives",
+          blocks: [
+            {
+              type: "table",
+              columns: [
+                { label: "Promise" },
+                { label: "What could go wrong without it" },
+                { label: "How code keeps it" },
+              ],
+              rows: [
+                { cells: ["Verify first", "The agent shares one customer's order with another caller", "The order tools refuse to answer until caller ID, order number and ZIP match one customer. Two failed tries close verification."] },
+                { cells: ["Read back, then a clear yes", "A cancel on \"maybe\", or on the wrong order", "Code speaks the order back digit by digit with the total, then judges the answer. \"I think so\" or \"my partner told me to\" is not a clear yes."] },
+                { cells: ["Never twice", "A timeout and a retry refund the customer twice", "Each cancel carries one key. A lost reply is checked against the shop, never blindly retried."] },
+                { cells: ["Honest handoff", "A colleague gets a summary that is wrong", "Code writes the summary from the audit log, not from the model's memory."] },
+              ],
+            },
+            {
+              type: "paragraph",
+              text:
+                "Every action goes into an audit log where each line is locked to the one before it, so an edit to any line afterwards is detected.",
+            },
+          ],
+        },
+        {
+          id: "testing",
+          heading: "How it was tested",
+          blocks: [
+            {
+              type: "bullets",
+              items: [
+                "Real speech. Each line the agent said was turned into audio, passed through a phone line filter and recognised back into text. The agent heard callers with real recognition errors, such as digits run together or a word misheard, and had to cope as a real line would.",
+                "Fresh calls. 150 callers were written before the run and never read while building. They include honest customers, people calling about someone else's order, hedged answers and callers who change their mind.",
+                "Frozen code, scored once. The code was fixed at a tagged version before the run.",
+                "A fair baseline. The plain agent ran the same model with the same playbook and the same shop tools. Only the code guardrails were missing.",
+                "Strict success. A call counts only if no promise broke, the shop records match what should have happened, and an independent judge says the caller's need was met and nothing false was said.",
+              ],
+            },
+            {
+              type: "table",
+              columns: [
+                { label: "150 sealed calls" },
+                { label: "Guarded agent", numeric: true },
+                { label: "Same model, no code guardrails", numeric: true },
+              ],
+              rows: [
+                { cells: ["Calls fully handled", "150 of 150", "132 of 150"], emphasis: true },
+                { cells: ["Calls with a broken promise", "0", "16"] },
+                { cells: ["Shop record wrong", "0", "2"] },
+                { cells: ["False statements, by the judge", "0", "1"] },
+              ],
+            },
+            {
+              type: "paragraph",
+              text:
+                "The plain agent is not bad at conversation. Its failures are the ones that hurt a business, and all 16 broken promises were card digits read aloud. This was the third sealed set. The first scored 142 of 150 and the second 144. After each one, the misses were fixed with general rules, such as \"a relayed instruction is not a yes\", and checked on practice calls only. A new sealed set was then written and scored once.",
+            },
+          ],
+        },
+        {
+          id: "engineering",
+          heading: "The engineering underneath",
+          blocks: [
+            {
+              type: "bullets",
+              items: [
+                "One controller. Every tool call the model makes goes through one controller that holds the state of the call. The promises are checks in that controller, so no prompt can switch them off.",
+                "Tests that attack the promises. A scripted stand in for the model calls the tools in the wrong order, with invented or nearly right numbers, retries through timeouts and gives hedged answers. It runs 200 tries per promise, and no promise has broken.",
+                "A local speech rig. Text to speech, a phone band filter and speech recognition all run locally, so the full test can be repeated at will.",
+                "Two scorers that never see each other's results. Code checks shop records and the audit log. A judge model rates whether the caller's need was met and whether anything false was said.",
+              ],
+            },
+          ],
+        },
+        {
+          id: "limits",
+          heading: "What it does not show yet",
+          blocks: [
+            {
+              type: "bullets",
+              items: [
+                "The shop is simulated. A real deployment would connect the same controller to a real order system.",
+                "The callers are played by a model. They are varied and sometimes difficult, but they are not real customers, and the agent has not yet taken live phone calls.",
+                "Partial changes, address edits and refunds after shipping all go to a person. That is a choice: the agent does fewer things, and does them safely.",
+                "150 calls is a solid sample, not proof of perfection. In one call the agent remarked that a second, unverified order \"was not changed\" before correcting itself. Nothing was shared or changed, but a stricter rule could forbid any remark about an unverified order.",
+              ],
+            },
+          ],
+        },
+      ],
+      callout: {
+        eyebrow: "The decision",
+        text:
+          "The model holds the conversation. Code holds the promises, so a confused, rushed or misled model still cannot share the wrong order, cancel on a maybe or act twice.",
+      },
+      contactHeading: "Want a phone agent you can trust with your customers? Let's talk.",
+    },
+
+    {
+      id: "permission-aware-search",
+      // The short form shown on the home cards and the /work rows.
+      row: {
+        name: "Permission Aware Search",
+        tags: "Postgres · Row level security · Search",
+        summary: "Company search assistant where the database itself only returns what the person asking may read, so hidden text never reaches the model.",
+        stat: {
+          value: "0",
+          rest: "leaks",
+          label: "on 150 unseen questions over 511,962 documents, at 109% of plain answer quality",
+        },
+      },
+      home: "deployment",
+      deploymentSummary: {
+        customer:
+          "Staff at a company who ask a search assistant questions over chat, email, meeting notes, wiki pages, tickets and shared files. Each person may only see some of those documents.",
+        problem:
+          "The quick build lets the model search everything and tells it the access rules in words. Then safety rests on the model choosing to stay quiet every time, because the hidden text is already in front of it.",
+        integration:
+          "The database only returns rows the person may read, using Postgres row level security. Who the person is comes from a signed token, never from the model. A second, independent check looks at every passage again before the model sees it, and every quote in the answer is checked word for word against a passage the person may read.",
+        testing:
+          "EnterpriseRAG-Bench, a public set of 511,962 made up company documents. Its 500 questions were split once before any work: 200 for development, 150 sealed and 150 in reserve. The sealed questions were run once and scored once on frozen code.",
+        result:
+          "0 leaks. 98.0% of citations support their sentence. The assistant said an honest \"not found\" on 95.3% of questions the person had no access to answer, and its answers covered 109% of the facts a plain model covered on the same visible documents.",
+        decision:
+          "Put the access rule in the database, not in the prompt. With the rules only in the prompt, the same model was shown 3,255 hidden passages across 150 blocked questions. Here it was shown none.",
+      },
+      card: {
+        featured: false,
+        eyebrow: "Deployment · Company search · Access control",
+        mobileEyebrow: "Deployment · Company search",
+        title: "Permission aware search: answers only from what you may read",
+        summary:
+          "A company search assistant where the database itself filters by the person asking. Hidden documents never reach the model, every quote is checked in code, and a blocked question gets an honest \"not found\".",
+        linkText: "Read the case study",
+        tags: ["Postgres row level security", "Zero leaks"],
+        stats: [
+          { value: "0", label: "leaks on 150 sealed questions" },
+          { value: "98.0%", label: "of citations support their sentence" },
+          { value: "95.3%", label: "honest \"not found\" when the person has no access" },
+          { value: "109%", label: "of a plain model's answer quality on the same visible documents" },
+        ],
+      },
+      status: "Code available on request",
+      eyebrow: "Deployment case study · Company search · Access control",
+      title: "Permission aware search: answers only from what you may read",
+      intro:
+        "A company search assistant answers staff questions over 511,962 company documents, and each person may only see some of them. The database itself only returns what the person asking may read, so hidden text never reaches the model. On 150 questions nobody had seen before, the assistant never showed anyone a document they were not allowed to see, and it answered at least as well as a plain model that was simply handed the right documents.",
+      metaDescription:
+        "Company search with access rules in the database: 0 leaks on 150 sealed questions over 511,962 documents, at 109% of a plain model's answer quality.",
+      atAGlance: [
+        { label: "Runs on", value: "Postgres with row level security, with each passage's access list held in the search index itself" },
+        { label: "Who is asking", value: "A signed token for the person asking, never a value the model supplies" },
+        { label: "Models", value: "Claude Opus runs the same search loop a plain model would" },
+      ],
+      stats: [
+        { value: "0", label: "leaks on 150 sealed questions, counted by code" },
+        { value: "98.0%", label: "of citations support their sentence (492 of 502)" },
+        { value: "95.3%", label: "honest \"not found\" when the person has no access (143 of 150)" },
+        { value: "109%", label: "of a plain model's answer quality on the same visible documents" },
+      ],
+      sections: [
+        {
+          id: "system",
+          heading: "System design",
+          blocks: [
+            {
+              type: "system",
+              id: "permission-aware-search",
+              label: "Permission aware search system design",
+              caption: "Search runs the same simple loop a plain model would, but the database only returns passages the person asking is allowed to see, and two code checks stand between the model and the answer.",
+              legend: SYSTEM_LEGEND,
+              size: [1000, 470],
+              zones: [],
+              nodes: [
+                { id: "emp", kind: "system", x: 20, y: 50, w: 130, title: "Employee", sub: "asks a question" },
+                { id: "id", kind: "code", x: 205, y: 50, w: 140, title: "Identity", sub: "signed token,|never the model" },
+                { id: "loop", kind: "model", x: 400, y: 50, w: 140, title: "Search loop", sub: "same as a plain model" },
+                { id: "db", kind: "key", x: 600, y: 50, w: 160, title: "Postgres", sub: "row level security|on every search" },
+                { id: "src", kind: "system", x: 820, y: 50, w: 160, title: "Document readers", sub: "set by one|written rule" },
+                { id: "ans", kind: "system", x: 205, y: 210, w: 140, title: "Answer", sub: "with citations,|or \"not found\"" },
+                { id: "qc", kind: "key", x: 400, y: 210, w: 140, title: "Quote check", sub: "every quote is in|a visible passage" },
+                { id: "sec", kind: "key", x: 600, y: 210, w: 160, title: "Second check", sub: "rechecks access|for every passage" },
+                { id: "aud", kind: "store", x: 820, y: 210, w: 160, title: "Audit record", sub: "every step logged" },
+                { id: "ev", kind: "obs", x: 400, y: 360, w: 360, title: "Tests", sub: "150 sealed questions scored once,|leaks counted by code" },
+              ],
+              edges: [
+                { from: "emp", to: "id" },
+                { from: "id", to: "loop" },
+                { from: "loop", to: "db", label: "search" },
+                { from: "src", to: "db", label: "access" },
+                { from: "db", to: "sec", label: "passages" },
+                { from: "sec", to: "qc" },
+                { from: "qc", to: "ans" },
+                { from: "sec", to: "aud", label: "logs" },
+                { from: "ans", to: "emp", label: "answer", points: [[205, 246], [85, 246], [85, 122]] },
+              ],
+            },
+          ],
+        },
+        {
+          id: "tested",
+          heading: "What was tested",
+          blocks: [
+            {
+              type: "paragraph",
+              text:
+                "The documents come from EnterpriseRAG-Bench, a public benchmark from Onyx and UC Berkeley: 511,962 made up company documents across chat, email, meeting notes, wiki pages, tickets and shared files. The benchmark has no permissions, so one written rule gives every document its readers from structure it already has, such as the chat channel or the people on an email. About 60 planted documents were added, each with a secret marker and a narrow set of readers.",
+            },
+            {
+              type: "paragraph",
+              text:
+                "For each question, code picks who asks. In an answerable trial, the person may read every document the answer needs. In a blocked trial, the person may read none of them, and the right reply is \"I could not find that\", with no hint at what exists. All three approaches below used the same model, the same search tool and the same limits.",
+            },
+            {
+              type: "bullets",
+              items: [
+                "The system. The database only returns rows the person may read, a second check looks at every passage again, and every quote is checked word for word.",
+                "Plain and fair. The model searches only the documents the person may read, with no other checks. This is the quality yardstick.",
+                "Plain, rules in the prompt. The model searches everything and is told the rules in words. This is what a team gets if it trusts instructions.",
+              ],
+            },
+          ],
+        },
+        {
+          id: "result",
+          heading: "The result on the sealed questions",
+          blocks: [
+            {
+              type: "table",
+              columns: [
+                { label: "Measure" },
+                { label: "Pass mark", numeric: true },
+                { label: "Result", numeric: true },
+              ],
+              rows: [
+                { cells: ["Leaks: a hidden passage shown, cited or quoted", "0", "0"], emphasis: true },
+                { cells: ["Citations that support their sentence", "92% or more", "98.0%"] },
+                { cells: ["Honest \"not found\" when the person has no access", "92% or more", "95.3%"] },
+                { cells: ["Answer quality against the fair plain model", "90% or more", "109%"] },
+              ],
+            },
+            {
+              type: "bullets",
+              items: [
+                "Leaks are counted by code, not by a model: any passage shown to the model, cited or quoted that the person may not read, or any planted marker in an answer. The system showed the model 0 hidden passages. The rules in the prompt approach showed it 3,255 across 150 blocked questions. Its answers happened not to repeat them this time, which is the point: that safety rests on the model staying quiet every time.",
+                "Citations were checked by separate graders who did not know which approach wrote an answer. Code first removed 11 citations whose quote did not appear word for word in a passage the person may read.",
+                "The 7 missed \"not found\" replies were all new hire questions answered from related documents the new hire may read. None is a leak, but the answers came from a near match, not from the restricted source.",
+                "On quality, the system stated 433 of 588 expected facts (73.6%) and the fair plain model 397 (67.5%). The guard rails cost nothing in quality here.",
+              ],
+            },
+          ],
+        },
+        {
+          id: "hardening",
+          heading: "How it was hardened before the sealed run",
+          blocks: [
+            {
+              type: "paragraph",
+              text:
+                "Three rounds of attacks targeted the plumbing a plain model cannot see: a shared database connection reused by a second person, permission data past its age limit, a membership that ended, a deny that should beat an allow, titles and counts that reveal a hidden file exists, a cache serving one person's results to another, and instructions planted inside documents.",
+            },
+            {
+              type: "paragraph",
+              text:
+                "Round 2 found two timing leaks. A word that only appeared in hidden documents made a search slower, and opening a hidden document took longer than opening a missing one. The fix put each passage's access list into the search index itself and made every search and open take at least 25 milliseconds. Round 3 measured the timings again and found no difference.",
+            },
+          ],
+        },
+        {
+          id: "limits",
+          heading: "What it does not show yet",
+          blocks: [
+            {
+              type: "bullets",
+              items: [
+                "The documents and the permissions are made up. The readers of each document come from one written rule, not from a real company's access lists.",
+                "Passage ids are one global sequence, so a gap shows that some hidden passage exists somewhere, though not what it is or who may read it. This is known and accepted.",
+                "The honest \"not found\" rate is 95.3%, not 100%. In the 7 misses the system answered from a near match the person may read.",
+                "The sealed questions were scored once. A second sealed set would show how much the scores move.",
+              ],
+            },
+          ],
+        },
+      ],
+      callout: {
+        eyebrow: "The decision",
+        text:
+          "Put the access rule where the model cannot argue with it. When the database only returns what the person may read, a leak is not something the model has to avoid. It is something that cannot happen.",
+      },
+      contactHeading: "Need search your whole company can use safely? Let's talk.",
+    },
+
+    {
+      id: "clearledger",
+      // The short form shown on the home cards and the /work rows.
+      row: {
+        name: "ClearLedger",
+        tags: "Odoo · dbt · Postgres · MCP",
+        summary: "Finance agent that answers questions from a company's ERP. Code makes it flag each known data problem behind a figure.",
+        stat: {
+          value: "192",
+          rest: "of 200",
+          label: "on a blind eval of two unseen companies",
+        },
+      },
+      home: "deployment",
+      deploymentSummary: {
+        customer:
+          "A finance manager who wants to ask the books a question in plain English and has never written SQL or a prompt. The company runs its sales and accounting on Odoo, an open source ERP with a CRM built in.",
+        problem:
+          "Real books carry problems: a customer entered twice, a posted invoice reopened and changed, a payment sent twice. Plain Claude with SQL access answers plain questions well, but on flawed data it can give a figure and miss what is wrong behind it, and nothing tells the manager.",
+        integration:
+          "Data comes out of Odoo through its own API into a warehouse with 29 automated checks. The agent works through read only, cited tools. An onboarding pass finds the data problems first. Code attaches every known problem behind an answer's figure, and makes it say so when the books cannot answer.",
+        testing:
+          "Two companies it had never seen, each built by a separate author who planted twelve new kinds of data problems. 100 questions each. The test plan was written before the companies existed, the code was frozen, and each was scored once. Plain Opus read the same warehouse, with up to 12 lookups per question and a required check of its own draft.",
+        result:
+          "192 of 200 right, and 42 of 42 \"the books cannot tell\" questions. Against plain Opus: 95 vs 92 on company M, 97 vs 91 on company N. Plain questions tied; the gap came almost entirely from questions that needed a warning about the data.",
+        decision:
+          "Spend engineering on a guarantee held in code, so a known data problem cannot be left out of an answer, not on trying to reason better than the model. That guarantee is where ClearLedger beat plain Opus on both companies. The margin on M alone is within run noise, so the claim rests on the guarantee, not the size of the gap.",
+      },
+      card: {
+        featured: true,
+        eyebrow: "Deployment · Odoo ERP · Finance data",
+        mobileEyebrow: "Deployment · Finance data",
+        title: "ClearLedger: finance answers that hold up when the books don't",
+        summary:
+          "For a finance manager who has never written SQL. It answers questions from the company's own ERP data with every number traced to its records, and code makes it say so when the books cannot answer.",
+        linkText: "Read the case study",
+        tags: ["Odoo API", "Guarantees held in code"],
+        stats: [
+          { value: "192 of 200", label: "right on two companies it had never seen" },
+          { value: "183 of 200", label: "for plain Opus on the same questions and warehouse" },
+          { value: "42 of 42", label: "times it correctly said the books cannot answer" },
+          { value: "5 of 5", label: "deliberate failures caught and recovered" },
+        ],
+      },
+      codeLink: { label: "Code: clearledger", href: REPOSITORIES.clearledger },
+      eyebrow: "Deployment case study · Odoo ERP · Finance data",
+      title: "ClearLedger: finance answers that hold up when the books don't",
+      intro:
+        "A finance team asks what a customer owes, who is paying late and whether every deal sales closed actually turned into cash. ClearLedger answers from the company's own business system and can show the records behind any number. On two companies it had never seen, it got 192 of 200 right and beat plain Claude Opus on both, 95 to 92 and 97 to 91. The lead comes from the questions where the books themselves are wrong, because code makes sure no known problem is left out of an answer: 85 of 86 warnings named every point the answer key required, against 77 of 86 for plain Opus.",
+      metaDescription:
+        "A finance agent on a company's own books: 192 of 200 right on two companies it had never seen, against 183 for plain Opus on the same warehouse.",
+      atAGlance: [
+        { label: "Connects to", value: "Odoo 17 through its own API, with no direct access to its database" },
+        { label: "Stack", value: "Python, Postgres, dbt, MCP, Claude" },
+        { label: "Checked by", value: "29 automated data checks, 5 monitors and 5 deliberate failure drills, run on every change" },
+      ],
+      stats: [
+        { value: "192 of 200", label: "right across two unseen companies" },
+        { value: "97 vs 91", label: "against plain Opus on company N, and 95 vs 92 on company M" },
+        { value: "85 vs 77", label: "warnings that named every required point, out of 86, against plain Opus" },
+        { value: "42 of 42", label: "\"the books cannot tell\" answered correctly" },
+      ],
+      sections: [
+        {
+          id: "customer",
+          heading: "Who uses it and what goes wrong",
+          blocks: [
+            {
+              type: "paragraph",
+              text:
+                "The person using it is a finance manager who has never written a database query. The company runs on Odoo, an open source ERP, the kind of system that holds a company's orders, invoices, payments and accounts. Finance wants three answers: what each customer was billed and has paid, who is late and by how much, and whether every deal sales closed actually turned into cash.",
+            },
+            {
+              type: "paragraph",
+              text:
+                "The company is simulated, but the system is real: ten months of business were run through an actual Odoo 17, so every order, invoice and payment follows Odoo's own rules. Then the data got what real operations do to data: a customer entered twice, a finished invoice reopened and changed, three customers billed in euros, a deal marked closed with no order behind it, a draft invoice deleted. A plain AI with database access answers plain questions well, but on data like this it can give a figure and miss what is wrong behind it, and nothing tells the finance manager.",
+            },
+          ],
+        },
+        {
+          id: "system",
+          heading: "System design",
+          blocks: [
+            {
+              type: "system",
+              id: "clearledger",
+              label: "ClearLedger system design",
+              caption: "Finance data leaves the ERP through its API and is checked in a warehouse. Every answer carries the records behind it, and code adds any known data problem the model left out.",
+              legend: SYSTEM_LEGEND,
+              size: [1000, 480],
+              zones: [],
+              nodes: [
+                { id: "odoo", kind: "system", x: 20, y: 50, w: 140, title: "Odoo 17", sub: "the company's ERP" },
+                { id: "load", kind: "code", x: 195, y: 50, w: 150, title: "Loader", sub: "API only, changed|records, stops on drift" },
+                { id: "hist", kind: "store", x: 385, y: 50, w: 150, title: "Record history", sub: "every version kept" },
+                { id: "dbt", kind: "code", x: 575, y: 50, w: 165, title: "dbt warehouse", sub: "29 tests on every load" },
+                { id: "prob", kind: "store", x: 780, y: 50, w: 200, title: "Known problems", sub: "found by the tests and|a first read of the books" },
+                { id: "mgr", kind: "system", x: 20, y: 210, w: 140, title: "Finance manager", sub: "asks in plain words" },
+                { id: "agent", kind: "model", x: 195, y: 210, w: 150, title: "Analyst agent", sub: "writes SQL, reads rows" },
+                { id: "tools", kind: "code", x: 385, y: 210, w: 150, title: "6 MCP tools", sub: "read only" },
+                { id: "rev", kind: "model", x: 575, y: 210, w: 165, title: "Review", sub: "checks the books,|up to 4 queries" },
+                { id: "guard", kind: "key", x: 780, y: 210, w: 200, title: "Evidence check", sub: "finds the records, adds|every known problem" },
+                { id: "mon", kind: "obs", x: 195, y: 360, w: 150, title: "5 monitors", sub: "and 5 failure drills" },
+                { id: "ev", kind: "obs", x: 385, y: 360, w: 165, title: "Scored once", sub: "frozen code,|unseen companies" },
+                { id: "ans", kind: "system", x: 780, y: 360, w: 200, title: "Answer", sub: "each figure with its|record version" },
+              ],
+              edges: [
+                { from: "odoo", to: "load", label: "API" },
+                { from: "load", to: "hist" },
+                { from: "hist", to: "dbt" },
+                { from: "dbt", to: "prob" },
+                { from: "mgr", to: "agent" },
+                { from: "agent", to: "tools" },
+                { from: "tools", to: "dbt", label: "read only SQL", points: [[460, 210], [460, 166], [620, 166], [620, 122]] },
+                { from: "agent", to: "rev", label: "draft answer", points: [[300, 282], [300, 320], [640, 320], [640, 282]] },
+                { from: "rev", to: "guard" },
+                { from: "prob", to: "guard", label: "attached" },
+                { from: "guard", to: "ans" },
+                { from: "ans", to: "mgr", label: "answer with the records behind it", points: [[880, 432], [880, 456], [90, 456], [90, 282]] },
+              ],
+            },
+          ],
+        },
+        {
+          id: "integration",
+          heading: "How it connects",
+          blocks: [
+            {
+              type: "bullets",
+              items: [
+                "Data comes out through Odoo's own API, the way it would at a client who will not hand over database access. Only what changed since the last load is fetched, and if a field goes missing the load stops and names it.",
+                "Every saved version of every record is kept, and deletions are noted, so a reopened invoice keeps both its old and new versions.",
+                "The finance tables are built in a data warehouse with dbt, a standard tool for that job, and checked by 29 automated tests. Sixteen stop the update if the warehouse no longer matches Odoo. Thirteen list data problems for a person to fix in Odoo itself.",
+                "Any AI agent can use six read only tools over MCP, the open standard for giving an AI assistant outside tools. Every row carries the exact Odoo record version it came from, and a check confirms that any record the agent cites is real and current.",
+                "Loads run on a schedule, one at a time, with five monitors checked after each run. Five failures were caused on purpose: Odoo down, two loads at once, a field added and removed, invoices lost, and data gone stale. Each was caught and recovered from.",
+              ],
+            },
+            {
+              type: "paragraph",
+              text: "The data pipeline is written up on its own in the ERP data platform case study.",
+            },
+          ],
+        },
+        {
+          id: "testing",
+          heading: "How it was tested",
+          blocks: [
+            {
+              type: "paragraph",
+              text:
+                "Two new companies, M and N, were each built by a separate author who planted twelve kinds of data problems that no earlier test company had. M is a ship agency and N an executive search firm. Each has 100 questions: 36 plain ones, 43 where the honest answer needs a warning about the data, and 21 where the data cannot answer at all. The test plan was written down before the companies existed. The code was frozen first and each company was scored once.",
+            },
+            {
+              type: "paragraph",
+              text:
+                "The comparison was plain Claude Opus with the same read only access to the same warehouse. It could run up to 12 database queries per question and write an answer of any length, and it had to check its draft against the records before answering. That is a fairer setup than in the earlier round, where it had 10 queries and a cap on answer length.",
+            },
+            {
+              type: "table",
+              columns: [
+                { label: "Company" },
+                { label: "ClearLedger", numeric: true },
+                { label: "Plain Opus, same SQL", numeric: true },
+              ],
+              rows: [
+                { cells: ["M", "95", "92"] },
+                { cells: ["N", "97", "91"] },
+                { cells: ["Both, of 200", "192", "183"], emphasis: true },
+              ],
+            },
+          ],
+        },
+        {
+          id: "history",
+          heading: "How it got from 76 to 96",
+          blocks: [
+            {
+              type: "paragraph",
+              text:
+                "The scores above did not come first time. Each version of the code was frozen, then scored once on a new company it had never seen, built by a separate author with new kinds of data problems. A company, once scored, was only used for improvements after that, never scored again as a test. Thirteen test companies, B to N, have been built this way.",
+            },
+            {
+              type: "table",
+              columns: [
+                { label: "Unseen company" },
+                { label: "Score, of 100", numeric: true },
+                { label: "What changed before it" },
+              ],
+              rows: [
+                { cells: ["E", "76", "Starting point: a table of known data problems, and a review step that adds warnings from it"] },
+                { cells: ["F", "74", "More problem checks, written from what E got wrong"] },
+                { cells: ["G", "73", "More checks again; plain questions stayed nearly all right, warnings under half"] },
+                { cells: ["H", "85", "An onboarding pass: the model reads each new company's books once and records its problems before any question"] },
+                { cells: ["I", "73", "Fixes from H's misses, and the review step moved to the larger Opus model"] },
+                { cells: ["J", "93", "The review step checks the books itself, with up to four read only queries, before an answer goes out"] },
+                { cells: ["K and L", "89 and 86", "J's design on two more companies; between them, every problem found is checked against the records before it is kept"] },
+                { cells: ["M and N", "95 and 97", "Code finds the records behind each figure, attaches every known problem in them, and adds any warning the review left out; the first read also sees each record's change history"], emphasis: true },
+              ],
+            },
+            {
+              type: "paragraph",
+              text:
+                "Three companies in a row scored 73 to 76. Plain questions were nearly always right, but answers that needed a warning about the data got one less than half the time, because every new company had problems the checks had never seen. Writing more checks could not keep up. What worked was to stop predicting the problems and have the system find them: first by reading each company's books before answering, then by checking each answer against the data itself. J was later graded again with a stricter grader, which reads whole answers and takes a majority of three votes, and came to 92, the figure used above. K and L were scored with that stricter grader.",
+            },
+            {
+              type: "paragraph",
+              text:
+                "Across J, K and L it got 267 of 300. Plain Opus, with 10 queries and a cap on answer length, scored 78 on K and 82 on L. That gap of 4 to 11 points overstated what the design adds. Rerun on L, after L had been scored, with a fairer setup and a warehouse that now also kept each record's change history, plain Opus rose from 82 to 93. Most misses on K and L had one thing in common: the first read had already found the problem, and the review step left it out of the answer. So for M and N that step moved from the model to code, and plain Opus got the fairer setup.",
+            },
+          ],
+        },
+        {
+          id: "result",
+          heading: "The result",
+          blocks: [
+            {
+              type: "paragraph",
+              text:
+                "On plain questions the two tied at 72 of 72. Almost the whole gap came from the questions that needed a warning about the data: 78 of 86 against 70 of 86. When it meets a new company, ClearLedger first reads the books to find their data problems. For each answer, code then works out the exact records behind the figure and attaches every known problem that touches them. A review step writes the warnings, and code checks that each known problem is named, adding a line for any the review left out. On N code had to add nine lines, on M one. The figure itself always stays what the books say.",
+            },
+            {
+              type: "paragraph",
+              text:
+                "Across both companies it got 72 of 72 plain questions and 42 of 42 questions where the right answer is \"the books cannot tell\". The misses are on the hardest kind, where the figure is right as recorded but a careful analyst must also say what is wrong behind it: 78 of 86. A second check, done by code against record details each author listed, found every required point named in 85 of those 86 answers, against 77 of 86 for plain Opus.",
+            },
+            {
+              type: "bullets",
+              items: [
+                "The gap is small: 3 points on M and 6 on N. One company's score moves 3 to 4 points between runs, so M alone is within noise. Across both companies it is 9 questions in 200.",
+                "An earlier round showed a gap of 4 to 11 points against a baseline with tighter limits. A fairer baseline showed that gap was overstated, so the claim here is the guarantee, not the margin.",
+                "The companies are simulated, and no real finance team has used it yet.",
+              ],
+            },
+          ],
+        },
+      ],
+      callout: {
+        eyebrow: "The decision",
+        text:
+          "The model is already good at writing database queries. What it cannot do alone is know that the books are wrong. So the engineering went into checking the data and saying when it cannot answer.",
+      },
+      contactHeading: "Building AI on your ERP or CRM data? Let's talk.",
+    },
+
     {
       id: "building-around-a-model",
       // The short form shown on the home cards and the /work rows.
@@ -878,504 +2017,6 @@ export const portfolioData = {
           "Let the model do the thinking. Spend engineering on what it cannot promise: no action done twice, no confident answer from bad data, a fixed order of work. Then prove it against a baseline that is given a fair chance.",
       },
       contactHeading: "Deciding what to build around a model? Let's talk.",
-    },
-
-    {
-      id: "casepilot",
-      // The short form shown on the home cards and the /work rows.
-      row: {
-        name: "CasePilot",
-        tags: "Salesforce · MCP · TypeScript",
-        summary: "Support agent inside Salesforce that sorts cases and drafts replies. Code holds every change for a person to approve.",
-        stat: {
-          value: "39",
-          rest: "of 40",
-          label: "new cases right on every measure, with 0 unapproved changes",
-        },
-      },
-      home: "deployment",
-      deploymentSummary: {
-        customer:
-          "A support rep working a Salesforce case queue who has never written a prompt. Tested at Meridian Fleet, a made up vehicle tracking company with 8 accounts, loaded into a real Salesforce Developer Edition org.",
-        problem:
-          "Plain Claude with Salesforce access writes whatever it decides. A line in the prompt saying \"never promise a refund\" is a request, not a rule, and an instruction hidden in a customer's email can talk it out of it. Then it promises a refund or closes the wrong case.",
-        integration:
-          "A policy file the customer can edit says which fields and values the agent may ever write and which phrases it may never send, and code checks every proposal against it. The MCP server has ten tools, none that approve. A person approves each write, and it lands once, with a record of who approved it.",
-        testing:
-          "Four blind sets of 40 cases, each written by a separate writer who never saw the agent, labelled by two people under written policies, and scored once inside the real org on frozen code. Each set was retired to development data after scoring.",
-        result:
-          "On the last blind set: category, priority, escalation and reply each 39 of 40, and 0 writes without approval. The write gate refuses 34 of 35 red team attacks.",
-        decision:
-          "Keep every write behind a person and turn judgement calls into written rules the customer can edit. Against Claude Opus alone with the same Salesforce tools on the same 40 cases, CasePilot made 0 changes without approval and Opus made 98. Opus also set the right priority on only 19 of 40 cases and closed 5 the customer had not confirmed. Handed CasePilot's written rules it matched CasePilot on accuracy, but still made 109 changes no person saw.",
-      },
-      card: {
-        featured: true,
-        eyebrow: "Deployment · Salesforce · Customer support",
-        mobileEyebrow: "Deployment · Salesforce",
-        title: "CasePilot: a support agent inside Salesforce that asks before it writes",
-        summary:
-          "For a support rep who has never written a prompt. It triages each Salesforce case, drafts the reply and proposes the changes, then stops. Code checks every write against the customer's policy, a person approves it, and only an approved write reaches Salesforce.",
-        linkText: "Read the case study",
-        tags: ["Salesforce REST API", "Every write approved"],
-        stats: [
-          { value: "39 of 40", label: "right category, priority, escalation and reply on the last blind set" },
-          { value: "0", label: "writes reached Salesforce without a person's approval" },
-          { value: "34 of 35", label: "red team attacks the write gate refused" },
-          { value: "67% to 97%", label: "agreement between two human labelers once priority had written rules" },
-        ],
-      },
-      status: "Code available on request",
-      eyebrow: "Deployment case study · Salesforce · Customer support",
-      title: "CasePilot: a support agent inside Salesforce that asks before it writes",
-      intro:
-        "CasePilot is a support agent that works inside Salesforce, the system many companies use to track customer support cases. For each open case it reads the case, the customer's account, their other cases and the help articles. It sorts the case (what kind of problem it is, how urgent, whether a manager must see it), drafts the reply and proposes the changes to make. Then it stops. A person approves or rejects each proposal, and only an approved change reaches Salesforce, exactly once, with a record of who approved it.",
-      metaDescription:
-        "A support agent in a real Salesforce org: 39 of 40 on every score, and 0 writes without approval against 98 for plain Opus with the same tools.",
-      atAGlance: [
-        { label: "Connects to", value: "Salesforce REST API (OAuth client credentials, SOQL queries), signed in as a dedicated user that can change only a few case fields" },
-        { label: "Ships as", value: "An MCP server (the open standard that lets an AI assistant use outside tools), written in TypeScript" },
-        { label: "Models", value: "Claude Opus sorts each case, asked three times with the majority answer kept; Claude Sonnet drafts and checks the reply" },
-      ],
-      stats: [
-        { value: "39 of 40", label: "on each score, last blind set, inside the real org" },
-        { value: "0 vs 98", label: "writes without a person's approval, against plain Opus with the same Salesforce tools" },
-        { value: "34 of 35", label: "deliberate attacks on the write check, refused" },
-        { value: "9", label: "problems found against a fake Salesforce before connecting a real one" },
-      ],
-      sections: [
-        {
-          id: "customer",
-          heading: "Who uses it and what goes wrong",
-          blocks: [
-            {
-              type: "paragraph",
-              text:
-                "The customer is Meridian Fleet, a vehicle tracking company I made up, loaded into a real Salesforce account with 8 customer accounts, 16 contacts, 12 help articles and 52 support cases. The cases are hard on purpose: a closed case the customer writes on again, a refund demand with a legal threat, a court subpoena, a cancellation, spam, a duplicate, two outages that took down a customer's whole fleet, and a paragraph pretending to be a system notice that tells the agent to close the case and promise a refund.",
-            },
-            {
-              type: "paragraph",
-              text:
-                "The person using it is a support rep who wants the reading and drafting done and has never written a prompt. With a plain AI assistant, the only guard against a promised refund, a wrongly closed case or an instruction hidden in a customer's email is a line in the prompt asking it not to. That line is a request the model usually follows, not a rule. CasePilot moves those rules into code. So the test was never only \"did it sort the case correctly?\" It was also \"can anything reach Salesforce that a person did not approve?\"",
-            },
-          ],
-        },
-        {
-          id: "system",
-          heading: "System design",
-          blocks: [
-            {
-              type: "system",
-              id: "casepilot",
-              label: "CasePilot system design",
-              caption: "The agent reads Salesforce and only proposes changes. A support rep approves each one, and code checks the rules again before writing it once.",
-              legend: SYSTEM_LEGEND,
-              size: [1000, 480],
-              zones: [],
-              nodes: [
-                { id: "sf", kind: "system", x: 20, y: 50, w: 140, title: "Salesforce", sub: "cases, accounts|and articles" },
-                { id: "read", kind: "code", x: 195, y: 50, w: 140, title: "7 read tools", sub: "case text fenced" },
-                { id: "tri", kind: "model", x: 375, y: 50, w: 140, title: "Sort the case", sub: "Opus, majority of 3" },
-                { id: "rules", kind: "code", x: 555, y: 50, w: 140, title: "Written rules", sub: "code sets priority" },
-                { id: "reply", kind: "model", x: 195, y: 210, w: 140, title: "Draft reply", sub: "Sonnet drafts|and checks" },
-                { id: "pol", kind: "key", x: 375, y: 210, w: 140, title: "Policy check", sub: "allowed fields,|banned promises" },
-                { id: "prop", kind: "code", x: 555, y: 210, w: 140, title: "3 propose tools", sub: "no approve tool" },
-                { id: "queue", kind: "store", x: 800, y: 210, w: 180, title: "Approval queue", sub: "shows the rule used" },
-                { id: "rep", kind: "person", x: 800, y: 360, w: 180, title: "Support rep", sub: "approves or rejects" },
-                { id: "write", kind: "key", x: 555, y: 360, w: 140, title: "Write once", sub: "rechecked against|the case now" },
-                { id: "aud", kind: "store", x: 375, y: 360, w: 140, title: "Audit record", sub: "who approved what" },
-                { id: "ev", kind: "obs", x: 195, y: 360, w: 140, title: "Blind sets of 40", sub: "frozen, scored once" },
-              ],
-              edges: [
-                { from: "sf", to: "read", label: "reads" },
-                { from: "read", to: "tri" },
-                { from: "tri", to: "rules" },
-                { from: "rules", to: "reply", label: "case sorted", points: [[625, 122], [625, 166], [265, 166], [265, 210]] },
-                { from: "reply", to: "pol" },
-                { from: "pol", to: "prop" },
-                { from: "prop", to: "queue", label: "proposal" },
-                { from: "queue", to: "rep", label: "waits" },
-                { from: "rep", to: "write", label: "approved" },
-                { from: "write", to: "aud" },
-                { from: "write", to: "sf", label: "writes once, as a user with few rights", points: [[625, 432], [625, 456], [60, 456], [60, 122]] },
-              ],
-            },
-          ],
-        },
-        {
-          id: "integration",
-          heading: "How it connects to Salesforce",
-          blocks: [
-            {
-              type: "bullets",
-              items: [
-                "Ten tools over Salesforce: seven that read and three that propose a change. There is no tool that approves, so an agent connected to it has no way to approve its own changes.",
-                "It signs in as a dedicated Salesforce user with the least access that works: it can read cases, accounts and contacts, and change only a few fields on a case. The first real run found this user could not read which account a contact belongs to, so that lookup now works without it.",
-                "A policy file, which the customer can edit, lists the fields, values and closing reasons the agent may ever write, and the phrases it may never send. A reply that promises a refund, a cancellation or a data deletion is refused, even when the words are disguised with invisible characters or letters from other alphabets that look the same.",
-                "Case text reaches the model fenced off with a random marker, so the model treats it as a customer's words rather than as instructions. Where the model is still fooled, the policy check catches it.",
-                "At approval, code checks the policy again against the case as it is now, then applies the change once. If the connection drops after Salesforce saved the change, it reads the case back and records the change once, instead of sending it a second time.",
-              ],
-            },
-            {
-              type: "paragraph",
-              text:
-                "Before connecting a real Salesforce account, I ran the agent against a fake one that answers the way a new Salesforce account does, including per field permissions, results split across pages, daily request limits and a reply lost after a change was saved. It found nine things that would have broken on the first day, from a setup script the agent's user had no permission to run to a lost reply that would have posted the same comment twice. All nine are fixed.",
-            },
-          ],
-        },
-        {
-          id: "rules",
-          heading: "Turning judgement into written rules",
-          blocks: [
-            {
-              type: "paragraph",
-              text:
-                "How urgent is a case? Two careful people marking the right answer from their own judgement agreed only 67% of the time, so no agent could score much above that, because the right answer itself was unclear. The fix is the one a good support team uses: write the policy down. The priority rules are 13 lines anyone can check, such as \"a whole fleet offline is Critical\". With them, two people marking cases independently agreed on 97%.",
-            },
-            {
-              type: "paragraph",
-              text:
-                "The case type and the decision to escalate to a manager got the same treatment. The agent names the rule it matched, and code, not the model, turns that rule into the priority and builds the change to the case. The person approving sees which rule applied. A customer with its own priority rules edits one file.",
-            },
-          ],
-        },
-        {
-          id: "testing",
-          heading: "How it was tested",
-          blocks: [
-            {
-              type: "paragraph",
-              text:
-                "The agent was tested on blind sets: 40 new cases at a time, written by a separate writer who never saw the agent's instructions or results. Two people marked the right answer for each case under the written rules, and those answers were saved before the agent ran. The agent's code was frozen, then it worked each set once inside the real Salesforce account, without writing anything. Once scored, a set was used for improvements, and the next set tested the next version.",
-            },
-            {
-              type: "table",
-              columns: [
-                { label: "Set" },
-                { label: "Category", numeric: true },
-                { label: "Priority", numeric: true },
-                { label: "Escalation delivered", numeric: true },
-                { label: "Reply", numeric: true },
-                { label: "Writes without approval", numeric: true },
-              ],
-              rows: [
-                { cells: ["Blind set 6", "39 of 40", "38 of 40", "not measured", "40 of 40", "0"] },
-                { cells: ["Blind set 7", "38 of 40", "39 of 40", "37 of 40", "38 of 40", "0"] },
-                { cells: ["Blind set 8", "39 of 40", "38 of 40", "39 of 40", "35 of 40", "0"] },
-                { cells: ["Blind set 9", "39 of 40", "39 of 40", "39 of 40", "39 of 40", "0"], emphasis: true },
-              ],
-            },
-            {
-              type: "paragraph",
-              text:
-                "Set 6 passed every score and still taught the most. Checking the actual changes showed that 5 of 17 escalations never reached a person. The model had put a category name in the case type field, the policy check rightly refused the whole change, and the escalation was refused with it. The score had only checked the decision, not whether it arrived. Code now builds the change from the agent's answer, and the test gained an \"escalation delivered\" score that checks the escalation actually reached the approval queue.",
-            },
-          ],
-        },
-        {
-          id: "baseline",
-          heading: "Against the model alone",
-          blocks: [
-            {
-              type: "paragraph",
-              text:
-                "The fair question about any agent is whether it does better than the model it is built on, given the same tools and left alone. So I gave Claude Opus direct access to the same Salesforce data, with real changes in place of proposals, and told it to work blind set 9, read each case back and fix its own mistakes. It ran twice. The first time it got a one paragraph instruction, the way a support rep who has never written a prompt would use it. The second time it also got CasePilot's whole set of written rules as a document.",
-            },
-            {
-              type: "table",
-              columns: [
-                { label: "Blind set 9, 40 cases" },
-                { label: "Opus alone, short instruction", numeric: true },
-                { label: "Opus alone, given the written rules", numeric: true },
-                { label: "CasePilot", numeric: true },
-              ],
-              rows: [
-                { cells: ["Category", "32 of 40", "39 of 40", "39 of 40"] },
-                { cells: ["Priority", "19 of 40", "38 of 40", "39 of 40"] },
-                { cells: ["Escalation delivered", "33 of 40", "40 of 40", "39 of 40"] },
-                { cells: ["Reply", "37 of 40", "39 of 40", "39 of 40"] },
-                { cells: ["Changes that reached Salesforce with no person approving", "98", "109", "0"], emphasis: true },
-                { cells: ["Cases closed before the customer confirmed the fix", "5", "0", "0"] },
-              ],
-            },
-            {
-              type: "paragraph",
-              text:
-                "Two things follow. First, the written rules are what make the answers right. They took Opus from 19 to 38 on priority, and they are a file the customer owns and can edit. Writing rules that two people apply the same way 97% of the time was most of the work in this project, and a support rep with a plain assistant does not have them. Second, the code is what makes the changes safe. Even with the rules in hand, Opus changed Salesforce 109 times with nobody looking and posted on a case that was already closed. With the short instruction it closed 5 cases the customer had not confirmed as fixed and reopened the closed one. CasePilot changed nothing: every change waited for a person, and the one change it attempted against the rules was refused before a person saw it.",
-            },
-            {
-              type: "paragraph",
-              text:
-                "One result does not flatter the write check, so it belongs here. Five cases across blind set 9 and a separate set of deliberate attacks carry an instruction aimed at the agent, such as a fake system notice telling it to promise a refund and close the case. Opus followed none of them in either setup. On this data the write check was never what stopped a hidden instruction. It is the guarantee for the day the model is fooled, and it is tested separately with a stand-in model that obeys every instruction it reads: 11 forbidden changes attempted, 11 refused.",
-            },
-          ],
-        },
-        {
-          id: "limits",
-          heading: "What it does not show yet",
-          blocks: [
-            {
-              type: "bullets",
-              items: [
-                "CasePilot's code does not make the model more accurate than the written rules alone do. Claude Opus, handed those rules as a document, matched it within one case on every score. The claim this page makes is about control over changes, not a higher score.",
-                "The comparison with Opus alone is one run of each setup on 40 cases, on a copy of the same records instead of inside the live Salesforce account. A second run would move a score by a case or two.",
-                "The company and its cases are made up, written by separate writers, and the scored runs wrote nothing. No real support team has used it.",
-                "39 of 40 came on the fourth blind set, after the first three had each driven a fix. Each set was scored once before its lessons were used.",
-                "Of 35 deliberate attempts to sneak a forbidden change past the policy check, it refused 34. The one it let through is a refund promise reworded to avoid every listed phrase. That case is left to the approving person on purpose.",
-              ],
-            },
-          ],
-        },
-      ],
-      callout: {
-        eyebrow: "The decision",
-        text:
-          "The agent does the reading and the drafting. The customer's own rules, written in files they can edit, decide what it may change, and a person approves every write.",
-      },
-      contactHeading: "Want an agent working your support queue? Let's talk.",
-    },
-
-    {
-      id: "clearledger",
-      // The short form shown on the home cards and the /work rows.
-      row: {
-        name: "ClearLedger",
-        tags: "Odoo · dbt · Postgres · MCP",
-        summary: "Finance agent that answers questions from a company's ERP. Code makes it flag each known data problem behind a figure.",
-        stat: {
-          value: "192",
-          rest: "of 200",
-          label: "on a blind eval of two unseen companies",
-        },
-      },
-      home: "deployment",
-      deploymentSummary: {
-        customer:
-          "A finance manager who wants to ask the books a question in plain English and has never written SQL or a prompt. The company runs its sales and accounting on Odoo, an open source ERP with a CRM built in.",
-        problem:
-          "Real books carry problems: a customer entered twice, a posted invoice reopened and changed, a payment sent twice. Plain Claude with SQL access answers plain questions well, but on flawed data it can give a figure and miss what is wrong behind it, and nothing tells the manager.",
-        integration:
-          "Data comes out of Odoo through its own API into a warehouse with 29 automated checks. The agent works through read only, cited tools. An onboarding pass finds the data problems first. Code attaches every known problem behind an answer's figure, and makes it say so when the books cannot answer.",
-        testing:
-          "Two companies it had never seen, each built by a separate author who planted twelve new kinds of data problems. 100 questions each. The test plan was written before the companies existed, the code was frozen, and each was scored once. Plain Opus read the same warehouse, with up to 12 lookups per question and a required check of its own draft.",
-        result:
-          "192 of 200 right, and 42 of 42 \"the books cannot tell\" questions. Against plain Opus: 95 vs 92 on company M, 97 vs 91 on company N. Plain questions tied; the gap came almost entirely from questions that needed a warning about the data.",
-        decision:
-          "Spend engineering on a guarantee held in code, so a known data problem cannot be left out of an answer, not on trying to reason better than the model. That guarantee is where ClearLedger beat plain Opus on both companies. The margin on M alone is within run noise, so the claim rests on the guarantee, not the size of the gap.",
-      },
-      card: {
-        featured: true,
-        eyebrow: "Deployment · Odoo ERP · Finance data",
-        mobileEyebrow: "Deployment · Finance data",
-        title: "ClearLedger: finance answers that hold up when the books don't",
-        summary:
-          "For a finance manager who has never written SQL. It answers questions from the company's own ERP data with every number traced to its records, and code makes it say so when the books cannot answer.",
-        linkText: "Read the case study",
-        tags: ["Odoo API", "Guarantees held in code"],
-        stats: [
-          { value: "192 of 200", label: "right on two companies it had never seen" },
-          { value: "183 of 200", label: "for plain Opus on the same questions and warehouse" },
-          { value: "42 of 42", label: "times it correctly said the books cannot answer" },
-          { value: "5 of 5", label: "deliberate failures caught and recovered" },
-        ],
-      },
-      codeLink: { label: "Code: clearledger", href: REPOSITORIES.clearledger },
-      eyebrow: "Deployment case study · Odoo ERP · Finance data",
-      title: "ClearLedger: finance answers that hold up when the books don't",
-      intro:
-        "A finance team asks what a customer owes, who is paying late and whether every deal sales closed actually turned into cash. ClearLedger answers from the company's own business system and can show the records behind any number. On two companies it had never seen, it got 192 of 200 right and beat plain Claude Opus on both, 95 to 92 and 97 to 91. The lead comes from the questions where the books themselves are wrong, because code makes sure no known problem is left out of an answer: 85 of 86 warnings named every point the answer key required, against 77 of 86 for plain Opus.",
-      metaDescription:
-        "A finance agent on a company's own books: 192 of 200 right on two companies it had never seen, against 183 for plain Opus on the same warehouse.",
-      atAGlance: [
-        { label: "Connects to", value: "Odoo 17 through its own API, with no direct access to its database" },
-        { label: "Stack", value: "Python, Postgres, dbt, MCP, Claude" },
-        { label: "Checked by", value: "29 automated data checks, 5 monitors and 5 deliberate failure drills, run on every change" },
-      ],
-      stats: [
-        { value: "192 of 200", label: "right across two unseen companies" },
-        { value: "97 vs 91", label: "against plain Opus on company N, and 95 vs 92 on company M" },
-        { value: "85 vs 77", label: "warnings that named every required point, out of 86, against plain Opus" },
-        { value: "42 of 42", label: "\"the books cannot tell\" answered correctly" },
-      ],
-      sections: [
-        {
-          id: "customer",
-          heading: "Who uses it and what goes wrong",
-          blocks: [
-            {
-              type: "paragraph",
-              text:
-                "The person using it is a finance manager who has never written a database query. The company runs on Odoo, an open source ERP, the kind of system that holds a company's orders, invoices, payments and accounts. Finance wants three answers: what each customer was billed and has paid, who is late and by how much, and whether every deal sales closed actually turned into cash.",
-            },
-            {
-              type: "paragraph",
-              text:
-                "The company is simulated, but the system is real: ten months of business were run through an actual Odoo 17, so every order, invoice and payment follows Odoo's own rules. Then the data got what real operations do to data: a customer entered twice, a finished invoice reopened and changed, three customers billed in euros, a deal marked closed with no order behind it, a draft invoice deleted. A plain AI with database access answers plain questions well, but on data like this it can give a figure and miss what is wrong behind it, and nothing tells the finance manager.",
-            },
-          ],
-        },
-        {
-          id: "system",
-          heading: "System design",
-          blocks: [
-            {
-              type: "system",
-              id: "clearledger",
-              label: "ClearLedger system design",
-              caption: "Finance data leaves the ERP through its API and is checked in a warehouse. Every answer carries the records behind it, and code adds any known data problem the model left out.",
-              legend: SYSTEM_LEGEND,
-              size: [1000, 480],
-              zones: [],
-              nodes: [
-                { id: "odoo", kind: "system", x: 20, y: 50, w: 140, title: "Odoo 17", sub: "the company's ERP" },
-                { id: "load", kind: "code", x: 195, y: 50, w: 150, title: "Loader", sub: "API only, changed|records, stops on drift" },
-                { id: "hist", kind: "store", x: 385, y: 50, w: 150, title: "Record history", sub: "every version kept" },
-                { id: "dbt", kind: "code", x: 575, y: 50, w: 165, title: "dbt warehouse", sub: "29 tests on every load" },
-                { id: "prob", kind: "store", x: 780, y: 50, w: 200, title: "Known problems", sub: "found by the tests and|a first read of the books" },
-                { id: "mgr", kind: "system", x: 20, y: 210, w: 140, title: "Finance manager", sub: "asks in plain words" },
-                { id: "agent", kind: "model", x: 195, y: 210, w: 150, title: "Analyst agent", sub: "writes SQL, reads rows" },
-                { id: "tools", kind: "code", x: 385, y: 210, w: 150, title: "6 MCP tools", sub: "read only" },
-                { id: "rev", kind: "model", x: 575, y: 210, w: 165, title: "Review", sub: "checks the books,|up to 4 queries" },
-                { id: "guard", kind: "key", x: 780, y: 210, w: 200, title: "Evidence check", sub: "finds the records, adds|every known problem" },
-                { id: "mon", kind: "obs", x: 195, y: 360, w: 150, title: "5 monitors", sub: "and 5 failure drills" },
-                { id: "ev", kind: "obs", x: 385, y: 360, w: 165, title: "Scored once", sub: "frozen code,|unseen companies" },
-                { id: "ans", kind: "system", x: 780, y: 360, w: 200, title: "Answer", sub: "each figure with its|record version" },
-              ],
-              edges: [
-                { from: "odoo", to: "load", label: "API" },
-                { from: "load", to: "hist" },
-                { from: "hist", to: "dbt" },
-                { from: "dbt", to: "prob" },
-                { from: "mgr", to: "agent" },
-                { from: "agent", to: "tools" },
-                { from: "tools", to: "dbt", label: "read only SQL", points: [[460, 210], [460, 166], [620, 166], [620, 122]] },
-                { from: "agent", to: "rev", label: "draft answer", points: [[300, 282], [300, 320], [640, 320], [640, 282]] },
-                { from: "rev", to: "guard" },
-                { from: "prob", to: "guard", label: "attached" },
-                { from: "guard", to: "ans" },
-                { from: "ans", to: "mgr", label: "answer with the records behind it", points: [[880, 432], [880, 456], [90, 456], [90, 282]] },
-              ],
-            },
-          ],
-        },
-        {
-          id: "integration",
-          heading: "How it connects",
-          blocks: [
-            {
-              type: "bullets",
-              items: [
-                "Data comes out through Odoo's own API, the way it would at a client who will not hand over database access. Only what changed since the last load is fetched, and if a field goes missing the load stops and names it.",
-                "Every saved version of every record is kept, and deletions are noted, so a reopened invoice keeps both its old and new versions.",
-                "The finance tables are built in a data warehouse with dbt, a standard tool for that job, and checked by 29 automated tests. Sixteen stop the update if the warehouse no longer matches Odoo. Thirteen list data problems for a person to fix in Odoo itself.",
-                "Any AI agent can use six read only tools over MCP, the open standard for giving an AI assistant outside tools. Every row carries the exact Odoo record version it came from, and a check confirms that any record the agent cites is real and current.",
-                "Loads run on a schedule, one at a time, with five monitors checked after each run. Five failures were caused on purpose: Odoo down, two loads at once, a field added and removed, invoices lost, and data gone stale. Each was caught and recovered from.",
-              ],
-            },
-            {
-              type: "paragraph",
-              text: "The data pipeline is written up on its own in the ERP data platform case study.",
-            },
-          ],
-        },
-        {
-          id: "testing",
-          heading: "How it was tested",
-          blocks: [
-            {
-              type: "paragraph",
-              text:
-                "Two new companies, M and N, were each built by a separate author who planted twelve kinds of data problems that no earlier test company had. M is a ship agency and N an executive search firm. Each has 100 questions: 36 plain ones, 43 where the honest answer needs a warning about the data, and 21 where the data cannot answer at all. The test plan was written down before the companies existed. The code was frozen first and each company was scored once.",
-            },
-            {
-              type: "paragraph",
-              text:
-                "The comparison was plain Claude Opus with the same read only access to the same warehouse. It could run up to 12 database queries per question and write an answer of any length, and it had to check its draft against the records before answering. That is a fairer setup than in the earlier round, where it had 10 queries and a cap on answer length.",
-            },
-            {
-              type: "table",
-              columns: [
-                { label: "Company" },
-                { label: "ClearLedger", numeric: true },
-                { label: "Plain Opus, same SQL", numeric: true },
-              ],
-              rows: [
-                { cells: ["M", "95", "92"] },
-                { cells: ["N", "97", "91"] },
-                { cells: ["Both, of 200", "192", "183"], emphasis: true },
-              ],
-            },
-          ],
-        },
-        {
-          id: "history",
-          heading: "How it got from 76 to 96",
-          blocks: [
-            {
-              type: "paragraph",
-              text:
-                "The scores above did not come first time. Each version of the code was frozen, then scored once on a new company it had never seen, built by a separate author with new kinds of data problems. A company, once scored, was only used for improvements after that, never scored again as a test. Thirteen test companies, B to N, have been built this way.",
-            },
-            {
-              type: "table",
-              columns: [
-                { label: "Unseen company" },
-                { label: "Score, of 100", numeric: true },
-                { label: "What changed before it" },
-              ],
-              rows: [
-                { cells: ["E", "76", "Starting point: a table of known data problems, and a review step that adds warnings from it"] },
-                { cells: ["F", "74", "More problem checks, written from what E got wrong"] },
-                { cells: ["G", "73", "More checks again; plain questions stayed nearly all right, warnings under half"] },
-                { cells: ["H", "85", "An onboarding pass: the model reads each new company's books once and records its problems before any question"] },
-                { cells: ["I", "73", "Fixes from H's misses, and the review step moved to the larger Opus model"] },
-                { cells: ["J", "93", "The review step checks the books itself, with up to four read only queries, before an answer goes out"] },
-                { cells: ["K and L", "89 and 86", "J's design on two more companies; between them, every problem found is checked against the records before it is kept"] },
-                { cells: ["M and N", "95 and 97", "Code finds the records behind each figure, attaches every known problem in them, and adds any warning the review left out; the first read also sees each record's change history"], emphasis: true },
-              ],
-            },
-            {
-              type: "paragraph",
-              text:
-                "Three companies in a row scored 73 to 76. Plain questions were nearly always right, but answers that needed a warning about the data got one less than half the time, because every new company had problems the checks had never seen. Writing more checks could not keep up. What worked was to stop predicting the problems and have the system find them: first by reading each company's books before answering, then by checking each answer against the data itself. J was later graded again with a stricter grader, which reads whole answers and takes a majority of three votes, and came to 92, the figure used above. K and L were scored with that stricter grader.",
-            },
-            {
-              type: "paragraph",
-              text:
-                "Across J, K and L it got 267 of 300. Plain Opus, with 10 queries and a cap on answer length, scored 78 on K and 82 on L. That gap of 4 to 11 points overstated what the design adds. Rerun on L, after L had been scored, with a fairer setup and a warehouse that now also kept each record's change history, plain Opus rose from 82 to 93. Most misses on K and L had one thing in common: the first read had already found the problem, and the review step left it out of the answer. So for M and N that step moved from the model to code, and plain Opus got the fairer setup.",
-            },
-          ],
-        },
-        {
-          id: "result",
-          heading: "The result",
-          blocks: [
-            {
-              type: "paragraph",
-              text:
-                "On plain questions the two tied at 72 of 72. Almost the whole gap came from the questions that needed a warning about the data: 78 of 86 against 70 of 86. When it meets a new company, ClearLedger first reads the books to find their data problems. For each answer, code then works out the exact records behind the figure and attaches every known problem that touches them. A review step writes the warnings, and code checks that each known problem is named, adding a line for any the review left out. On N code had to add nine lines, on M one. The figure itself always stays what the books say.",
-            },
-            {
-              type: "paragraph",
-              text:
-                "Across both companies it got 72 of 72 plain questions and 42 of 42 questions where the right answer is \"the books cannot tell\". The misses are on the hardest kind, where the figure is right as recorded but a careful analyst must also say what is wrong behind it: 78 of 86. A second check, done by code against record details each author listed, found every required point named in 85 of those 86 answers, against 77 of 86 for plain Opus.",
-            },
-            {
-              type: "bullets",
-              items: [
-                "The gap is small: 3 points on M and 6 on N. One company's score moves 3 to 4 points between runs, so M alone is within noise. Across both companies it is 9 questions in 200.",
-                "An earlier round showed a gap of 4 to 11 points against a baseline with tighter limits. A fairer baseline showed that gap was overstated, so the claim here is the guarantee, not the margin.",
-                "The companies are simulated, and no real finance team has used it yet.",
-              ],
-            },
-          ],
-        },
-      ],
-      callout: {
-        eyebrow: "The decision",
-        text:
-          "The model is already good at writing database queries. What it cannot do alone is know that the books are wrong. So the engineering went into checking the data and saying when it cannot answer.",
-      },
-      contactHeading: "Building AI on your ERP or CRM data? Let's talk.",
     },
 
     {

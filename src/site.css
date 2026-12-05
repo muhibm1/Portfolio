@@ -133,6 +133,8 @@ a:hover > .st-arrow, a:hover .st-go { transform: translateX(3px); }
 .st-roles ul { margin: 10px 0 0 22px; padding-left: 18px; list-style: disc; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.55; color: var(--ink-2); }
 .st-roles li b { color: var(--ink); font-weight: 600; }
 .st-edu { border-top: 1px solid var(--line); padding-top: 16px; margin: 0; font-size: 14px; color: var(--muted); }
+.st-edu span { display: block; }
+.st-edu span + span { margin-top: 4px; }
 
 /* The /work rows. */
 .st-rows { display: flex; flex-direction: column; gap: 16px; padding-block: 56px 104px; list-style: none; margin-block: 0; }
@@ -169,6 +171,16 @@ a:hover > .st-arrow, a:hover .st-go { transform: translateX(3px); }
 @media (max-width: 520px) {
   .st-hero h1 { font-size: 40px; }
   .st-who span { font-size: 12px; }
+  /* Experience on a phone: the dates always sit on their own line under the role, lined up with
+     its name, and the highlights keep the same left edge instead of indenting twice. */
+  .st-roles summary { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .st-roles summary h3 { font-size: 17px; }
+  .st-roles summary span { padding-left: 22px; font-size: 13px; }
+  .st-role-sub { margin-left: 22px; }
+  .st-roles ul { margin-left: 22px; padding-left: 16px; font-size: 15px; }
+  .st-foot .st-h2 { font-size: 30px; }
+  .st-foot { padding-block: 56px; }
+  .st-contact > div { padding-block: 12px; }
 }
 
 /* System design drawings in case studies (CaseStudySystemDiagram). One shared language for every

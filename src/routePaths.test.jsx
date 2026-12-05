@@ -17,13 +17,16 @@ const appSourcePath = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
 const BAD_IDS = ['../x', 'a/b', 'A-B', 'a b', ''];
 
 describe('staticRoutePaths', () => {
-  it('returns / then /work then /work/<id> for each of the thirteen case studies in data order, the study and the deployments first and the unlisted page last (owner brief 2026-11-24)', () => {
+  it('returns / then /work then /work/<id> for each of the sixteen case studies in data order, the study and the deployments first and the unlisted page last (owner brief 2026-11-24)', () => {
     expect(staticRoutePaths(portfolioData.caseStudies)).toEqual([
       '/',
       '/work',
-      '/work/building-around-a-model',
       '/work/casepilot',
+      '/work/agent-access-gateway',
+      '/work/phone-support-agent',
+      '/work/permission-aware-search',
       '/work/clearledger',
+      '/work/building-around-a-model',
       '/work/agentops',
       '/work/apple-decision-support-agent',
       '/work/erp-data-platform',

@@ -90,12 +90,12 @@ describe('HomePage', () => {
     for (const item of home.principles.items) expect(about.getByText(item.text)).toBeInTheDocument();
   });
 
-  it('shows three case study cards, AgentOps, ClearLedger and CasePilot, and no other study', () => {
+  it('shows three case study cards, AgentOps, Agent Access Gateway and CasePilot, and no other study', () => {
     renderHomePage();
 
     const work = document.getElementById('work');
     const cardLinks = [...work.querySelectorAll('a.st-card')].map((link) => link.getAttribute('href'));
-    expect(cardLinks).toEqual(['/work/agentops', '/work/clearledger', '/work/casepilot']);
+    expect(cardLinks).toEqual(['/work/agentops', '/work/agent-access-gateway', '/work/casepilot']);
     for (const study of caseStudies) {
       if (home.caseStudiesIntro.featured.includes(study.id)) continue;
       expect(work.querySelector(`a[href="/work/${study.id}"]`), study.id).toBeNull();
@@ -155,7 +155,7 @@ describe('HomePage', () => {
     ]);
   });
 
-  it('shows both degrees on one line under the roles', () => {
+  it('shows both degrees under the roles, one per line', () => {
     renderHomePage();
 
     const line = document.querySelector('#experience .st-edu');
