@@ -1,5 +1,5 @@
 /**
- * Experience: the roles with their highlights, then the degrees on one line. The first role is
+ * Experience: the roles with their highlights, then the degrees, one per line. The first role is
  * open; the others are closed `<details>` the visitor opens, so the text is still in the page
  * when script has not run and a keyboard can open each one. A highlight is `{ label?, text }`.
  */
@@ -36,7 +36,9 @@ export default function ExperienceSection({ experience, education }) {
             </details>
           ))}
           <p className="st-edu">
-            {education.items.map((item) => `${item.degree} · ${item.date}`).join('  ·  ')}
+            {education.items.map((item) => (
+              <span key={item.degree}>{`${item.degree} · ${item.date}`}</span>
+            ))}
           </p>
         </div>
       </div>
