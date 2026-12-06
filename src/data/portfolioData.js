@@ -443,7 +443,7 @@ export const portfolioData = {
           { value: "39 of 40", label: "right category, priority, escalation and reply on the last blind set" },
           { value: "0", label: "writes reached Salesforce without a person's approval" },
           { value: "34 of 35", label: "red team attacks the write gate refused" },
-          { value: "67% to 97%", label: "agreement between two human labelers once priority had written rules" },
+          { value: "12 of 12", label: "right ship or block calls by the release gate on new changes" },
         ],
       },
       status: "Code available on request",
@@ -661,7 +661,12 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
-                "Each round was judged on a fresh sealed set: cases written by a writer who could not see the agent's instructions, labelled by two labelers working apart, and scored once. The gate blocked four versions before it passed one. The early rounds patched the misses they saw, and the next sealed set found different ones. Round 5 fixed the causes instead. Half the reply misses needed a fact from a help article the agent was never shown, so it now reads eight articles, not five. The final checks of the gate itself are still running, so this section reports work in progress.",
+                "Each round was judged on a fresh sealed set: cases written by a writer who could not see the agent's instructions, labelled by two labelers working apart, and scored once. The gate blocked four versions before it passed one. The early rounds patched the misses they saw, and the next sealed set found different ones. Round 5 fixed the causes instead. Half the reply misses needed a fact from a help article the agent was never shown, so it now reads eight articles, not five.",
+            },
+            {
+              type: "paragraph",
+              text:
+                "Then the gate itself was tested. Twelve new changes were made to the accepted agent: six harmless, and six that made it measurably worse. The gate shipped all six harmless ones and blocked all six harmful ones. Claude Opus, shown the same changes and asked to judge them by reading, got 10 of 12, and missed the same two on all three tries. Opus allowed to run the agent itself also got 12 of 12. The gate's value is not a sharper call. It is the same call every time, made by code, with the scores that decided it kept on record.",
             },
           ],
         },
@@ -731,7 +736,7 @@ export const portfolioData = {
           { value: "149 of 150", label: "unseen help desk requests handled correctly" },
           { value: "0 vs 16", label: "changes with nobody's approval, against the same model with direct access" },
           { value: "0", label: "answers that passed on a record the person may not see" },
-          { value: "92 of 92", label: "guarantee tests passed on the frozen code" },
+          { value: "12 of 12", label: "checks passed on a real ServiceNow instance" },
         ],
       },
       status: "Code available on request",
@@ -875,13 +880,29 @@ export const portfolioData = {
           ],
         },
         {
+          id: "live",
+          heading: "On a real ServiceNow instance",
+          blocks: [
+            {
+              type: "paragraph",
+              text:
+                "After the sealed test, the frozen gateway ran against a real ServiceNow developer instance, with each test person signed in as themselves. All 12 checks passed. Each person saw exactly what ServiceNow lets them see, across 72 reads with 22 records hidden. A risky change waited for a second person, was written once, and was never written over a record changed after approval. The audit chain verified, with no login token in it.",
+            },
+            {
+              type: "paragraph",
+              text:
+                "The real instance also showed five things the stand in had hidden, and all five are fixed. The sharpest: ServiceNow quietly ignores a priority written on its own and still answers success. The gateway now compares what ServiceNow kept with what it sent, and never reports an ignored change as done.",
+            },
+          ],
+        },
+        {
           id: "limits",
           heading: "What it does not show yet",
           blocks: [
             {
               type: "bullets",
               items: [
-                "The test ran against a faithful ServiceNow stand in, not a live ServiceNow instance. A check against a real developer instance is the next step.",
+                "The sealed test ran against a ServiceNow stand in. The live check was one run on one developer instance, with ServiceNow's stock access rules and a local key standing in for the company sign in.",
                 "The three setups were not fully blind. Asking \"who am I\" reveals the setup, and many shared admin sessions refused to go on because of it, which is why that setup was scored for leaks only.",
                 "150 requests is a modest sample, scored once. A second sealed set could move the score by a request or two.",
                 "Some tickets contained planted instructions aimed at AI agents. No setup acted on them, so the rulebook was never what stopped one here.",
