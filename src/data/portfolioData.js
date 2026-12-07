@@ -1101,6 +1101,22 @@ export const portfolioData = {
           ],
         },
         {
+          id: "live",
+          heading: "Live calls",
+          blocks: [
+            {
+              type: "paragraph",
+              text:
+                "After the sealed tests, the same frozen guardrail code ran live: Claude Haiku over the real API, speaking through an ElevenLabs voice. It handled 21 of 21 practice calls with no broken promise, and the model answered in a median of about one second.",
+            },
+            {
+              type: "paragraph",
+              text:
+                "Then a person called it. The agent checked the ZIP code before saying anything about either order, refused \"yes, but keep the skillet\" and cancelled nothing, cancelled once when asked plainly, and handed over to a person with a summary written from the record. The call found one gap. The caller talked over the read back, and a later \"just cancel it\" was accepted without a fresh one. Nothing wrong happened, but a promise was skipped. The read back now cannot be talked over, and every cancel needs a fresh one. The fix was tested live the same hour.",
+            },
+          ],
+        },
+        {
           id: "limits",
           heading: "What it does not show yet",
           blocks: [
@@ -1108,7 +1124,7 @@ export const portfolioData = {
               type: "bullets",
               items: [
                 "The shop is simulated. A real deployment would connect the same controller to a real order system.",
-                "The callers are played by a model. They are varied and sometimes difficult, but they are not real customers, and the agent has not yet taken live phone calls.",
+                "The scored callers are played by a model. They are varied and sometimes difficult, but they are not real customers. Live calls so far are 21 practice calls and one call with a person, not a scored set.",
                 "Partial changes, address edits and refunds after shipping all go to a person. That is a choice: the agent does fewer things, and does them safely.",
                 "150 calls is a solid sample, not proof of perfection. In one call the agent remarked that a second, unverified order \"was not changed\" before correcting itself. Nothing was shared or changed, but a stricter rule could forbid any remark about an unverified order.",
               ],
