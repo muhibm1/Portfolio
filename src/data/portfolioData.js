@@ -1932,7 +1932,7 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
-                "On two new companies, M and N, plain questions tied at 72 of 72. Almost the whole gap came from the questions that needed a warning: 78 of 86 against 70 of 86. Overall ClearLedger scored 95 against 92 on M and 97 against 91 on N, or 192 against 183 out of 200. One company's score moves 3 to 4 points between runs, so M alone is within noise. Across both companies the gap is 9 questions in 200. A second check, done by code, agrees: 85 of 86 warning answers named every point the answer key required, against 77 of 86.",
+                "On two new companies, M and N, plain questions tied at 72 of 72. Almost the whole gap came from the questions that needed a warning: 78 of 86 against 70 of 86. Overall ClearLedger scored 95 against 92 on M and 97 against 91 on N, or 192 against 183 out of 200. One company's score moves 3 to 4 points between runs, so M alone is within noise. Across both companies the gap is 9 questions in 200. A second check, done by code, agrees: 85 of 86 warning answers named every point the answer key required, against 77 of 86. This study is dated 24 November. Five more unseen companies were scored in December: 444 of 500 against 425 for plain Opus, a smaller lead and below the bar I set, written up in the ClearLedger case study.",
             },
             {
               type: "paragraph",
