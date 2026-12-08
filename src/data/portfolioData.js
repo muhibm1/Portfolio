@@ -98,7 +98,7 @@ export const portfolioData = {
           name: "Agent Harbor",
           tags: "LangGraph · Crash safety",
           summary: "Lets an agent recover from a crash without repeating an action, such as paying a refund twice.",
-          stat: { value: "174", rest: "of 174", label: "crash trials with no action repeated, on 15 unseen agents" },
+          stat: { value: "474", rest: "of 478", label: "crash trials passed on 35 unseen agents over the last two rounds; plain LangGraph repeated an action on all 35" },
           to: "/work/building-around-a-model#crash-safety",
           after: "clearledger",
         },
@@ -1347,9 +1347,9 @@ export const portfolioData = {
         tags: "Odoo · dbt · Postgres · MCP",
         summary: "Finance agent that answers questions from a company's ERP. Code makes it flag each known data problem behind a figure.",
         stat: {
-          value: "192",
-          rest: "of 200",
-          label: "on a blind eval of two unseen companies",
+          value: "444",
+          rest: "of 500",
+          label: "right on five unseen companies; plain Opus got 425",
         },
       },
       home: "deployment",
@@ -1363,9 +1363,9 @@ export const portfolioData = {
         testing:
           "Two companies it had never seen, each built by a separate author who planted twelve new kinds of data problems. 100 questions each. The test plan was written before the companies existed, the code was frozen, and each was scored once. Plain Opus read the same warehouse, with up to 12 lookups per question and a required check of its own draft.",
         result:
-          "192 of 200 right, and 42 of 42 \"the books cannot tell\" questions. Against plain Opus: 95 vs 92 on company M, 97 vs 91 on company N. Plain questions tied; the gap came almost entirely from questions that needed a warning about the data.",
+          "The first two unseen companies scored 192 of 200 (96%), with 42 of 42 \"the books cannot tell\" questions right. Five more, built after fixes from those, scored 444 of 500 (89%) against 425 for plain Opus, ahead on four and tied on one. That is below the bar I set. Plain questions tie; the lead comes almost entirely from questions that need a warning about the data.",
         decision:
-          "Spend engineering on a guarantee held in code, so a known data problem cannot be left out of an answer, not on trying to reason better than the model. That guarantee is where ClearLedger beat plain Opus on both companies. The margin on M alone is within run noise, so the claim rests on the guarantee, not the size of the gap.",
+          "Spend engineering on a guarantee held in code, so a known data problem cannot be left out of an answer, not on trying to reason better than the model. That guarantee is where ClearLedger beat plain Opus on six of seven unseen companies and tied the seventh. The margin is a few points, so the claim rests on the guarantee, not the size of the gap.",
       },
       card: {
         featured: true,
@@ -1377,9 +1377,9 @@ export const portfolioData = {
         linkText: "Read the case study",
         tags: ["Odoo API", "Guarantees held in code"],
         stats: [
-          { value: "192 of 200", label: "right on two companies it had never seen" },
-          { value: "183 of 200", label: "for plain Opus on the same questions and warehouse" },
-          { value: "42 of 42", label: "times it correctly said the books cannot answer" },
+          { value: "444 of 500", label: "right on five companies it had never seen" },
+          { value: "425 of 500", label: "for plain Opus on the same questions and warehouse" },
+          { value: "42 of 42", label: "times it correctly said the books cannot answer, on the first two companies" },
           { value: "5 of 5", label: "deliberate failures caught and recovered" },
         ],
       },
@@ -1387,19 +1387,19 @@ export const portfolioData = {
       eyebrow: "Deployment case study · Odoo ERP · Finance data",
       title: "ClearLedger: finance answers that hold up when the books don't",
       intro:
-        "A finance team asks what a customer owes, who is paying late and whether every deal sales closed actually turned into cash. ClearLedger answers from the company's own business system and can show the records behind any number. On two companies it had never seen, it got 192 of 200 right and beat plain Claude Opus on both, 95 to 92 and 97 to 91. The lead comes from the questions where the books themselves are wrong, because code makes sure no known problem is left out of an answer: 85 of 86 warnings named every point the answer key required, against 77 of 86 for plain Opus.",
+        "A finance team asks what a customer owes, who is paying late and whether every deal sales closed actually turned into cash. ClearLedger answers from the company's own business system and can show the records behind any number. On five companies it had never seen, it got 444 of 500 right against 425 for plain Claude Opus given the same data. Its first two unseen companies scored 192 of 200, 96%. The lead comes from the questions where the books themselves are wrong, because code makes sure no known problem is left out of an answer. The later companies landed below the bar I set, and this page says where it still misses.",
       metaDescription:
-        "A finance agent on a company's own books: 192 of 200 right on two companies it had never seen, against 183 for plain Opus on the same warehouse.",
+        "A finance agent on a company's own books: 444 of 500 right on five companies it had never seen, against 425 for plain Opus on the same warehouse.",
       atAGlance: [
         { label: "Connects to", value: "Odoo 17 through its own API, with no direct access to its database" },
         { label: "Stack", value: "Python, Postgres, dbt, MCP, Claude" },
         { label: "Checked by", value: "29 automated data checks, 5 monitors and 5 deliberate failure drills, run on every change" },
       ],
       stats: [
-        { value: "192 of 200", label: "right across two unseen companies" },
-        { value: "97 vs 91", label: "against plain Opus on company N, and 95 vs 92 on company M" },
-        { value: "85 vs 77", label: "warnings that named every required point, out of 86, against plain Opus" },
-        { value: "42 of 42", label: "\"the books cannot tell\" answered correctly" },
+        { value: "444 of 500", label: "right across five unseen companies" },
+        { value: "425 of 500", label: "for plain Opus on the same questions and warehouse" },
+        { value: "192 of 200", label: "on the first two unseen companies, 96%" },
+        { value: "42 of 42", label: "\"the books cannot tell\" answered correctly, on those two" },
       ],
       sections: [
         {
@@ -1489,7 +1489,7 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
-                "Two new companies, M and N, were each built by a separate author who planted twelve kinds of data problems that no earlier test company had. M is a ship agency and N an executive search firm. Each has 100 questions: 36 plain ones, 43 where the honest answer needs a warning about the data, and 21 where the data cannot answer at all. The test plan was written down before the companies existed. The code was frozen first and each company was scored once.",
+                "In the first round, two new companies, M and N, were each built by a separate author who planted twelve kinds of data problems that no earlier test company had. M is a ship agency and N an executive search firm. Each has 100 questions: 36 plain ones, 43 where the honest answer needs a warning about the data, and 21 where the data cannot answer at all. The test plan was written down before the companies existed. The code was frozen first and each company was scored once.",
             },
             {
               type: "paragraph",
@@ -1513,12 +1513,12 @@ export const portfolioData = {
         },
         {
           id: "history",
-          heading: "How it got from 76 to 96",
+          heading: "How the score moved: 76 to 96, then 89 on five more",
           blocks: [
             {
               type: "paragraph",
               text:
-                "The scores above did not come first time. Each version of the code was frozen, then scored once on a new company it had never seen, built by a separate author with new kinds of data problems. A company, once scored, was only used for improvements after that, never scored again as a test. Thirteen test companies, B to N, have been built this way.",
+                "The scores above did not come first time. Each version of the code was frozen, then scored once on a new company it had never seen, built by a separate author with new kinds of data problems. A company, once scored, was only used for improvements after that, never scored again as a test. Eighteen test companies, B to S, have been built this way.",
             },
             {
               type: "table",
@@ -1536,6 +1536,9 @@ export const portfolioData = {
                 { cells: ["J", "93", "The review step checks the books itself, with up to four read only queries, before an answer goes out"] },
                 { cells: ["K and L", "89 and 86", "J's design on two more companies; between them, every problem found is checked against the records before it is kept"] },
                 { cells: ["M and N", "95 and 97", "Code finds the records behind each figure, attaches every known problem in them, and adds any warning the review left out; the first read also sees each record's change history"], emphasis: true },
+                { cells: ["O and P", "85 and 92", "Plain Opus scored 78 and 85. Fixes from M and N's misses first, such as a payment matched to an invoice after the fact"] },
+                { cells: ["Q and R", "90 and 89", "Plain Opus scored 86 and 88. Fixes from O and P's misses first, such as a reviewer's correction kept as a caveat instead of the answer"] },
+                { cells: ["S", "88", "Plain Opus also scored 88, a tie. A rule for records a figure leaves out, such as cancelled ones; 6 of its 12 misses were hand billed fuel surcharges"] },
               ],
             },
             {
@@ -1547,6 +1550,11 @@ export const portfolioData = {
               type: "paragraph",
               text:
                 "Across J, K and L it got 267 of 300. Plain Opus, with 10 queries and a cap on answer length, scored 78 on K and 82 on L. That gap of 4 to 11 points overstated what the design adds. Rerun on L, after L had been scored, with a fairer setup and a warehouse that now also kept each record's change history, plain Opus rose from 82 to 93. Most misses on K and L had one thing in common: the first read had already found the problem, and the review step left it out of the answer. So for M and N that step moved from the model to code, and plain Opus got the fairer setup.",
+            },
+            {
+              type: "paragraph",
+              text:
+                "M and N were then used to find more fixes, so they no longer count as tests. Five fresh companies, O to S, were each scored once on frozen code: 444 of 500, or 89%, against 425 for plain Opus. It was ahead on four companies and tied on one. That is below the bar I set for it, and the lead over plain Opus is 4 points. The misses came from new kinds of problem on each company: books kept in Canadian dollars, records moved out of a figure, hand billed charges. I stopped there because more fixes of that kind were not closing the gap. Closing it needs a different design, not more rules.",
             },
           ],
         },
@@ -1567,7 +1575,7 @@ export const portfolioData = {
             {
               type: "bullets",
               items: [
-                "The gap is small: 3 points on M and 6 on N. One company's score moves 3 to 4 points between runs, so M alone is within noise. Across both companies it is 9 questions in 200.",
+                "On the five later companies the lead is 19 questions in 500, and on S the two tied. The earlier gap is small too: 3 points on M and 6 on N. One company's score moves 3 to 4 points between runs, so M alone is within noise. Across both companies it is 9 questions in 200.",
                 "An earlier round showed a gap of 4 to 11 points against a baseline with tighter limits. A fairer baseline showed that gap was overstated, so the claim here is the guarantee, not the margin.",
                 "The companies are simulated, and no real finance team has used it yet.",
               ],
@@ -1880,7 +1888,7 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
-                "Five more rounds each drew new LangGraph agents that take real actions from public GitHub repositories, with three bars set in advance: no action ever repeated, at least 92% of agents passing every trial, and at least 92% of failed actions recovered with no person. The first four rounds each found gaps, in Harbor or in the test setup, and each was fixed with a test before the next round drew fresh agents. The latest round, 15 agents scored once on frozen code, met all three bars: 174 of 174 trials passed, no action repeated, 15 of 15 agents clean, and 54 of 54 failed actions recovered with nobody involved. The plain LangGraph server passed 121 of 159 and repeated an action on every one of the 15. Across the last four rounds it repeated an action on 52 of 52 agents it had never seen. Fifteen agents is a small sample, so the honest reading is one clean round after four that found gaps, against a baseline that repeated actions every time.",
+                "Five more rounds each drew new LangGraph agents that take real actions from public GitHub repositories, with three bars set in advance: no action ever repeated, at least 92% of agents passing every trial, and at least 92% of failed actions recovered with no person. The first four rounds each found gaps, in Harbor or in the test setup, and each was fixed with a test before the next round drew fresh agents. The latest round, 15 agents scored once on frozen code, met all three bars: 174 of 174 trials passed, no action repeated, 15 of 15 agents clean, and 54 of 54 failed actions recovered with nobody involved. The plain LangGraph server passed 121 of 159 and repeated an action on every one of the 15. Across the last four rounds it repeated an action on 52 of 52 agents it had never seen. Fifteen agents is a small sample, so the honest reading was one clean round after four that found gaps. A sixth round followed on 20 fresh agents, scored once on frozen code, and it missed two of its three bars. Harbor passed 300 of 304 trials. One action was repeated once: an agent was killed a second time while recovering, and Harbor sent a landed Jira request again. 17 of 20 agents passed every trial. The third bar held: 144 of 145 failed actions recovered with nobody involved. The plain LangGraph server passed 163 of 284 and repeated an action on all 20 agents, so across the last two rounds it repeated on 35 of 35 agents, against one repeated action in 478 Harbor trials. The misses led to three fixes, each with a test: a restart with no saved progress now begins again, an action refuses to start after the kill switch, and a second request for an action whose first request is still unfinished is held. That round has not been re-scored.",
             },
             {
               type: "paragraph",

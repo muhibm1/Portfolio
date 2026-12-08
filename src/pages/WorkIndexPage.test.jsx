@@ -34,7 +34,7 @@ describe('WorkIndexPage', () => {
     const harbor = links[links.findIndex((link) => link.getAttribute('href') === '/work/clearledger') + 1];
     expect(within(harbor).getByRole('heading', { level: 3 })).toHaveTextContent('Agent Harbor');
     expect(harbor).toHaveAttribute('href', '/work/building-around-a-model#crash-safety');
-    expect(harbor.querySelector('.st-stat b').textContent).toBe('174 of 174');
+    expect(harbor.querySelector('.st-stat b').textContent).toBe('474 of 478');
     const study = caseStudies.find((candidate) => candidate.id === 'building-around-a-model');
     expect(study.sections.some((section) => section.id === 'crash-safety')).toBe(true);
   });
