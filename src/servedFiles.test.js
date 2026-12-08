@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { portfolioData } from './data/portfolioData';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OG_PNG_PATH = path.join(REPO_ROOT, 'public', 'og.png');
@@ -29,6 +30,19 @@ describe('served files (G18)', () => {
     expect(buffer.subarray(0, 8).equals(PNG_SIGNATURE)).toBe(true);
     expect(buffer.readUInt32BE(16)).toBe(1200);
     expect(buffer.readUInt32BE(20)).toBe(630);
+  });
+
+  it('serves every case study share image as a 1200 by 630 PNG', () => {
+    const withImage = portfolioData.caseStudies.filter((study) => study.shareImage);
+    expect(withImage.length).toBeGreaterThan(0);
+    for (const study of withImage) {
+      const file = path.join(PUBLIC_DIR, study.shareImage);
+      expect(fs.existsSync(file), `${study.shareImage} is missing`).toBe(true);
+      const buffer = fs.readFileSync(file);
+      expect(buffer.subarray(0, 8).equals(PNG_SIGNATURE)).toBe(true);
+      expect(buffer.readUInt32BE(16)).toBe(1200);
+      expect(buffer.readUInt32BE(20)).toBe(630);
+    }
   });
 
   it('keeps the share-image source at 1200 by 630', () => {

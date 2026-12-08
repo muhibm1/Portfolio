@@ -32,8 +32,17 @@ describe('pageMetaFor (G16)', () => {
       title: `${caseStudy.title} | ${SITE_NAME}`,
       description: caseStudy.metaDescription ?? caseStudy.intro,
       canonical: `${SITE_URL}work/${caseStudy.id}/`,
-      ogImage: `${SITE_URL}og.png`,
+      ogImage: `${SITE_URL}${caseStudy.shareImage ?? 'og.png'}`,
     });
+  });
+
+  // 2026-12-08: each project page linked from LinkedIn shows its own preview image.
+  it('gives each linked project page its own share image', () => {
+    const own = ['agentops', 'agent-access-gateway', 'casepilot', 'phone-support-agent',
+      'permission-aware-search', 'clearledger', 'building-around-a-model'];
+    for (const id of own) {
+      expect(pageMetaFor(`/work/${id}`).ogImage).toBe(`${SITE_URL}og/${id}.png`);
+    }
   });
 
   // 2026-11-04: search results cut a description at about 160 characters, so every listed case
