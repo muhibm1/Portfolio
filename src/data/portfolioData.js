@@ -404,6 +404,7 @@ export const portfolioData = {
   caseStudies: [
     {
       id: "casepilot",
+      shareImage: "og/casepilot.png",
       // The short form shown on the home cards and the /work rows.
       row: {
         name: "CasePilot",
@@ -697,6 +698,7 @@ export const portfolioData = {
 
     {
       id: "agent-access-gateway",
+      shareImage: "og/agent-access-gateway.png",
       // The short form shown on the home cards and the /work rows.
       row: {
         name: "Agent Access Gateway",
@@ -921,6 +923,7 @@ export const portfolioData = {
 
     {
       id: "phone-support-agent",
+      shareImage: "og/phone-support-agent.png",
       // The short form shown on the home cards and the /work rows.
       row: {
         name: "Phone Support Agent",
@@ -1142,6 +1145,7 @@ export const portfolioData = {
 
     {
       id: "permission-aware-search",
+      shareImage: "og/permission-aware-search.png",
       // The short form shown on the home cards and the /work rows.
       row: {
         name: "Permission Aware Search",
@@ -1336,6 +1340,7 @@ export const portfolioData = {
 
     {
       id: "clearledger",
+      shareImage: "og/clearledger.png",
       // The short form shown on the home cards and the /work rows.
       row: {
         name: "ClearLedger",
@@ -1580,6 +1585,7 @@ export const portfolioData = {
 
     {
       id: "building-around-a-model",
+      shareImage: "og/building-around-a-model.png",
       // The short form shown on the home cards and the /work rows.
       row: {
         name: "Fair baseline study",
@@ -2058,6 +2064,7 @@ export const portfolioData = {
 
     {
       id: "agentops",
+      shareImage: "og/agentops.png",
       // The short form shown on the home cards and the /work rows.
       row: {
         name: "AgentOps",

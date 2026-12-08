@@ -74,12 +74,13 @@ function workIndexMeta() {
   };
 }
 
+/** A case study with its own `shareImage` (a path under `public/`) shows it in link previews. */
 function caseStudyMeta(caseStudy) {
   return {
     title: `${caseStudy.title} | ${SITE_NAME}`,
     description: caseStudy.metaDescription ?? caseStudy.intro,
     canonical: `${SITE_URL}work/${caseStudy.id}/`,
-    ogImage: OG_IMAGE,
+    ogImage: caseStudy.shareImage ? `${SITE_URL}${caseStudy.shareImage}` : OG_IMAGE,
   };
 }
 

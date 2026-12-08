@@ -107,14 +107,13 @@ to `vite.config.js`, `index.html` or `package.json`, then append one dated line 
 
 ### Regenerating `og.png`
 
-`public/og.png`, the 1200 by 630 share image every page's Open Graph and Twitter tags point at, is
-rendered once from `docs/design/og.svg` by the main session's own Chromium (ADR 0005, D4), never
-at build time and never through `npx`. To regenerate it after a change to `og.svg`: open
-`docs/design/og.svg` in the Chromium already on this machine, with the IBM Plex Sans, IBM Plex
-Mono and Space Grotesk faces resolved only from the local `@fontsource` files already installed
-under `node_modules` (no font is fetched over the network at render time), screenshot the
-1200 by 630 canvas to `public/og.png`, and commit the result. `src/servedFiles.test.js` checks the
-committed file's dimensions.
+`public/og.png` is the 1200 by 630 default share image every page's Open Graph and Twitter tags
+point at, and `public/og/<case study id>.png` are the per-project previews (a case study's
+`shareImage` in `src/data/portfolioData.js` names its file). `docs/design/og.svg` is the default
+image's source. All of them are rendered by hand, never at build time and never through `npx`:
+run `node docs/design/render-share-images.cjs .` from the repository root with Playwright's
+Chromium available; fonts resolve only from the local `@fontsource` files under `node_modules`.
+Commit the PNGs it writes. `src/servedFiles.test.js` checks each committed file's dimensions.
 
 Log format, one line per check, newest last:
 `YYYY-MM-DD <commit sha> <trigger> 1 pass, 2 pass, 3 pass, 4 pass. <notes>`
