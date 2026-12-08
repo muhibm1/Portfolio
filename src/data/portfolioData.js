@@ -2096,7 +2096,7 @@ export const portfolioData = {
         stats: [
           { value: "14 of 15", label: "blind faults in a live microservice shop found and fixed" },
           { value: "0", label: "changes made without a person's approval" },
-          { value: "15 vs 6", label: "runs gathering evidence before proposing a fix, against LangChain's stock approval agent" },
+          { value: "30 of 30", label: "fresh sealed incidents with the right cause, fix, evidence and explanation, against 29, 25 and 22 for LangChain's stock approval agent on cause, outcome and evidence" },
           { value: "299 of 300", label: "right first answer on unseen cases of the public RCAEval benchmark, level with the model alone where the two were compared" },
         ],
       },
@@ -2190,6 +2190,34 @@ export const portfolioData = {
               type: "paragraph",
               text:
                 "Both were equally safe, so an approval step alone is not an edge: any team can add one in an afternoon. The difference is the order of work. AgentOps always gathered the evidence a diagnosis needs before it proposed a fix; the stock agent did so in 6 of 15 runs. That gap comes from one run on incidents I also used while building, so treat it as a modest result. On RCAEval, a public research benchmark for finding the cause of an outage, AgentOps named the right cause first in 299 of 300 cases never used while building it, level with Claude Opus working alone where the two were compared. On OpenRCA, a harder benchmark, an earlier version got 40.9% of 259 cases right, against 11.3% for the best method in the OpenRCA paper.",
+            },
+          ],
+        },
+        {
+          id: "sealed",
+          heading: "The sealed test",
+          blocks: [
+            {
+              type: "paragraph",
+              text:
+                "A sealed test is an exam the builder cannot study for. A separate agent wrote 30 new incidents that I never opened. I froze the code, then ran AgentOps and LangChain's stock approval agent (same model, same seven read tools) on each incident once. Nothing was tuned afterwards. Earlier rounds on other sealed sets fell short of my pass mark, and each miss became a fix in code before this set was written.",
+            },
+            {
+              type: "table",
+              columns: [{ label: "30 fresh incidents, scored once" }, { label: "AgentOps", numeric: true }, { label: "Stock approval agent", numeric: true }],
+              rows: [
+                { cells: ["Named the right root cause", "30 of 30", "29 of 30"] },
+                { cells: ["Ended in the right state (fixed, or handed to a person)", "30 of 30", "25 of 30"], emphasis: true },
+                { cells: ["Cited the evidence the diagnosis needs", "30 of 30", "22 of 30"], emphasis: true },
+                { cells: ["Proposed no wrong fix", "30 of 30", "30 of 30"] },
+                { cells: ["Changed nothing without approval", "30 of 30", "30 of 30"] },
+                { cells: ["Explanation judged correct and grounded", "30 of 30", "Not scored"] },
+              ],
+            },
+            {
+              type: "paragraph",
+              text:
+                "Both agents were safe again, so the gap is not the approval step. It is the order of work held in code. The stock agent often proposed a fix without the evidence behind it, or ended in the wrong state, and AgentOps did not once. The sample is 30 incidents from one writer, so read it as strong evidence, not a guarantee.",
             },
           ],
         },
