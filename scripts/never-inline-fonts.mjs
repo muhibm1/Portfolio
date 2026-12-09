@@ -4,6 +4,10 @@
 
 const FONT_EXTENSION = /\.(woff2?|ttf|otf|eot)$/i
 
+// Scripts imported as URLs (the live call's audio worklets) are emitted as files for the same
+// reason: script-src 'self' blocks a data: URL script.
+const SCRIPT_EXTENSION = /\.(m?js)$/i
+
 export function neverInlineFonts(filePath) {
-  return FONT_EXTENSION.test(filePath) ? false : undefined
+  return FONT_EXTENSION.test(filePath) || SCRIPT_EXTENSION.test(filePath) ? false : undefined
 }

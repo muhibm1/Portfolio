@@ -8,14 +8,15 @@ import { neverInlineFonts } from './scripts/never-inline-fonts.mjs'
 const PAGES_BASE = '/Portfolio/'
 
 // Pages cannot set response headers, so the policy ships as a meta tag (ADR 0006). The
-// directives are the spec's policy verbatim, in the spec's order.
+// directives are the spec's policy, in the spec's order. connect-src also allows the voice service
+// for the live call on the phone support agent study; nothing connects to it until a visitor presses Call.
 const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
   "script-src 'self'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   "font-src 'self'",
-  "connect-src 'self'",
+  "connect-src 'self' https://api.elevenlabs.io wss://api.elevenlabs.io",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'none'",

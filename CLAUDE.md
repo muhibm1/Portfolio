@@ -27,8 +27,9 @@ recruiters. No backend, no database, no auth, no visitor data collection.
 4. All copy, metrics and case studies come from `src/data/portfolioData.js`.
    Nothing is fetched at runtime.
 5. The only outbound calls are the self-hosted Inter typeface (served from
-   this site, not Google), a LinkedIn link, and `mailto:` links. Full detail in
-   `docs/sdlc/codebase-map.md`.
+   this site, not Google), a LinkedIn link, `mailto:` links, and the live call on the phone
+   support agent study, which connects to ElevenLabs (`api.elevenlabs.io`) only after a visitor
+   presses Call. Full detail in `docs/sdlc/codebase-map.md`.
 
 ## Conventions
 

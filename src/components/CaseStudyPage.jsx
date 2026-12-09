@@ -11,6 +11,7 @@ import WalkthroughBlock from './WalkthroughBlock';
 import AgentOpsReplay from './AgentOpsReplay';
 import ContactFooter from './ContactFooter';
 import DeploymentSummary from './DeploymentSummary';
+import LiveCallDemo from './LiveCallDemo';
 
 // Literal Tailwind class names, one per supported column count, so Tailwind's scanner sees them
 // at build time. A `style={{ gridTemplateColumns }}` here would override the mobile `grid-cols-*`
@@ -198,7 +199,7 @@ function OnThisPageNav({ sections }) {
 // sits between the heading and the first block. A section that holds a walkthrough, replay, architecture or system diagram runs the full
 // width of the column, because its console needs the room the prose measure does not.
 function CaseStudySection({ section }) {
-  const hasWalkthrough = section.blocks.some((block) => ['walkthrough', 'replay', 'architecture', 'system'].includes(block.type));
+  const hasWalkthrough = section.blocks.some((block) => ['walkthrough', 'replay', 'architecture', 'system', 'live-call'].includes(block.type));
   return (
     <div id={section.id} className={`flex flex-col gap-5 ${hasWalkthrough ? 'min-w-0' : 'max-w-3xl'}`}>
       {section.eyebrow && <p className="font-mono text-xs uppercase tracking-widest text-muted">{section.eyebrow}</p>}
@@ -252,6 +253,8 @@ function Block({ block }) {
       return <CaseStudyComparisonChart {...block} />;
     case 'references':
       return <ReferencesBlock items={block.items} />;
+    case 'live-call':
+      return <LiveCallDemo block={block} />;
     case 'note':
       return (
         <p className="border-l-2 border-line-mid pl-4 text-sm leading-relaxed text-muted sm:text-base">{block.text}</p>
