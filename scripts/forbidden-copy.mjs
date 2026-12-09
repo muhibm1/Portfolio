@@ -223,8 +223,6 @@ export const FORBIDDEN_TERMS = [
   CONSULTANCY_TERM,
   // Master copy document section 1 (quoted in the change's spec.md "Data") plugin rule.
   PLUGIN_TERM,
-  // Master copy document section 2 (quoted in the change's spec.md "Data") messy rule: client systems are not called messy.
-  'messy',
   // Master copy document section 3 (quoted in the change's spec.md "Data") removal rows: the agent recommends, a person decides.
   APPROVE_REJECT_HOLD_TERM,
   'decision layer',

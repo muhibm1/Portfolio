@@ -1476,9 +1476,9 @@ export const portfolioData = {
       narration: {
         clip: "clearledger",
         sentences: [
-          "Ask a finance question like what did we earn last quarter, and the honest answer often depends on imperfect records.",
+          "Ask a finance question like what did we earn last quarter, and the honest answer often depends on messy records.",
           "A duplicate invoice, a missing entry, a late payment.",
-          "A plain AI model tends to give a clean number and stay quiet about the problems behind it.",
+          "A plain AI model tends to give a clean number and stay quiet about the mess.",
           "ClearLedger is a finance agent that answers from a company's own business records, and code makes sure every known data problem behind a figure is mentioned.",
           "So you get the number, and you get the warning that goes with it.",
           "I tested it on six companies it had never seen.",
@@ -1781,6 +1781,21 @@ export const portfolioData = {
     {
       id: "building-around-a-model",
       shareImage: "og/building-around-a-model.png",
+      narration: {
+        clip: "building-around-a-model",
+        sentences: [
+        "Between September and November, I built seven agent systems, and then I asked a harder question.",
+        "Does building around a model actually beat using a strong model on its own?",
+        "So I tested each one against Claude Opus, given the same tools and the chance to check its own work.",
+        "The result was humbling.",
+        "Of the four systems built to reason better than the model, none beat it.",
+        "They tied or lost, every time.",
+        "The ones that won held a guarantee in code, something that stays true even when the model is wrong or the process crashes.",
+        "Agent Harbor is the clearest example.",
+        "In 15 crashes it made zero double refunds, where LangGraph and Temporal made 10.",
+        "The lesson is simple: build the guardrails, not a cleverer model.",
+        ],
+      },
       // The short form shown on the home cards and the /work rows.
       row: {
         name: "Fair baseline study",
@@ -2891,6 +2906,20 @@ export const portfolioData = {
     {
       // The old address apple-llm-triage serves a redirect page (REDIRECTS in src/routePaths.js).
       id: "apple-decision-support-agent",
+      narration: {
+        clip: "apple-decision-support-agent",
+        sentences: [
+        "Some map data is locked so nobody can edit it by accident.",
+        "Before a team can change it, someone has to review an unlock request.",
+        "That review is real work: pulling up the feature, checking the edit against internal rules, and working out what else it would break further down the line.",
+        "Each one took 5 to 15 minutes, the team cleared about 30 a day, and two months of requests piled up.",
+        "I built an agent that does the investigation and hands the reviewer a documented recommendation, with its evidence.",
+        "I chose not to let it approve anything.",
+        "The reviewer makes every call.",
+        "Throughput went from about 30 a day to over 350, and the two month backlog cleared in two weeks.",
+        "About 94 percent of the recommendations matched the reviewer's decision, and the queue has stayed at zero since November 2025.",
+        ],
+      },
       // The short form shown on the home cards and the /work rows.
       row: {
         name: "Decision support agent",

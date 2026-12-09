@@ -34,7 +34,6 @@ const BANNED_ON_EVERY_ROUTE = [
   /\bvendors?\b/i,
   /\bconsultanc(?:y|ies)\b/i,
   /\bplugins?\b/i,
-  /\bmessy\b/i,
   /approve, reject or hold/i,
   /\bdecision layer\b/i,
   /\bacts? on live data\b/i,

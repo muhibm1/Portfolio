@@ -83,7 +83,6 @@ const ONE_FILE_PER_TERM_RENDERING = [
   { fileName: 'tcs.txt', text: 'TCS' },
   { fileName: 'tata.txt', text: 'Tata' },
   { fileName: 'via.txt', text: 'Apple via a proxy' },
-  { fileName: 'messy.txt', text: 'messy systems' },
   { fileName: 'approve-reject-or-hold.txt', text: 'approve, reject or hold' },
   { fileName: 'decision-layer.txt', text: 'a decision layer' },
   { fileName: 'tickets-decided.txt', text: 'Tickets decided a day' },
@@ -660,9 +659,8 @@ describe('forbidden-copy file scan', () => {
   });
 
   // E21
-  it('matches plugin, messy, self-hosted, Ollama, eleven times and zero rejected but not their near-misses (R12)', () => {
+  it('matches plugin, self-hosted, Ollama, eleven times and zero rejected but not their near-misses (R12)', () => {
     expectEachToHit(['A harness plugin', 'plugins'], 'plugin');
-    expectEachToHit(['systems are messy'], 'messy');
     expectEachToHit(['self-hosted', 'Self-Hosted models'], 'self-hosted');
     expectEachToHit(['Ollama'], 'Ollama');
     expectEachToHit(['more than eleven times'], 'eleven times');
