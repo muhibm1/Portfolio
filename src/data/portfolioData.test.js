@@ -388,6 +388,12 @@ const pinnedRepositories = {
   fathom: "https://github.com/muhibm1/fathom",
   erpDataPlatform: "https://github.com/muhibm1/erp-data-platform",
   clearledger: "https://github.com/muhibm1/clearledger",
+  casepilot: "https://github.com/muhibm1/casepilot",
+  agentAccessGateway: "https://github.com/muhibm1/agent-access-gateway",
+  supportLineAgent: "https://github.com/muhibm1/support-line-agent",
+  sourcelens: "https://github.com/muhibm1/sourcelens",
+  esper: "https://github.com/muhibm1/esper",
+  atelier: "https://github.com/muhibm1/atelier",
 };
 
 // R138: FastAPI is now permitted (it names a real fact in the Stack line); Kubernetes stays
@@ -573,7 +579,7 @@ describe("portfolioData", () => {
     expect(myRoleLabels.filter(Boolean)).toHaveLength(0);
   });
 
-  it("names personal.repositories with the seven public repositories, held once (R153; snapshots retired 2026-10-26; erp-data-platform added 2026-10-27)", () => {
+  it("names personal.repositories, held once (R153; snapshots retired 2026-10-26; erp-data-platform added 2026-10-27; six case study repositories published 2026-12-08)", () => {
     expect(portfolioData.personal.repositories).toEqual(pinnedRepositories);
   });
 
@@ -1017,11 +1023,11 @@ describe("the Atelier case study (TG-08)", () => {
     return { words, numbering };
   }
 
-  it("is unlisted, after the listed studies, with the words Ongoing project and no code link (D7, D8, owner brief 2026-10-21)", () => {
+  // Owner's request 2026-12-08: the Atelier code is public, so the page links it like the others.
+  it("is unlisted, after the listed studies, with its code link (D7, owner brief 2026-12-08)", () => {
     expect(portfolioData.caseStudies.map((study) => study.id).indexOf("atelier")).toBe(portfolioData.caseStudies.length - 1);
     expect(atelier.listed).toBe(false);
-    expect(atelier.status).toBe("Ongoing project");
-    expect(atelier).not.toHaveProperty("codeLink");
+    expect(atelier.codeLink).toEqual({ label: "Code: atelier", href: "https://github.com/muhibm1/atelier" });
     expect(atelier.stats).toEqual([]);
   });
 
@@ -1058,8 +1064,9 @@ describe("the Atelier case study (TG-08)", () => {
     expect(text).toMatch(/my build pipeline/i);
   });
 
-  it("holds no repository address or link in the Atelier text (D8)", () => {
-    const text = collectStrings(atelier).join("\n");
+  it("holds no repository address or link in the Atelier text apart from its code link (D8, owner brief 2026-12-08)", () => {
+    const { codeLink: _codeLink, ...rest } = atelier;
+    const text = collectStrings(rest).join("\n");
     expect(text).not.toMatch(/github\.com|https?:\/\//i);
   });
 
