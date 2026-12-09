@@ -13,6 +13,12 @@ const REPOSITORIES = {
   fathom: "https://github.com/muhibm1/fathom",
   erpDataPlatform: "https://github.com/muhibm1/erp-data-platform",
   clearledger: "https://github.com/muhibm1/clearledger",
+  casepilot: "https://github.com/muhibm1/casepilot",
+  agentAccessGateway: "https://github.com/muhibm1/agent-access-gateway",
+  supportLineAgent: "https://github.com/muhibm1/support-line-agent",
+  sourcelens: "https://github.com/muhibm1/sourcelens",
+  esper: "https://github.com/muhibm1/esper",
+  atelier: "https://github.com/muhibm1/atelier",
 };
 
 const GITHUB_PROFILE = "https://github.com/muhibm1";
@@ -445,7 +451,7 @@ export const portfolioData = {
           { value: "12 of 12", label: "right ship or block calls by the release gate on new changes" },
         ],
       },
-      status: "Code available on request",
+      codeLink: { label: "Code: casepilot", href: REPOSITORIES.casepilot },
       eyebrow: "Deployment case study · Salesforce · Customer support",
       title: "CasePilot: a support agent inside Salesforce that asks before it writes",
       intro:
@@ -739,7 +745,7 @@ export const portfolioData = {
           { value: "12 of 12", label: "checks passed on a real ServiceNow instance" },
         ],
       },
-      status: "Code available on request",
+      codeLink: { label: "Code: agent-access-gateway", href: REPOSITORIES.agentAccessGateway },
       eyebrow: "Deployment case study · ServiceNow · Access control",
       title: "Agent Access Gateway: AI agents in ServiceNow without a master key",
       intro:
@@ -964,7 +970,7 @@ export const portfolioData = {
           { value: "3", label: "sealed sets of 150 calls, each scored once" },
         ],
       },
-      status: "Code available on request",
+      codeLink: { label: "Code: support-line-agent", href: REPOSITORIES.supportLineAgent },
       eyebrow: "Deployment case study · Voice · Customer support",
       title: "A phone support agent that keeps its promises in code",
       intro:
@@ -1186,7 +1192,7 @@ export const portfolioData = {
           { value: "109%", label: "of a plain model's answer quality on the same visible documents" },
         ],
       },
-      status: "Code available on request",
+      codeLink: { label: "Code: sourcelens", href: REPOSITORIES.sourcelens },
       eyebrow: "Deployment case study · Company search · Access control",
       title: "Permission aware search: answers only from what you may read",
       intro:
@@ -2942,6 +2948,7 @@ export const portfolioData = {
         linkText: "Read the case study",
         tags: ["Every sentence cites a checked quote", "Scored against LangChain's open source research agent"],
       },
+      codeLink: { label: "Code: esper", href: REPOSITORIES.esper },
       eyebrow: "Case study · Personal system · Research agent · LangGraph",
       title: "Esper: a research agent that proves every sentence",
       intro:
@@ -3567,7 +3574,7 @@ export const portfolioData = {
         linkText: "Read the case study",
         tags: ["Genome cards (design breakdowns)", "Motion map (how things move)"],
       },
-      status: "Ongoing project",
+      codeLink: { label: "Code: atelier", href: REPOSITORIES.atelier },
       eyebrow: "Case study · Personal system · Design studio",
       title: "Atelier",
       intro:
