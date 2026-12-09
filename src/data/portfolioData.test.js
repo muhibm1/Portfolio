@@ -39,6 +39,9 @@ const KNOWN_BLOCK_TYPES = new Set([
   "bars",
   // Added 2026-10-19 (TG-07) for the Orion walkthrough: a console with a step rail and a figure.
   "walkthrough",
+  // Added 2026-12-09 for the spoken walkthrough on Agent Harbor: a recorded clip with captions, played
+  // only when the visitor taps (owner).
+  "narration",
   // Added 2026-11-24 for the study: system against baseline on one scale, a numbered source list,
   // and a short aside.
   "comparison",

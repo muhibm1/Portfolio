@@ -407,6 +407,21 @@ export const portfolioData = {
     {
       id: "casepilot",
       shareImage: "og/casepilot.png",
+      narration: {
+        clip: "casepilot",
+        sentences: [
+          "A support rep in Salesforce sorts new cases and writes replies all day.",
+          "CasePilot does the first pass for them.",
+          "It sorts each case, sets the priority, decides whether it needs escalating, and drafts the reply.",
+          "The important rule is that it never changes anything on its own.",
+          "A policy file the customer can edit says which fields the agent may ever write and which phrases it may never send, and code checks every proposal against it.",
+          "A person approves each change.",
+          "I tested it on four blind sets of 40 cases that were scored once, inside a real Salesforce organization.",
+          "On the last set it got 39 of 40 right on every measure, with no writes that nobody approved.",
+          "The same strong model, given the same Salesforce access and no gate, made 98 changes without approval.",
+          "The gate is what makes it safe to hand to a team that has never written a prompt.",
+        ],
+      },
       // The short form shown on the home cards and the /work rows.
       row: {
         name: "CasePilot",
@@ -701,6 +716,22 @@ export const portfolioData = {
     {
       id: "agent-access-gateway",
       shareImage: "og/agent-access-gateway.png",
+      narration: {
+        clip: "agent-access-gateway",
+        sentences: [
+          "Many companies connect an AI agent to their help desk system with one powerful shared login.",
+          "That means the agent can read and change things the person it is helping was never allowed to touch.",
+          "The Agent Access Gateway fixes this.",
+          "The agent never holds a master key.",
+          "The gateway checks a signed pass for a named person, then acts as that person, under a written rulebook where anything not written down is refused.",
+          "A risky change becomes a proposal, and a different person must approve it.",
+          "Every decision goes into a log that shows tampering.",
+          "I tested it on 150 help desk requests that a separate author wrote and sealed until my code was frozen.",
+          "The gateway handled 149 correctly, with no unapproved changes and no leaks.",
+          "With direct access, the same model handled 146, made 16 changes nobody approved, and made 3 that the system does not allow that person to make.",
+          "The safety cost nothing in quality.",
+        ],
+      },
       // The short form shown on the home cards and the /work rows.
       row: {
         name: "Agent Access Gateway",
@@ -926,6 +957,23 @@ export const portfolioData = {
     {
       id: "phone-support-agent",
       shareImage: "og/phone-support-agent.png",
+      narration: {
+        clip: "phone-support-agent",
+        sentences: [
+          "Imagine calling a shop to cancel an order that has not shipped.",
+          "This agent answers that call.",
+          "It checks who you are, answers questions about your order, and cancels it for you.",
+          "A phone call is risky, because a voice agent can be talked into things, or can mishear a card number and repeat it.",
+          "So four promises are kept by code, not by the prompt.",
+          "Nothing about an order is shared until the caller is verified.",
+          "The agent reads the request back, and code checks that you said yes.",
+          "The cancellation happens exactly once, even if the line drops.",
+          "And a person can always take over, with a summary.",
+          "I tested it on 150 calls it had never seen, with scripted callers and real speech recognition errors.",
+          "It handled all 150 fully, with no promise broken.",
+          "You can hear the voice, called Veda Sky, in the recorded call on this page.",
+        ],
+      },
       // The short form shown on the home cards and the /work rows.
       row: {
         name: "Phone Support Agent",
@@ -1214,6 +1262,22 @@ export const portfolioData = {
     {
       id: "permission-aware-search",
       shareImage: "og/permission-aware-search.png",
+      narration: {
+        clip: "permission-aware-search",
+        sentences: [
+          "Company search assistants have a quiet danger.",
+          "If the assistant can read every document, it can repeat something to a person who should never have seen it.",
+          "A common fix is a line in the prompt that says do not reveal secrets.",
+          "That is a request, not a rule.",
+          "This project moves the rule into the database.",
+          "The database only returns passages that the person asking is allowed to read, so hidden text never reaches the model at all.",
+          "If it never arrives, it cannot leak.",
+          "I tested it on 150 unseen questions over 511,962 documents.",
+          "There were no leaks.",
+          "The answers were as complete as a plain model's, and when the honest answer was that nothing was found, it said so.",
+          "For comparison, the version that only told the model the rules was shown thousands of passages the asker should not have seen.",
+        ],
+      },
       // The short form shown on the home cards and the /work rows.
       row: {
         name: "Permission Aware Search",
@@ -1409,6 +1473,20 @@ export const portfolioData = {
     {
       id: "clearledger",
       shareImage: "og/clearledger.png",
+      narration: {
+        clip: "clearledger",
+        sentences: [
+          "Ask a finance question like what did we earn last quarter, and the honest answer often depends on imperfect records.",
+          "A duplicate invoice, a missing entry, a late payment.",
+          "A plain AI model tends to give a clean number and stay quiet about the problems behind it.",
+          "ClearLedger is a finance agent that answers from a company's own business records, and code makes sure every known data problem behind a figure is mentioned.",
+          "So you get the number, and you get the warning that goes with it.",
+          "I tested it on six companies it had never seen.",
+          "It got 538 of 600 right.",
+          "A strong plain model given the same tools got 512.",
+          "The guarantee that matters is the code check that warnings are never dropped, because that is what a finance team has to be able to trust.",
+        ],
+      },
       // The short form shown on the home cards and the /work rows.
       row: {
         name: "ClearLedger",
@@ -1945,6 +2023,22 @@ export const portfolioData = {
           heading: "Crash safety: Agent Harbor",
           blocks: [
             {
+              type: "narration",
+              clip: "agent-harbor",
+              sentences: [
+                "Agents sometimes crash halfway through a job.",
+                "The danger is what happens when they restart.",
+                "If the job was paying a customer a refund, and the agent cannot tell whether it already paid, it may pay twice.",
+                "Agent Harbor is the layer that prevents that.",
+                "Before an agent repeats any action, it looks up whether the action already happened, and only then retries.",
+                "So a crash can cost time, but it cannot cost money.",
+                "I tested it by crashing agents on purpose, 15 times.",
+                "Agent Harbor made zero double refunds.",
+                "Two well known tools for this problem, LangGraph and Temporal, made 10 double refunds in the same 15 crashes.",
+                "It is a small idea, but it is the kind of guarantee a company needs before it lets an agent touch real payments.",
+              ],
+            },
+            {
               type: "paragraph",
               text:
                 "An agent that issues a refund and then crashes leaves a question nobody can answer from inside the agent: did the refund go through? LangGraph, a popular framework for building agents, says plainly in its documentation that a step restarted after a crash runs again from its beginning, so any outside action in it should be safe to repeat [7]. Temporal, a widely used system for running long jobs reliably, says the same of its steps: they \"may be executed multiple times\" [8]. Both hand the problem back to the developer.",
@@ -2182,6 +2276,21 @@ export const portfolioData = {
     {
       id: "agentops",
       shareImage: "og/agentops.png",
+      narration: {
+        clip: "agentops",
+        sentences: [
+          "When a company's website breaks at night, an on call engineer has to work out why, fast.",
+          "AgentOps is an agent that does the investigating.",
+          "It reads the alerts, the logs and the recent changes, and it names the most likely cause.",
+          "Here is the part I care about.",
+          "The agent is allowed to think, but it is not allowed to act on its own.",
+          "Code sets the order of the work, and code blocks any fix until a person approves it.",
+          "Every step is written to a record, so anyone can check afterwards what happened and why.",
+          "On a public test called RCAEval, it named the right root cause in 299 of 300 cases.",
+          "In a live test, it found and fixed 14 of 15 hidden faults in a microservice shop, and none of the changes happened without approval.",
+          "In short: the model investigates, the code keeps it safe, and a person stays in charge.",
+        ],
+      },
       // The short form shown on the home cards and the /work rows.
       row: {
         name: "AgentOps",

@@ -9,6 +9,7 @@ import CaseStudyTable from './CaseStudyTable';
 import CaseStudyComparisonChart from './CaseStudyComparisonChart';
 import WalkthroughBlock from './WalkthroughBlock';
 import AgentOpsReplay from './AgentOpsReplay';
+import NarrationPlayer from './NarrationPlayer';
 import ContactFooter from './ContactFooter';
 import DeploymentSummary from './DeploymentSummary';
 import LiveCallDemo from './LiveCallDemo';
@@ -157,6 +158,7 @@ function CaseStudyHeader({ caseStudy }) {
             <span aria-hidden="true">←</span> All case studies
           </Link>
         </div>
+        {caseStudy.narration && <NarrationPlayer narration={caseStudy.narration} variant="band" />}
       </div>
     </header>
   );
@@ -242,6 +244,8 @@ function Block({ block }) {
       return <CaseStudyBarChart charts={block.charts} caption={block.caption} />;
     case 'walkthrough':
       return <WalkthroughBlock block={block} />;
+    case 'narration':
+      return <NarrationPlayer narration={block} variant="page" />;
     case 'replay':
       // The home page's AgentOps replay, with its skip link pointed at the next section here.
       return (
