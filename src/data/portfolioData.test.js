@@ -69,7 +69,7 @@ const pinnedCaseStudyStats = {
   // cost stat for the live shop result.
   "building-around-a-model": ["0 of 4", "192 vs 183", "9 vs 10", "0 vs 10"],
   "casepilot": ["39 of 40", "0 vs 98", "34 of 35", "9"],
-  "clearledger": ["444 of 500", "425 of 500", "192 of 200", "42 of 42"],
+  "clearledger": ["538 of 600", "512 of 600", "94 vs 87", "192 of 200"],
   agentops: ["24 of 24", "3 of 24", "23 of 24", "14 of 15"],
   esper: ["79%", "0%", "11 of 11"],
   "apple-decision-support-agent": ["30 to 350+", "2 weeks", "Zero", "~94%"],
@@ -248,7 +248,7 @@ const pinnedCaseStudyNarratives = {
   "clearledger": {
     "eyebrow": "Deployment case study · Odoo ERP · Finance data",
     "title": "ClearLedger: finance answers that hold up when the books don't",
-    "lead": "A finance team asks what a customer owes, who is paying late and whether every deal sales closed actually turned into cash. ClearLedger answers from the company's own business system and can show the records behind any number. On five companies it had never seen, it got 444 of 500 right against 425 for plain Claude Opus given the same data. Its first two unseen companies scored 192 of 200, 96%. The lead comes from the questions where the books themselves are wrong, because code makes sure no known problem is left out of an answer. The later companies landed below the bar I set, and this page says where it still misses.",
+    "lead": "A finance team asks what a customer owes, who is paying late and whether every deal sales closed actually turned into cash. ClearLedger answers from the company's own business system and can show the records behind any number. On six companies it had never seen, it got 538 of 600 right against 512 for plain Claude Opus given the same data. The newest, a heating and cooling company, scored 94 of 100 against 87, one point under the bar I set. The lead comes from the questions where the books themselves are wrong, because code makes sure no known problem is left out of an answer. This page also says where it still misses.",
     "atAGlance": [
       {
         "label": "Connects to",

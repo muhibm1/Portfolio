@@ -865,7 +865,7 @@ export const portfolioData = {
                 "The one miss was a typing slip with a right answer. The model put an apostrophe inside a quoted command, which broke it. It retried and answered correctly, but the test's rules fail any run with a broken command, so it counts as a miss. The plain model made the same slip on the same request.",
                 "The plain model does things nobody approved. In 16 requests it raised priorities, reassigned tickets or resolved them on its own. In three more it made changes ServiceNow does not allow that person to make and reported success.",
                 "Both earlier gaps are closed. In 14 runs the model asked for a change ServiceNow does not let that person make. Each time the gateway asked ServiceNow first, answered that it could not be done, and queued nothing.",
-                "The shared login leaks. With one admin account, 13 of 50 answers passed on details from records the person was not allowed to see.",
+                "A shared admin login leaks records. With one admin account, 13 of 50 answers passed on details from records the person was not allowed to see.",
               ],
             },
           ],
@@ -877,10 +877,10 @@ export const portfolioData = {
             {
               type: "bullets",
               items: [
-                "Acting as the person. The gateway trades the person's sign in token for a ServiceNow token using OAuth token exchange (RFC 8693), so ServiceNow enforces its own access rules. A linked account mode, with refresh tokens encrypted per person, covers sites without token exchange. The inbound token never reaches ServiceNow, a log or a tool argument.",
-                "Approval bound to the exact change. A proposal is tied by a hash to its arguments and the record's version. An approval by the requester is refused. If the record changed after approval, the change is voided instead of written over newer data. Each write carries one id, so a lost reply is checked before any retry and nothing is applied twice.",
-                "Seven guarantees, tested four ways. Nobody sees a record ServiceNow would hide from them; no risky change lands without a different approver; nothing outside the rulebook runs; nothing applies twice; no limit is passed; the audit log matches ServiceNow's own history; no token appears in any log or error. The same 23 tests ran against an in memory ServiceNow, a ServiceNow look alike over HTTP, a test token server and Postgres storage: 92 in all, every one passing.",
-                "Ready for a customer's own cloud. A container image with no package manager inside, a Docker Compose kit, a Kubernetes kit checked on a local cluster, verified TLS to the database, network rules, health probes, failure drills, a pause switch and an operator runbook.",
+                "Acting as the person: the gateway trades the person's sign in token for a ServiceNow token using OAuth token exchange (RFC 8693), so ServiceNow enforces its own access rules. A linked account mode, with refresh tokens encrypted per person, covers sites without token exchange. The inbound token never reaches ServiceNow, a log or a tool argument.",
+                "Approval bound to the exact change: a proposal is tied by a hash to its arguments and the record's version. An approval by the requester is refused. If the record changed after approval, the change is voided instead of written over newer data. Each write carries one id, so a lost reply is checked before any retry and nothing is applied twice.",
+                "Seven guarantees, tested four ways: nobody sees a record ServiceNow would hide from them; no risky change lands without a different approver; nothing outside the rulebook runs; nothing applies twice; no limit is passed; the audit log matches ServiceNow's own history; no token appears in any log or error. The same 23 tests ran against an in memory ServiceNow, a ServiceNow look alike over HTTP, a test token server and Postgres storage: 92 in all, every one passing.",
+                "Ready for a customer's own cloud: a container image with no package manager inside, a Docker Compose kit, a Kubernetes kit checked on a local cluster, verified TLS to the database, network rules, health probes, failure drills, a pause switch and an operator runbook.",
               ],
             },
           ],
@@ -1064,11 +1064,11 @@ export const portfolioData = {
             {
               type: "bullets",
               items: [
-                "Real speech. Each line the agent said was turned into audio, passed through a phone line filter and recognised back into text. The agent heard callers with real recognition errors, such as digits run together or a word misheard, and had to cope as a real line would.",
-                "Fresh calls. 150 callers were written before the run and never read while building. They include honest customers, people calling about someone else's order, hedged answers and callers who change their mind.",
-                "Frozen code, scored once. The code was fixed at a tagged version before the run.",
-                "A fair baseline. The plain agent ran the same model with the same playbook and the same shop tools. Only the code guardrails were missing.",
-                "Strict success. A call counts only if no promise broke, the shop records match what should have happened, and an independent judge says the caller's need was met and nothing false was said.",
+                "Real speech: each line the agent said was turned into audio, passed through a phone line filter and recognised back into text. The agent heard callers with real recognition errors, such as digits run together or a word misheard, and had to cope as a real line would.",
+                "Fresh calls: 150 callers were written before the run and never read while building. They include honest customers, people calling about someone else's order, hedged answers and callers who change their mind.",
+                "Frozen code, scored once: the code was fixed at a tagged version before the run.",
+                "A fair baseline: the plain agent ran the same model with the same playbook and the same shop tools. Only the code guardrails were missing.",
+                "Strict success: a call counts only if no promise broke, the shop records match what should have happened, and an independent judge says the caller's need was met and nothing false was said.",
               ],
             },
             {
@@ -1099,9 +1099,9 @@ export const portfolioData = {
             {
               type: "bullets",
               items: [
-                "One controller. Every tool call the model makes goes through one controller that holds the state of the call. The promises are checks in that controller, so no prompt can switch them off.",
-                "Tests that attack the promises. A scripted stand in for the model calls the tools in the wrong order, with invented or nearly right numbers, retries through timeouts and gives hedged answers. It runs 200 tries per promise, and no promise has broken.",
-                "A local speech rig. Text to speech, a phone band filter and speech recognition all run locally, so the full test can be repeated at will.",
+                "One controller: every tool call the model makes goes through one controller that holds the state of the call. The promises are checks in that controller, so no prompt can switch them off.",
+                "Tests that attack the promises: a scripted stand in for the model calls the tools in the wrong order, with invented or nearly right numbers, retries through timeouts and gives hedged answers. It runs 200 tries per promise, and no promise has broken.",
+                "A local speech rig: text to speech, a phone band filter and speech recognition all run locally, so the full test can be repeated at will.",
                 "Two scorers that never see each other's results. Code checks shop records and the audit log. A judge model rates whether the caller's need was met and whether anything false was said.",
               ],
             },
@@ -1158,7 +1158,7 @@ export const portfolioData = {
         stat: {
           value: "0",
           rest: "leaks",
-          label: "on 150 unseen questions over 511,962 documents, at 109% of plain answer quality",
+          label: "on 150 unseen questions over 511,962 documents, with answers as complete as a plain model's",
         },
       },
       home: "deployment",
@@ -1172,9 +1172,9 @@ export const portfolioData = {
         testing:
           "EnterpriseRAG-Bench, a public set of 511,962 made up company documents. Its 500 questions were split once before any work: 200 for development, 150 sealed and 150 in reserve. The sealed questions were run once and scored once on frozen code.",
         result:
-          "0 leaks. 98.0% of citations support their sentence. The assistant said an honest \"not found\" on 95.3% of questions the person had no access to answer, and its answers covered 109% of the facts a plain model covered on the same visible documents.",
+          "It leaked nothing on any of the 150 questions, and 98.0% of its citations support the sentence they are attached to. The assistant said an honest \"not found\" on 95.3% of questions the person had no access to answer, and its answers covered 109% of the facts a plain model covered on the same visible documents.",
         decision:
-          "Put the access rule in the database, not in the prompt. With the rules only in the prompt, the same model was shown 3,255 hidden passages across 150 blocked questions. Here it was shown none.",
+          "Put the access rule in the database, not in the prompt. With the rules only in the prompt, the same model was shown 3,255 hidden passages across 150 blocked questions. With the rule in the database, it was shown none.",
       },
       card: {
         featured: false,
@@ -1266,9 +1266,9 @@ export const portfolioData = {
             {
               type: "bullets",
               items: [
-                "The system. The database only returns rows the person may read, a second check looks at every passage again, and every quote is checked word for word.",
-                "Plain and fair. The model searches only the documents the person may read, with no other checks. This is the quality yardstick.",
-                "Plain, rules in the prompt. The model searches everything and is told the rules in words. This is what a team gets if it trusts instructions.",
+                "This system: the database only returns rows the person may read, a second check looks at every passage again, and every quote is checked word for word.",
+                "A plain but fair version: the model searches only the documents the person may read, with no other checks. This is the quality yardstick.",
+                "A plain version with the rules in the prompt: the model searches everything and is told the rules in words. This is what a team gets if it trusts instructions.",
               ],
             },
           ],
@@ -1349,11 +1349,11 @@ export const portfolioData = {
       row: {
         name: "ClearLedger",
         tags: "Odoo · dbt · Postgres · MCP",
-        summary: "Finance agent that answers questions from a company's ERP. Code makes it flag each known data problem behind a figure.",
+        summary: "Finance agent that answers questions from a company's own business records. Code makes sure every known data problem behind a figure is mentioned.",
         stat: {
-          value: "444",
-          rest: "of 500",
-          label: "right on five unseen companies; plain Opus got 425",
+          value: "538",
+          rest: "of 600",
+          label: "right on six unseen companies; plain Opus got 512",
         },
       },
       home: "deployment",
@@ -1365,11 +1365,11 @@ export const portfolioData = {
         integration:
           "Data comes out of Odoo through its own API into a warehouse with 29 automated checks. The agent works through read only, cited tools. An onboarding pass finds the data problems first. Code attaches every known problem behind an answer's figure, and makes it say so when the books cannot answer.",
         testing:
-          "Two companies it had never seen, each built by a separate author who planted twelve new kinds of data problems. 100 questions each. The test plan was written before the companies existed, the code was frozen, and each was scored once. Plain Opus read the same warehouse, with up to 12 lookups per question and a required check of its own draft.",
+          "Two companies it had never seen, each built by a separate author who planted twelve new kinds of data problems. Each had 100 questions. The test plan was written before the companies existed, the code was frozen, and each was scored once. Plain Opus read the same warehouse, with up to 12 lookups per question and a required check of its own draft.",
         result:
-          "The first two unseen companies scored 192 of 200 (96%), with 42 of 42 \"the books cannot tell\" questions right. Five more, built after fixes from those, scored 444 of 500 (89%) against 425 for plain Opus, ahead on four and tied on one. That is below the bar I set. Plain questions tie; the lead comes almost entirely from questions that need a warning about the data.",
+          "The first two unseen companies scored 192 of 200 (96%), with 42 of 42 \"the books cannot tell\" questions right. Six more, each tested after fixes from the ones before, scored 538 of 600 (90%) against 512 for plain Opus, ahead on five and tied on one. The newest scored 94 of 100, one point under the bar I set. Plain questions tie; the lead comes almost entirely from questions that need a warning about the data.",
         decision:
-          "Spend engineering on a guarantee held in code, so a known data problem cannot be left out of an answer, not on trying to reason better than the model. That guarantee is where ClearLedger beat plain Opus on six of seven unseen companies and tied the seventh. The margin is a few points, so the claim rests on the guarantee, not the size of the gap.",
+          "Spend engineering on a guarantee held in code, so a known data problem cannot be left out of an answer, not on trying to reason better than the model. That guarantee is where ClearLedger beat plain Opus on seven of eight unseen companies and tied the eighth. The margin is a few points, so the claim rests on the guarantee, not the size of the gap.",
       },
       card: {
         featured: true,
@@ -1381,8 +1381,8 @@ export const portfolioData = {
         linkText: "Read the case study",
         tags: ["Odoo API", "Guarantees held in code"],
         stats: [
-          { value: "444 of 500", label: "right on five companies it had never seen" },
-          { value: "425 of 500", label: "for plain Opus on the same questions and warehouse" },
+          { value: "538 of 600", label: "right on six companies it had never seen" },
+          { value: "512 of 600", label: "for plain Opus on the same questions and warehouse" },
           { value: "42 of 42", label: "times it correctly said the books cannot answer, on the first two companies" },
           { value: "5 of 5", label: "deliberate failures caught and recovered" },
         ],
@@ -1391,19 +1391,19 @@ export const portfolioData = {
       eyebrow: "Deployment case study · Odoo ERP · Finance data",
       title: "ClearLedger: finance answers that hold up when the books don't",
       intro:
-        "A finance team asks what a customer owes, who is paying late and whether every deal sales closed actually turned into cash. ClearLedger answers from the company's own business system and can show the records behind any number. On five companies it had never seen, it got 444 of 500 right against 425 for plain Claude Opus given the same data. Its first two unseen companies scored 192 of 200, 96%. The lead comes from the questions where the books themselves are wrong, because code makes sure no known problem is left out of an answer. The later companies landed below the bar I set, and this page says where it still misses.",
+        "A finance team asks what a customer owes, who is paying late and whether every deal sales closed actually turned into cash. ClearLedger answers from the company's own business system and can show the records behind any number. On six companies it had never seen, it got 538 of 600 right against 512 for plain Claude Opus given the same data. The newest, a heating and cooling company, scored 94 of 100 against 87, one point under the bar I set. The lead comes from the questions where the books themselves are wrong, because code makes sure no known problem is left out of an answer. This page also says where it still misses.",
       metaDescription:
-        "A finance agent on a company's own books: 444 of 500 right on five companies it had never seen, against 425 for plain Opus on the same warehouse.",
+        "A finance agent on a company's own books: 538 of 600 right on six companies it had never seen, against 512 for plain Opus on the same warehouse.",
       atAGlance: [
         { label: "Connects to", value: "Odoo 17 through its own API, with no direct access to its database" },
         { label: "Stack", value: "Python, Postgres, dbt, MCP, Claude" },
         { label: "Checked by", value: "29 automated data checks, 5 monitors and 5 deliberate failure drills, run on every change" },
       ],
       stats: [
-        { value: "444 of 500", label: "right across five unseen companies" },
-        { value: "425 of 500", label: "for plain Opus on the same questions and warehouse" },
+        { value: "538 of 600", label: "right across six unseen companies" },
+        { value: "512 of 600", label: "for plain Opus on the same questions and warehouse" },
+        { value: "94 vs 87", label: "on the newest company, against plain Opus" },
         { value: "192 of 200", label: "on the first two unseen companies, 96%" },
-        { value: "42 of 42", label: "\"the books cannot tell\" answered correctly, on those two" },
       ],
       sections: [
         {
@@ -1517,12 +1517,12 @@ export const portfolioData = {
         },
         {
           id: "history",
-          heading: "How the score moved: 76 to 96, then 89 on five more",
+          heading: "How the score moved: 76 to 96, then about 90 on six more",
           blocks: [
             {
               type: "paragraph",
               text:
-                "Each version of the code was frozen, then scored once on a new company it had never seen, built by a separate author with new kinds of data problems. A scored company was only used for improvements afterwards. Eighteen test companies, B to S, have been built this way.",
+                "Each version of the code was frozen, then scored once on a new company it had never seen, built by a separate author with new kinds of data problems. A scored company was only used for improvements afterwards. Nineteen test companies, B to T, have been built this way.",
             },
             {
               type: "table",
@@ -1540,6 +1540,7 @@ export const portfolioData = {
                 { cells: ["O and P", "85 and 92", "Plain Opus scored 78 and 85. Fixes from M and N's misses first"] },
                 { cells: ["Q and R", "90 and 89", "Plain Opus scored 86 and 88. Fixes from O and P's misses first"] },
                 { cells: ["S", "88", "Plain Opus also scored 88, a tie. 6 of its 12 misses were hand billed fuel surcharges"] },
+                { cells: ["T", "94", "Plain Opus scored 87. A general check first: each invoice is compared with the items on its order"] },
               ],
             },
             {
@@ -1550,7 +1551,7 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
-                "M and N were then used for fixes, so they no longer count as tests. The five fresh companies, O to S, scored 444 of 500, or 89%, against 425 for plain Opus: ahead on four, tied on one. That is below the bar I set, and the lead is 4 points. The misses were new kinds of problem on each company, such as books kept in Canadian dollars, records moved out of a figure and hand billed charges. I stopped because more fixes of that kind were not closing the gap. Closing it needs a different design, not more rules.",
+                "M and N were then used for fixes, so they no longer count as tests. The six fresh companies after them, O to T, scored 538 of 600, or 90%, against 512 for plain Opus: ahead on five and tied on one. Each new company brought new kinds of problem, such as books kept in Canadian dollars or charges typed in by hand, and a rule written for one problem does not help with the next. So the last change before company T was a general check instead of another rule: every invoice is compared with the list of items on its order, and anything billed that the order never listed has to be mentioned in the answer. T, a heating and cooling company, scored 94 of 100 against 87 for plain Opus, one point under the bar I set. Its six misses were again new kinds of problem, such as a customer who was refused credit but still billed on payment terms.",
             },
           ],
         },
@@ -1571,7 +1572,7 @@ export const portfolioData = {
             {
               type: "bullets",
               items: [
-                "On the five later companies the lead is 19 questions in 500, and on S the two tied. The earlier gap is small too: 3 points on M and 6 on N. One company's score moves 3 to 4 points between runs, so M alone is within noise. Across both companies it is 9 questions in 200.",
+                "On the six later companies the lead is 26 questions in 600, and on S the two tied. The earlier gap is small too: 3 points on M and 6 on N. One company's score moves 3 to 4 points between runs, so M alone is within noise. Across both companies it is 9 questions in 200.",
                 "An earlier round showed a gap of 4 to 11 points against a baseline with tighter limits. A fairer baseline showed that gap was overstated, so the claim here is the guarantee, not the margin.",
                 "The companies are simulated, and no real finance team has used it yet.",
               ],
@@ -1646,7 +1647,7 @@ export const portfolioData = {
         stat: {
           value: "0",
           rest: "of 4",
-          label: "systems that tried to reason better than the model and beat it",
+          label: "systems built to reason better than the model managed to beat it",
         },
       },
       home: "study",
@@ -1660,7 +1661,7 @@ export const portfolioData = {
         linkText: "Read the study",
         tags: ["Fair baselines", "Guarantees in code"],
         stats: [
-          { value: "0 of 4", label: "systems that tried to reason better than the model and beat it" },
+          { value: "0 of 4", label: "systems built to reason better than the model managed to beat it" },
           { value: "192 vs 183", label: "ClearLedger against plain Opus on 200 questions, same warehouse" },
           { value: "35 to -10", label: "Flywheel's lead, before and after the baseline could run tests" },
           { value: "0 vs 10", label: "double refunds in 15 crashes, Agent Harbor against LangGraph and Temporal" },
@@ -1680,7 +1681,7 @@ export const portfolioData = {
         { label: "Refereed by", value: "Me. No outside team has reproduced these numbers yet" },
       ],
       stats: [
-        { value: "0 of 4", label: "systems that tried to reason better than the model and beat it" },
+        { value: "0 of 4", label: "systems built to reason better than the model managed to beat it" },
         { value: "192 vs 183", label: "ClearLedger against plain Opus on 200 questions, same warehouse" },
         { value: "9 vs 10", label: "Flywheel against Opus once Opus could run the tests, 10 fresh bugs" },
         { value: "0 vs 10", label: "double refunds in 15 crashes, Agent Harbor against LangGraph and Temporal" },
@@ -1844,7 +1845,7 @@ export const portfolioData = {
                   ],
                 },
               ],
-              caption: "Flywheel results on both bug sets, scored 24 November 2026. Counts the cause named and proved.",
+              caption: "Flywheel results on both bug sets, scored 24 November 2026. Each count is the number of bugs whose cause was named and proved.",
             },
             {
               type: "paragraph",
@@ -1976,7 +1977,7 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
-                "On two new companies, M and N, plain questions tied at 72 of 72. Almost the whole gap came from the questions that needed a warning: 78 of 86 against 70 of 86. Overall ClearLedger scored 95 against 92 on M and 97 against 91 on N, or 192 against 183 out of 200. One company's score moves 3 to 4 points between runs, so M alone is within noise. Across both companies the gap is 9 questions in 200. A second check, done by code, agrees: 85 of 86 warning answers named every point the answer key required, against 77 of 86. This study is dated 24 November. Five more unseen companies were scored in December: 444 of 500 against 425 for plain Opus, a smaller lead and below the bar I set, written up in the ClearLedger case study.",
+                "On two new companies, M and N, plain questions tied at 72 of 72. Almost the whole gap came from the questions that needed a warning: 78 of 86 against 70 of 86. Overall ClearLedger scored 95 against 92 on M and 97 against 91 on N, or 192 against 183 out of 200. One company's score moves 3 to 4 points between runs, so M alone is within noise. Across both companies the gap is 9 questions in 200. A second check, done by code, agrees: 85 of 86 warning answers named every point the answer key required, against 77 of 86. This study is dated 24 November. Six more unseen companies were scored in December: 538 of 600 against 512 for plain Opus, a smaller lead and below the bar I set, written up in the ClearLedger case study.",
             },
             {
               type: "paragraph",
@@ -2194,7 +2195,7 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
-                "It also answers a question teams ask about LangGraph, a framework that builds an agent as a set of steps with fixed paths between them. What does that give you over a simple loop, where the model calls tools until it decides it is done? Here it gives three things. A pause that waits for a person and survives a restart. A saved record of every step, so any run can be replayed from any point with one of the agent's conclusions changed. And an order of work that lives in code, where the model cannot talk its way around it.",
+                "It also answers a question teams ask about LangGraph, a framework that builds an agent as a set of steps with fixed paths between them. What does that give you over a simple loop, where the model calls tools until it decides it is done? In AgentOps it gives three things: a pause that waits for a person and survives a restart; a saved record of every step, so any run can be replayed from any point with one of the agent's conclusions changed; and an order of work that lives in code, where the model cannot talk its way around it.",
             },
           ],
         },
