@@ -1476,9 +1476,9 @@ export const portfolioData = {
       narration: {
         clip: "clearledger",
         sentences: [
-          "Ask a finance question like what did we earn last quarter, and the honest answer often depends on imperfect records.",
+          "Ask a finance question like what did we earn last quarter, and the honest answer often depends on messy records.",
           "A duplicate invoice, a missing entry, a late payment.",
-          "A plain AI model tends to give a clean number and stay quiet about the problems behind it.",
+          "A plain AI model tends to give a clean number and stay quiet about the mess.",
           "ClearLedger is a finance agent that answers from a company's own business records, and code makes sure every known data problem behind a figure is mentioned.",
           "So you get the number, and you get the warning that goes with it.",
           "I tested it on six companies it had never seen.",

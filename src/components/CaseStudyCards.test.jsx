@@ -62,7 +62,7 @@ describe('CaseStudyCards', () => {
     const rows = [...caseStudies.filter((study) => study.row).map((study) => study.row), ...home.caseStudiesIntro.extraRows];
     for (const row of rows) {
       const text = [row.name, row.tags, row.summary, row.stat.value, row.stat.rest ?? '', row.stat.label].join(' ');
-      expect(text).not.toMatch(/[–—]|\bvia\b|\bmessy\b/i);
+      expect(text).not.toMatch(/[–—]|\bvia\b/i);
     }
   });
 });

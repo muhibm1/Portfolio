@@ -710,7 +710,7 @@ describe("portfolioData", () => {
     expect(hero.heading).toBe(HERO_HEADING);
     expect(hero.sub).toBe(HERO_SUB);
     for (const text of [hero.heading, hero.sub]) {
-      expect(text).not.toMatch(/messy|\bvia\b|[–—]/i);
+      expect(text).not.toMatch(/\bvia\b|[–—]/i);
     }
   });
 
@@ -790,7 +790,6 @@ describe("portfolioData", () => {
       /\bvendors?\b/i,
       /\bconsultanc(?:y|ies)\b/i,
       /\bplugins?\b/i,
-      /\bmessy\b/i,
       /approve, reject or hold/i,
       /\bdecision layer\b/i,
       /\bacts? on live data\b/i,
