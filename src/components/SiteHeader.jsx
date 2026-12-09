@@ -12,7 +12,7 @@ const LINKS = [
 
 /**
  * The header on every page: name and title on the left (a link to About), the three links in the
- * centre. It is clear over the blue band at the top of each page and turns solid once the page
+ * centre and a GitHub link on the right. It is clear over the blue band at the top of each page and turns solid once the page
  * scrolls. Its height is published as --headh so that band can sit underneath it.
  */
 export default function SiteHeader() {
@@ -58,6 +58,10 @@ export default function SiteHeader() {
             ),
           )}
         </nav>
+
+        <a href={personal.github} className="st-gh" target="_blank" rel="noopener noreferrer">
+          GitHub
+        </a>
       </div>
     </header>
   );

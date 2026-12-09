@@ -8,7 +8,7 @@ import SiteLayout from './SiteLayout';
 
 // G8. SiteHeader renders inside SiteLayout, so these tests mount SiteLayout with a stub outlet.
 // The header is the owner's 2026-12-03 redesign: name and title on the left, three links in the
-// centre, and no GitHub link or theme switch (GitHub lives in the contact footer).
+// centre, a GitHub link on the right (owner, 2026-12-09), and no theme switch.
 describe('SiteHeader', () => {
   afterEach(() => {
     document.documentElement.style.removeProperty('--headh');
@@ -35,14 +35,17 @@ describe('SiteHeader', () => {
     expect(portfolioData.personal.headerEyebrow).toBe('Data Engineer | AI Solutions Deployment');
   });
 
-  it('carries no GitHub link, no email link and no theme switch', () => {
+  it('carries a GitHub link labelled GitHub on the right, no email link and no theme switch', () => {
     renderSiteLayoutAt('/');
 
     const banner = screen.getByRole('banner');
-    expect(banner.querySelectorAll('a[href*="github.com"]')).toHaveLength(0);
+    const github = within(banner).getByRole('link', { name: 'GitHub' });
+    expect(github).toHaveAttribute('href', portfolioData.personal.github);
+    expect(github).toHaveTextContent(/^GitHub$/);
+    expect(banner.querySelectorAll('a[href*="github.com"]')).toHaveLength(1);
     expect(banner.querySelectorAll('a[href^="mailto:"]')).toHaveLength(0);
     expect(within(banner).queryByRole('button')).toBeNull();
-    expect(within(banner).getAllByRole('link')).toHaveLength(4);
+    expect(within(banner).getAllByRole('link')).toHaveLength(5);
   });
 
   it('is clear at the top of the page and turns solid once the page scrolls', () => {
