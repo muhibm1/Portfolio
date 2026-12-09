@@ -1516,7 +1516,7 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
-                "The scores above did not come first time. Each version of the code was frozen, then scored once on a new company it had never seen, built by a separate author with new kinds of data problems. A company, once scored, was only used for improvements after that, never scored again as a test. Eighteen test companies, B to S, have been built this way.",
+                "Each version of the code was frozen, then scored once on a new company it had never seen, built by a separate author with new kinds of data problems. A scored company was only used for improvements afterwards. Eighteen test companies, B to S, have been built this way.",
             },
             {
               type: "table",
@@ -1526,33 +1526,25 @@ export const portfolioData = {
                 { label: "What changed before it" },
               ],
               rows: [
-                { cells: ["E", "76", "Starting point: a table of known data problems, and a review step that adds warnings from it"] },
-                { cells: ["F", "74", "More problem checks, written from what E got wrong"] },
-                { cells: ["G", "73", "More checks again; plain questions stayed nearly all right, warnings under half"] },
+                { cells: ["E to G", "76, 74, 73", "A table of known data problems and a review step that adds warnings from it; more checks each time"] },
                 { cells: ["H", "85", "An onboarding pass: the model reads each new company's books once and records its problems before any question"] },
-                { cells: ["I", "73", "Fixes from H's misses, and the review step moved to the larger Opus model"] },
                 { cells: ["J", "93", "The review step checks the books itself, with up to four read only queries, before an answer goes out"] },
-                { cells: ["K and L", "89 and 86", "J's design on two more companies; between them, every problem found is checked against the records before it is kept"] },
-                { cells: ["M and N", "95 and 97", "Code finds the records behind each figure, attaches every known problem in them, and adds any warning the review left out; the first read also sees each record's change history"], emphasis: true },
-                { cells: ["O and P", "85 and 92", "Plain Opus scored 78 and 85. Fixes from M and N's misses first, such as a payment matched to an invoice after the fact"] },
-                { cells: ["Q and R", "90 and 89", "Plain Opus scored 86 and 88. Fixes from O and P's misses first, such as a reviewer's correction kept as a caveat instead of the answer"] },
-                { cells: ["S", "88", "Plain Opus also scored 88, a tie. A rule for records a figure leaves out, such as cancelled ones; 6 of its 12 misses were hand billed fuel surcharges"] },
+                { cells: ["K and L", "89 and 86", "J's design on two more companies; every problem found is checked against the records before it is kept"] },
+                { cells: ["M and N", "95 and 97", "Code finds the records behind each figure, attaches every known problem in them, and adds any warning the review left out"], emphasis: true },
+                { cells: ["O and P", "85 and 92", "Plain Opus scored 78 and 85. Fixes from M and N's misses first"] },
+                { cells: ["Q and R", "90 and 89", "Plain Opus scored 86 and 88. Fixes from O and P's misses first"] },
+                { cells: ["S", "88", "Plain Opus also scored 88, a tie. 6 of its 12 misses were hand billed fuel surcharges"] },
               ],
             },
             {
               type: "paragraph",
               text:
-                "Three companies in a row scored 73 to 76. Plain questions were nearly always right, but answers that needed a warning about the data got one less than half the time, because every new company had problems the checks had never seen. Writing more checks could not keep up. What worked was to stop predicting the problems and have the system find them: first by reading each company's books before answering, then by checking each answer against the data itself. J was later graded again with a stricter grader, which reads whole answers and takes a majority of three votes, and came to 92, the figure used above. K and L were scored with that stricter grader.",
+                "Three companies in a row scored 73 to 76. Plain questions were nearly always right, but answers that needed a warning got one less than half the time, because every new company had problems the checks had never seen. Writing more checks could not keep up. What worked was to have the system find the problems itself: first by reading each company's books, then by checking each answer against the data. Plain Opus beat my early comparison less than it seemed: given a fairer setup, it rose from 82 to 93 on L, so for M and N that step moved from the model to code and plain Opus got the fairer setup.",
             },
             {
               type: "paragraph",
               text:
-                "Across J, K and L it got 267 of 300. Plain Opus, with 10 queries and a cap on answer length, scored 78 on K and 82 on L. That gap of 4 to 11 points overstated what the design adds. Rerun on L, after L had been scored, with a fairer setup and a warehouse that now also kept each record's change history, plain Opus rose from 82 to 93. Most misses on K and L had one thing in common: the first read had already found the problem, and the review step left it out of the answer. So for M and N that step moved from the model to code, and plain Opus got the fairer setup.",
-            },
-            {
-              type: "paragraph",
-              text:
-                "M and N were then used to find more fixes, so they no longer count as tests. Five fresh companies, O to S, were each scored once on frozen code: 444 of 500, or 89%, against 425 for plain Opus. It was ahead on four companies and tied on one. That is below the bar I set for it, and the lead over plain Opus is 4 points. The misses came from new kinds of problem on each company: books kept in Canadian dollars, records moved out of a figure, hand billed charges. I stopped there because more fixes of that kind were not closing the gap. Closing it needs a different design, not more rules.",
+                "M and N were then used for fixes, so they no longer count as tests. The five fresh companies, O to S, scored 444 of 500, or 89%, against 425 for plain Opus: ahead on four, tied on one. That is below the bar I set, and the lead is 4 points. The misses were new kinds of problem on each company, such as books kept in Canadian dollars, records moved out of a figure and hand billed charges. I stopped because more fixes of that kind were not closing the gap. Closing it needs a different design, not more rules.",
             },
           ],
         },
