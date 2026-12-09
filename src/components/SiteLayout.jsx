@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Outlet, useLocation, useNavigationType } from 'react-router';
+import { Outlet, useLocation } from 'react-router';
 import { pageMetaFor } from '../pageMeta';
 import SiteHeader from './SiteHeader';
 
@@ -29,11 +29,10 @@ function usePageTitle() {
   }, [pathname]);
 }
 
-// A link that leads to a new page starts that page at the top. Back and forward keep the
-// browser's own place, and a link with a hash is left to the page that owns the hash.
+// Arriving at a different page, by a link or by the back and forward buttons, starts it at the
+// top (owner, 2026-12-09). A link with a hash is left to the page that owns the hash.
 function useScrollToTopOnNewPage() {
   const { pathname, hash } = useLocation();
-  const navigationType = useNavigationType();
   const shownPathname = useRef(pathname);
 
   useEffect(() => {
@@ -41,7 +40,10 @@ function useScrollToTopOnNewPage() {
     if (shownPathname.current === pathname) return;
     shownPathname.current = pathname;
 
-    if (navigationType === 'POP' || hash) return;
+    if (hash) return;
     window.scrollTo(0, 0);
-  }, [pathname, hash, navigationType]);
+    // The browser may restore its saved place just after a back or forward step; top wins.
+    const frame = requestAnimationFrame(() => window.scrollTo(0, 0));
+    return () => cancelAnimationFrame(frame);
+  }, [pathname, hash]);
 }
