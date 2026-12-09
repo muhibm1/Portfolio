@@ -220,3 +220,36 @@ a:hover > .st-arrow, a:hover .st-go { transform: translateX(3px); }
 .sd-edge-label { font-size: 12px; fill: var(--ink-2); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
 .sd-zone { fill: none; stroke: var(--royal-accent); stroke-width: 1.2; stroke-dasharray: 2 4; }
 .sd-zone-label { font-size: 12px; font-weight: 600; fill: var(--royal); }
+
+/* The live call on the phone support agent's case study (src/components/LiveCallDemo.jsx). */
+/* On a phone the orders come first, so the caller has them before pressing Call. */
+.lc { display: grid; grid-template-columns: 1fr; grid-template-areas: "account" "call" "questions"; gap: 28px; }
+@media (min-width: 960px) { .lc { grid-template-columns: minmax(300px, 380px) 1fr; grid-template-areas: "call account" "call questions"; grid-template-rows: auto 1fr; column-gap: 40px; row-gap: 28px; align-items: start; } }
+.lc-account { grid-area: account; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.lc-questions-block { grid-area: questions; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.lc-call { grid-area: call; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 28px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-window); }
+@media (min-width: 960px) { .lc-call { position: sticky; top: 96px; } }
+.lc-orb { display: block; }
+.lc-state { margin: 0; font-size: 15px; font-weight: 600; color: var(--ink); }
+.lc-timer { font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+.lc-button { min-width: 200px; }
+.lc-button:disabled { opacity: .6; cursor: default; }
+.lc-notice { margin: 0; padding: 10px 14px; border-radius: var(--r-md); background: var(--surface-2); color: var(--ink); font-size: 14px; text-align: center; }
+.lc-fine { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); text-align: center; }
+.lc-log { list-style: none; margin: 4px 0 0; padding: 12px 14px; width: 100%; min-height: 120px; display: flex; flex-direction: column; gap: 8px; background: var(--surface-log); border: 1px solid var(--line-soft); border-radius: var(--r-md); font-size: 14px; line-height: 1.45; }
+.lc-log-empty { color: var(--muted); }
+.lc-line { display: grid; grid-template-columns: 52px 1fr; gap: 8px; color: var(--ink-2); }
+.lc-who { font-weight: 600; color: var(--ink); }
+.lc-line-code { color: var(--royal); }
+.lc-line-code .lc-who { color: var(--royal); }
+.lc-h3 { margin: 8px 0 0; font-size: 18px; font-weight: 600; color: var(--ink); }
+.lc-p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+.lc-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.lc-table th, .lc-table td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.lc-table th { font-weight: 600; color: var(--ink); }
+.lc-table td { color: var(--ink-2); }
+.lc-questions { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 14px; }
+.lc-questions li::marker { color: var(--muted); }
+.lc-ask { margin: 0; font-weight: 600; color: var(--ink); font-size: 16px; }
+.lc-expect { margin: 4px 0 0; color: var(--ink-2); font-size: 15px; line-height: 1.55; }
+.lc-expect-label { color: var(--muted); }

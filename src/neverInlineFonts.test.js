@@ -20,12 +20,20 @@ const FONT_PATHS = [
 const NON_FONT_PATHS = [
   '/a/logo.png',
   '/a/icon.svg',
-  '/a/index.js',
   '/a/LICENSE',
   '/a/woff2/logo.png',
 ];
 
+// Scripts imported as URLs, such as the live call's audio worklets, must be files too.
+const SCRIPT_PATHS = ['/a/index.js', '/a/rawAudioProcessor.js', '/a/LIB.MJS'];
+
 describe('neverInlineFonts', () => {
+  it('returns false for scripts, which script-src blocks as data: URLs', () => {
+    for (const filePath of SCRIPT_PATHS) {
+      expect(neverInlineFonts(filePath), filePath).toBe(false);
+    }
+  });
+
   it('returns false for every font extension in either letter case', () => {
     for (const filePath of FONT_PATHS) {
       expect(neverInlineFonts(filePath), filePath).toBe(false);

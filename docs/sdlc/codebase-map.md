@@ -254,6 +254,11 @@ Four, all outbound, all optional to the visitor except the first.
 3. **`mailto:` links** in `ContactFooter.jsx`, `ResumeModal.jsx` and `CaseStudyModal.jsx`.
    Handled entirely by the visitor's own mail client. **Confirmed**.
 4. **GitHub Pages**, the host, once deployment exists. **Believed**, not yet configured.
+5. **ElevenLabs** (`wss://api.elevenlabs.io`), added 2026-12-09 for the live call on the phone
+   support agent study (`src/components/LiveCallDemo.jsx`, `src/components/liveCallSession.js`).
+   Nothing loads or connects until the visitor presses Call; then the visitor's microphone audio
+   goes to ElevenLabs for the length of the call. The page says so beside the button. The agent
+   accepts calls only from this site's address and caps their length and number per day.
 
 There is no inbound boundary at all: no HTTP handler, no queue, no webhook, no database
 connection.

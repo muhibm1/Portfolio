@@ -24,6 +24,8 @@ const KNOWN_BLOCK_TYPES = new Set([
   "replay",
   // Added 2026-10-25 for the Orion architecture diagram, drawn in the site's own boxes (owner).
   "architecture",
+  // Added 2026-12-09 for the live call on the phone support agent study (owner asked for it).
+  "live-call",
   "paragraph",
   "bullets",
   "flow",
