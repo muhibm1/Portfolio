@@ -192,15 +192,13 @@ describe('CaseStudyPage', () => {
   describe('the atelier case study only (TG-08, D8, D10)', () => {
     const atelier = caseStudies.find((study) => study.id === 'atelier');
 
-    it('says Ongoing project in the header where a code link would sit, with no link to GitHub or anywhere private', () => {
-      const { container } = renderCaseStudyAt('/work/atelier');
+    it('links its code on GitHub in the header, like the other public case studies (owner brief 2026-12-08)', () => {
+      renderCaseStudyAt('/work/atelier');
 
-      expect(atelier.status).toBe('Ongoing project');
-      expect(atelier.codeLink).toBeUndefined();
-      expect(screen.getByText('Ongoing project').closest('header')).not.toBeNull();
-      // The contact footer carries the one link to the GitHub profile; the study itself has none.
-      expect(container.querySelector('main').querySelectorAll('a[href*="github.com"]')).toHaveLength(0);
-      expect(screen.queryByRole('link', { name: /code:|view the code/i })).toBeNull();
+      expect(atelier.codeLink.href).toBe('https://github.com/muhibm1/atelier');
+      const link = screen.getAllByRole('link').find((a) => a.getAttribute('href') === atelier.codeLink.href);
+      expect(link).toHaveTextContent('View the code on GitHub');
+      expect(link.closest('header')).not.toBeNull();
     });
 
     // Every walkthrough is off the site for now (owner, 2026-11-24); the block stays in the data, hidden.
