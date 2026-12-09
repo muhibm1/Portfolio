@@ -689,9 +689,9 @@ describe('forbidden-copy file scan', () => {
   // E25
   it('names file, line and both terms when the vendor string returns (R12)', () => {
     const realCopy = fs.readFileSync(path.join(REPOSITORY_ROOT, 'src', 'data', 'portfolioData.js'), 'utf8');
-    const original = 'Case study · Apple Maps · Systems integration';
+    const original = 'Case study · Apple Maps · Data Health team';
     expect(realCopy).toContain(original);
-    const withVendor = realCopy.replace(original, 'Case study · Apple (via TCS) · Systems integration');
+    const withVendor = realCopy.replace(original, 'Case study · Apple (via TCS) · Data Health team');
     const lineNumber = withVendor.split('\n').findIndex((line) => line.includes('Apple (via TCS)')) + 1;
     const fixturePath = writeNestedFixture('src/data/portfolioData.js', withVendor);
 

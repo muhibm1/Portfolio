@@ -30,4 +30,9 @@ export const REDIRECTS = [
   { from: '/work/neural-newsletters-llm', to: '/work' },
   { from: '/work/flywheel', to: '/work/building-around-a-model' },
   { from: '/work/fathom', to: '/work/building-around-a-model' },
+  { from: '/work/erp-data-platform', to: '/work/clearledger' },
+  { from: '/work/analyst-agent', to: '/work/clearledger' },
+  { from: '/work/collections-agent', to: '/work/clearledger' },
+  { from: '/work/apple-integration', to: '/work/apple-decision-support-agent' },
+  { from: '/work/apple-data-health', to: '/work/apple-decision-support-agent' },
 ];

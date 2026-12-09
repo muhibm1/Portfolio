@@ -73,18 +73,9 @@ const pinnedCaseStudyStats = {
   agentops: ["24 of 24", "3 of 24", "23 of 24", "14 of 15"],
   esper: ["79%", "0%", "11 of 11"],
   "apple-decision-support-agent": ["30 to 350+", "2 weeks", "Zero", "~94%"],
-  // Added 2026-10-21 from the owner's redesign brief.
-  "apple-integration": ["~50%", "3 systems", "On demand"],
-  "apple-data-health": ["Hundreds of thousands", "~40% fewer", "Tens of thousands"],
   // Added 2026-10-19 (TG-07); since the split on 2026-10-25 the agent stack's four figures, and
   // Fathom's four headline results (owner's split brief).
   orion: ["16", "4,599", "0.889", "158"],
-  // Added 2026-10-27 from the erp-data-platform repository's results.
-  "erp-data-platform": ["18 checks", "5 of 5", "46 of 47", "73 of 73"],
-  // Added 2026-10-27 from erp-data-platform's analyst/eval/RESULTS.md.
-  "analyst-agent": ["102 of 103", "73 to 77", "18 of 18", "46 of 47"],
-  // Added 2026-11-05 from erp-data-platform's remit/README.md and remit/results/.
-  "collections-agent": ["5 to 1", "~18 fewer", "10 of 10", "24 of 24"],
   // Added 2026-10-20 (TG-08): the Atelier sources hold no measured result, so the study has no stat cards.
   atelier: [],
 };
@@ -130,10 +121,8 @@ const DECISION_CHANGED_PARAGRAPHS = [
   "At the manual rate, the old backlog alone would have taken far longer than two months to clear, with that volume arriving on top of it. The agent raised throughput just as the requests poured in, so the team cleared the backlog and kept up with the new work at the same time.",
   "The gain did not come from removing the decision, which a person still makes on every request. It came from removing the investigation in front of it. A reviewer now opens a finished assessment instead of assembling one.",
   "Reviewers agree with its recommendation about 94% of the time. The requests it flags for a closer look are the extreme ones, kinds of request it hasn't seen before, and requests from a team working outside its own scope. That last kind is flagged even when the edit is justified and low risk, because which team owns which part of the work matters as much as whether the edit is sound.",
-  "The decision this produces is carried out by a separate tool I built, covered in the systems integration case study.",
+  "The decision this produces is carried out by a separate tool I built, which links the ticketing, code and map data systems.",
 ];
-const INTEGRATION_CROSS_REFERENCE =
-  "The judgment behind these requests is covered in the decision support agent case study. This one is about what happens after the decision is made.";
 
 // Copied verbatim from the committed mockups in docs/design/redesign-2026-09/ (owner-approved
 // copy) and R155, amended where R154/R155 give an exact new string.
@@ -322,72 +311,6 @@ const pinnedCaseStudyNarratives = {
     "calloutText": "Find the review step everyone waits on, then separate the investigation from the judgment. Most review bottlenecks are not slow because the decision is hard, they are slow because the work required to make the decision has to be redone by hand every time. Automate that work, leave the judgment with the person accountable for it, and give them the evidence to disagree.",
     "contactHeading": "Have a queue like this? I reply within a day."
   },
-  "erp-data-platform": {
-    "eyebrow": "Case study · Open source · ERP data engineering",
-    "title": "An ERP's data, made trustworthy for finance and for AI",
-    "lead": "Companies run on an ERP, the system that holds their orders, invoices and books, usually with a CRM for customers and deals beside it. Before anyone builds AI on that data, someone has to get it out, make it trustworthy, and keep it that way. I built that data side end to end against a real Odoo 17 running a simulated year of business: extraction through Odoo's API, finance tables built with dbt (a standard tool that turns raw records into tested tables) where every number traces to the exact records behind it, a pipeline that runs on a schedule and watches itself, five failure drills, a question set for judging and training models, and read only tools that let an AI agent answer from the warehouse and cite its sources. Agents reach those tools through MCP, the open standard AI assistants use to connect to outside tools and data.",
-    "atAGlance": [
-      {
-        "label": "What it is",
-        "value": "An open source data platform for an ERP: extraction, dbt models, monitoring, failure drills, evaluation and training data, and MCP tools for AI agents"
-      },
-      {
-        "label": "Stack",
-        "value": "Odoo 17 Community, Python, Postgres 16, dbt, Fathom for lineage and change checks, MCP"
-      },
-      {
-        "label": "Where it stands",
-        "value": "Open source under the MIT licence; CI rebuilds and tests everything from nothing on every push"
-      }
-    ],
-    "calloutEyebrow": "What I'd bring to a client",
-    "calloutText": "The data side of an AI engagement, owned end to end: get the data out of the systems the client already runs, make every number traceable, prove the pipeline fails loudly before trusting it, build the evaluation data from the client's own records, and hand over a runbook someone else has already used.",
-    "contactHeading": "Building AI on your ERP or CRM data? Let's talk."
-  },
-  "analyst-agent": {
-    "eyebrow": "Case study · Open source · Question to SQL agent",
-    "title": "An analyst agent: ask a warehouse a question in plain English",
-    "lead": "Most first attempts at letting people ask a database questions in everyday words write one SQL query and show whatever comes back. That is fine until the query is slightly wrong, the money is in four currencies, or the answer would expose a handful of people. I built the next step up on the finance warehouse from my ERP data platform: an agent that finds the right tables and business terms, writes a query, has code check and run it read only, repairs it on error, reads the rows, and answers with the query it used. When the data cannot answer, it says so. Then I added a second dataset, a simulated search ads account with A/B tests and a privacy rule, by writing one configuration file.",
-    "atAGlance": [
-      {
-        "label": "What it is",
-        "value": "A question to SQL agent with retrieval, a repair loop, read only execution, privacy enforced in the tool, conversation memory, and an evaluation that isolates what each part adds"
-      },
-      {
-        "label": "Stack",
-        "value": "Python, LangGraph, LangChain, sqlglot, Postgres 16, BM25 and a local bge-small embedding model, Claude Sonnet and Haiku"
-      },
-      {
-        "label": "Where it stands",
-        "value": "Open source under the MIT licence, in the erp-data-platform repository, with 40 tests that need no model"
-      }
-    ],
-    "calloutEyebrow": "What I'd bring to a client",
-    "calloutText": "An analyst agent people can check: the business's own terms written down as data, every query checked in code and again by the database, privacy rules the agent cannot talk its way past, and an evaluation on the client's own questions that shows what each part is worth before anyone relies on it.",
-    "contactHeading": "Want your team to ask the warehouse in plain English? Let's talk."
-  },
-  "collections-agent": {
-    "eyebrow": "Case study · Open source · Collections agent",
-    "title": "Remit: a collections agent that writes into the ERP only after a person says yes",
-    "lead": "Most of my agents read, advise or check. This one takes action in a business system. Chasing late invoices is routine work every finance team does by hand: find who is late, decide how firm to be, write the reminder, log the call. I built Remit to do that work on the Odoo company from my ERP data platform, run the way a client engagement would be: a discovery memo and a written playbook first, then an agent that proposes and a person who approves. Every change it makes in Odoo happens exactly once, leaves a record, and is one of the three kinds the playbook allows.",
-    "atAGlance": [
-      {
-        "label": "What it is",
-        "value": "An agent that plans, drafts and queues collections reminders for approval, then writes the approved ones into Odoo once each, with an append only audit log"
-      },
-      {
-        "label": "Stack",
-        "value": "Python, Odoo 17 JSON-RPC, Postgres 16, dbt, Fathom for change checks, Claude Haiku for the wording"
-      },
-      {
-        "label": "Where it stands",
-        "value": "Open source under the MIT licence, in the erp-data-platform repository; CI runs it against a real Odoo on every push"
-      }
-    ],
-    "calloutEyebrow": "What I'd bring to a client",
-    "calloutText": "An agent that takes action in the systems the business already runs, introduced the way trust is actually earned: a playbook the team agrees on, code that owns every decision, a person who approves every write until the numbers say otherwise, writes that happen once and can be traced, and a runbook for the people who keep it running.",
-    "contactHeading": "Want an agent working inside your ERP? Let's talk."
-  },
   "esper": {
     "eyebrow": "Case study · Personal system · Research agent · LangGraph",
     "title": "Esper: a research agent that proves every sentence",
@@ -431,50 +354,6 @@ const pinnedCaseStudyNarratives = {
     "calloutEyebrow": "What I'd bring to a client",
     "calloutText": "The habit of closing the loop on agents: give them the context before they work, cite every passage so nothing is taken on trust, grade what they actually did, and turn what keeps going wrong into a lesson the next run starts from.",
     "contactHeading": "Running coding agents every day? Let's talk."
-  },
-  "apple-integration": {
-    "eyebrow": "Case study · Apple Maps · Systems integration · Feb 2025 to present",
-    "title": "Three systems, one tool, half the turnaround",
-    "lead": "Once someone decides a protected map feature can be edited, its permissions have to actually change, in three separate systems. That already worked, but it ran on long scripts run from a command line and extra tickets raised just to carry the change. I built one Python tool that does it on demand through each system's own official API, signed in properly, and records why each change was made. Turnaround dropped by about half.",
-    "atAGlance": [
-      {
-        "label": "Systems",
-        "value": "Ticketing, code repository, map data"
-      },
-      {
-        "label": "Stack",
-        "value": "Python, REST APIs, OAuth2"
-      },
-      {
-        "label": "Result",
-        "value": "A scripted process replaced by access on demand, with the reason recorded"
-      }
-    ],
-    "calloutEyebrow": "What I'd bring to a client",
-    "calloutText": "Integrations tend to break on sign in and permissions, not on the code in between. I've done that unglamorous part: getting separate systems to trust one tool, and keeping them trusting it when the sign in method changes underneath. The same instinct applies to the context around a system: the question someone will ask in six months is usually why is this like this, and that answer is cheapest to capture at the moment the change is made.",
-    "contactHeading": "Systems that don't talk to each other? Let's talk."
-  },
-  "apple-data-health": {
-    "eyebrow": "Case study · Apple Maps · Data reliability · Feb 2025 to present",
-    "title": "Keeping a 50+ region data pipeline shippable",
-    "lead": "Apple Maps is built from data covering more than 50 regions, and every release has to pass automated quality checks before it ships. Apple's Data Health team helps set those standards. My part is keeping bad data from blocking releases: fixing it once it's live, stopping it at the gate, and cleaning up fast when something slips through.",
-    "atAGlance": [
-      {
-        "label": "Partners",
-        "value": "DataOps and the data evaluation team"
-      },
-      {
-        "label": "Stack",
-        "value": "Python, SQL, machine learning remediation jobs, distributed data processing, a job orchestration server"
-      },
-      {
-        "label": "Incident tools",
-        "value": "SQL (database queries), QGIS (a mapping tool)"
-      }
-    ],
-    "calloutEyebrow": "What I'd bring to a client",
-    "calloutText": "Bad data shows up in three places: already live, at the gate, and in an incident. I've owned all three at a scale of 50+ regions, and I've seen what moving a check upstream buys you: about 40% fewer failures that block a release at the gate.",
-    "contactHeading": "Data you can't trust yet? Let's talk."
   },
   "atelier": {
     "eyebrow": "Case study · Personal system · Design studio",
@@ -566,13 +445,8 @@ describe("portfolioData", () => {
       "/work/building-around-a-model",
       "/work/agentops",
       "/work/apple-decision-support-agent",
-      "/work/erp-data-platform",
-      "/work/analyst-agent",
-      "/work/collections-agent",
       "/work/esper",
       "/work/orion",
-      "/work/apple-integration",
-      "/work/apple-data-health",
       "/work/atelier",
     ]);
     expect(portfolioData.caseStudies.filter((study) => study.card.featured).map((study) => study.id)).toEqual([
@@ -672,60 +546,6 @@ describe("portfolioData", () => {
     }
   });
 
-  it("carries the integration page's situation, built and changed paragraphs verbatim (R160)", () => {
-    const integration = findCaseStudy("apple-integration");
-    const builtParagraph = findSection(integration, "built").blocks.find(
-      (block) => block.type === "paragraph",
-    );
-
-    expect(findSection(integration, "situation").blocks[0].text).toBe(
-      "Locking a map feature protects it from edits; unlocking it lets a specific change go ahead. Doing either meant touching three systems that don't share a login: the ticketing system that holds the request, the code repository, and the map data system that holds the feature itself.",
-    );
-    expect(builtParagraph.text).toBe(
-      "The tool reads an approved request from the ticketing system, signs in to the other two systems with the right permissions, changes the lock on the feature, and writes a comment on it saying why. Nobody has to change the tools they already use, because it talks to each system through the official interface each one already offers, its REST API.",
-    );
-    expect(findSection(integration, "changed").blocks[0].text).toBe(
-      "A scripted process became permission changes on demand, turnaround on lock and unlock requests dropped by about 50%, and every change now leaves behind the reason it was made.",
-    );
-    expect(integration.stats[2]).toEqual({
-      value: "On demand",
-      label: "instead of scripts run by hand",
-    });
-  });
-
-  it("keeps every integration element the change request lists as unchanged (R160)", () => {
-    const integration = findCaseStudy("apple-integration");
-
-    expect(integration.title).toBe("Three systems, one tool, half the turnaround");
-    expect(integration.card.title).toBe("Three systems, one tool, half the turnaround");
-    expect(integration.card.linkText).toBe("Read the case study");
-    expect(integration.eyebrow).toBe(
-      "Case study · Apple Maps · Systems integration · Feb 2025 to present",
-    );
-    expect(integration.atAGlance.slice(0, 2)).toEqual([
-      { label: "Systems", value: "Ticketing, code repository, map data" },
-      { label: "Stack", value: "Python, REST APIs, OAuth2" },
-    ]);
-    expect(integration.stats.slice(0, 2)).toEqual([
-      { value: "~50%", label: "faster turnaround on lock and unlock requests" },
-      { value: "3 systems", label: "connected through each one's own official API, signed in with OAuth2" },
-    ]);
-    expect(findSection(integration, "built").blocks[0]).toEqual({
-      type: "link-diagram",
-      left: { title: "Ticketing system", note: "The request and its status" },
-      edge: "Secure sign in · API",
-      hub: { title: "The tool", note: "Python" },
-      right: [{ title: "Code repository" }, { title: "Map data system" }],
-    });
-    expect(findSection(integration, "hard").blocks[0].text).toBe(
-      "The code that changes a lock is short. Getting three separate systems to accept one tool was most of the work, because each one has to trust the tool with permissions it guards carefully.",
-    );
-    expect(integration.disclaimer).toBe(
-      "Details are limited to what I can share publicly. Internal system names are withheld.",
-    );
-    expect(integration.contactHeading).toBe("Systems that don't talk to each other? Let's talk.");
-  });
-
   it("carries the decision page's new situation opening and keeps its lead, card and principle 01 (R161)", () => {
     const decision = findCaseStudy("apple-decision-support-agent");
     const situationBlocks = findSection(decision, "situation").blocks;
@@ -745,37 +565,6 @@ describe("portfolioData", () => {
 
   // 2026-12-03: the experience bullets now follow the resume, which does not carry the incident,
   // so the count lives in the two places on the data health page.
-  it("keeps tens of thousands as the incident count in both places on the data health page (R162)", () => {
-    const dataHealth = findCaseStudy("apple-data-health");
-    const incidentText = findSection(dataHealth, "incident").blocks[0].text;
-
-    expect(dataHealth.stats[2]).toEqual({
-      value: "Tens of thousands",
-      label: "buildings triaged in one incident I led",
-    });
-    expect(incidentText).toContain("put tens of thousands of buildings into the map data");
-  });
-
-  it("never says cross-team, crossed team or fully manual on the integration page (R165)", () => {
-    const integrationText = collectStrings(findCaseStudy("apple-integration")).join(" ");
-
-    expect(integrationText).not.toMatch(/cross-team|crossed team|fully manual/i);
-  });
-
-  it("carries the Data Health incident paragraph verbatim and never says restricted geospatial (R169)", () => {
-    const incident = findSection(findCaseStudy("apple-data-health"), "incident");
-
-    expect(incident.heading).toBe("When it breaks at scale");
-    expect(incident.blocks).toEqual([{"type": "paragraph", "text": "In one incident, a machine learning automation put tens of thousands of buildings into the map data. Many didn't meet our internal specification for inclusion, and some had the wrong attributes, such as exaggerated height and scale."}, {"type": "paragraph", "text": "The first job in an incident is working out how far the damage reaches: how much was affected, and where. I did that with SQL, to count and group the affected buildings, and QGIS, a mapping tool, to look at them on the map and see patterns a query can't show. Then I drove a delete, correct or retain decision on each group."}, {"type": "paragraph", "text": "Deciding by group rather than building by building is what made tens of thousands manageable. Once each group was handed to the team that owns it, everything was fixed and cleaned up within two weeks."}]);
-    expect(collectStrings(portfolioData).join("\n")).not.toMatch(/restricted geospatial/i);
-  });
-
-  it("carries the integration homepage card summary verbatim (R170)", () => {
-    expect(findCaseStudy("apple-integration").card.summary).toBe(
-      "Locking and unlocking permissions on protected map features ran on long command line scripts. I replaced it with one tool that does it on demand and records why each change was made.",
-    );
-  });
-
   it("shows no 'My role' row in any case study's at-a-glance list (owner's word, 2026-12-04)", () => {
     const myRoleLabels = portfolioData.caseStudies.map(
       (study) => study.atAGlance.find((row) => row.label === "My role")?.value,
@@ -873,12 +662,12 @@ describe("portfolioData", () => {
     }
   });
 
-  it("carries the disclaimer only on Decision, Integration and Data Health (R135)", () => {
+  it("carries the disclaimer only on the Decision study (R135)", () => {
     const withDisclaimer = portfolioData.caseStudies
       .filter((study) => Boolean(study.disclaimer))
       .map((study) => study.id);
 
-    expect(withDisclaimer).toEqual(["apple-decision-support-agent", "apple-integration", "apple-data-health"]);
+    expect(withDisclaimer).toEqual(["apple-decision-support-agent"]);
   });
 
   it("contains no em dash or en dash anywhere in the module (plan rule 4)", () => {
@@ -964,13 +753,6 @@ describe("portfolioData", () => {
     expect(flow.steps.map((step) => step.gate === true)).toEqual([false, false, false, false, false, true]);
   });
 
-  it("carries the integration cross-reference as the situation's last paragraph (R6)", () => {
-    const blocks = findSection(findCaseStudy("apple-integration"), "situation").blocks;
-
-    expect(blocks).toHaveLength(3);
-    expect(blocks[2]).toEqual({ type: "paragraph", text: INTEGRATION_CROSS_REFERENCE });
-  });
-
   it("replaces every deciding description with the resume's or document's words (R8)", () => {
     const { home } = portfolioData;
 
@@ -980,7 +762,7 @@ describe("portfolioData", () => {
   });
 
   it("names the employer Apple Maps in every slot and never via TCS (R2)", () => {
-    const appleStudies = ["apple-decision-support-agent", "apple-integration", "apple-data-health"].map(findCaseStudy);
+    const appleStudies = ["apple-decision-support-agent"].map(findCaseStudy);
 
     expect(portfolioData.home.experience.roles[0].company).toBe("Apple Maps");
     for (const study of appleStudies) {
@@ -1016,7 +798,6 @@ describe("portfolioData", () => {
     for (const pattern of banned) {
       expect(allText).not.toMatch(pattern);
     }
-    expect(collectStrings(findCaseStudy("apple-integration")).join("\n")).not.toMatch(/cross[- ]teams?/i);
     // Owner, 2026-11-25: no hyphens in site copy, so "cross-team" became "from other teams".
     expect(findCaseStudy("apple-decision-support-agent").intro).toMatch(/data changes from other teams/i);
   });
