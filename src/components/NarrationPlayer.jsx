@@ -6,6 +6,9 @@ import { activeIndex, sentenceMarks } from './narrationTiming';
 // taps play, and nothing starts by itself.
 //
 // `narration` is { clip, sentences }. `variant` is "band" on the blue header and "page" in the body.
+// The clip that is playing now, so starting one pauses any other on the page.
+let playingNow = null;
+
 export default function NarrationPlayer({ narration, variant = 'page' }) {
   const audioRef = useRef(null);
   const [playing, setPlaying] = useState(false);
@@ -17,9 +20,8 @@ export default function NarrationPlayer({ narration, variant = 'page' }) {
   const active = activeIndex(marks, fraction);
 
   useEffect(() => {
-    const audio = audioRef.current;
     return () => {
-      if (audio) audio.pause();
+      if (audioRef.current) audioRef.current.pause();
     };
   }, []);
 
@@ -45,6 +47,8 @@ export default function NarrationPlayer({ narration, variant = 'page' }) {
     const audio = ensureAudio();
     setStarted(true);
     if (audio.paused) {
+      if (playingNow && playingNow !== audio) playingNow.pause();
+      playingNow = audio;
       audio.play().catch(() => setPlaying(false));
     } else {
       audio.pause();
