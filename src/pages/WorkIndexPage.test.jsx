@@ -71,7 +71,8 @@ function rowLinks() {
 
 function expectedPaths() {
   const lead = home.caseStudiesIntro.featured;
-  const rest = caseStudies.filter((study) => study.listed !== false && !lead.includes(study.id)).map((study) => study.id);
+  const others = caseStudies.filter((study) => study.listed !== false && !lead.includes(study.id));
+  const rest = [...others.filter((study) => study.home !== 'study'), ...others.filter((study) => study.home === 'study')].map((study) => study.id);
   const paths = [];
   for (const id of [...lead, ...rest]) {
     paths.push(`/work/${id}`);
