@@ -17,8 +17,6 @@ const REPOSITORIES = {
   agentAccessGateway: "https://github.com/muhibm1/agent-access-gateway",
   supportLineAgent: "https://github.com/muhibm1/support-line-agent",
   sourcelens: "https://github.com/muhibm1/sourcelens",
-  esper: "https://github.com/muhibm1/esper",
-  atelier: "https://github.com/muhibm1/atelier",
 };
 
 const GITHUB_PROFILE = "https://github.com/muhibm1";
@@ -2948,7 +2946,6 @@ export const portfolioData = {
         linkText: "Read the case study",
         tags: ["Every sentence cites a checked quote", "Scored against LangChain's open source research agent"],
       },
-      codeLink: { label: "Code: esper", href: REPOSITORIES.esper },
       eyebrow: "Case study · Personal system · Research agent · LangGraph",
       title: "Esper: a research agent that proves every sentence",
       intro:
@@ -3574,7 +3571,7 @@ export const portfolioData = {
         linkText: "Read the case study",
         tags: ["Genome cards (design breakdowns)", "Motion map (how things move)"],
       },
-      codeLink: { label: "Code: atelier", href: REPOSITORIES.atelier },
+      status: "Ongoing project",
       eyebrow: "Case study · Personal system · Design studio",
       title: "Atelier",
       intro:
