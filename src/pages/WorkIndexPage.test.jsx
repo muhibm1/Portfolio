@@ -24,7 +24,7 @@ describe('WorkIndexPage', () => {
     const hrefs = rowLinks().map((link) => link.getAttribute('href'));
     expect(hrefs).toEqual(expectedPaths());
     expect(hrefs.slice(0, 3)).toEqual(['/work/agentops', '/work/agent-access-gateway', '/work/casepilot']);
-    expect(hrefs.filter((href) => !href.includes('#'))).toHaveLength(13);
+    expect(hrefs.filter((href) => !href.includes('#'))).toHaveLength(8);
   });
 
   it('gives Agent Harbor a row after ClearLedger that opens the crash results in the study', () => {

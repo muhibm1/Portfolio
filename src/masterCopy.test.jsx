@@ -10,7 +10,6 @@ import { portfolioData } from './data/portfolioData';
 
 const BASE = '/Portfolio';
 const DECISION_PATH = '/work/apple-decision-support-agent';
-const INTEGRATION_PATH = '/work/apple-integration';
 
 const SHELL_HTML =
   '<!doctype html><html><head><title>shell title</title>\n' +
@@ -48,7 +47,6 @@ const BANNED_ON_EVERY_ROUTE = [
   /(?<!\d)0 rejected\b|\bzero rejected\b/i,
 ];
 
-const CROSS_TEAM = /cross[- ]teams?/i;
 // Active and modal forms ("the agent can approve", "the model will decide") and passive forms
 // ("is applied automatically", "are approved automatically") that give the agent the decision.
 const AGENT_AUTHORITY = new RegExp(
@@ -98,8 +96,8 @@ function gateStepCountInData(path) {
 }
 
 describe('master copy served on every route (2026-10-08)', () => {
-  it('serves all eighteen routes, the home page, the work list and sixteen case studies (owner brief 2026-11-24: the study, CasePilot and ClearLedger added; Flywheel and Fathom moved into the study; 2026-12-05: the access gateway, the phone agent and permission aware search added)', () => {
-    expect(sitePagePaths()).toHaveLength(18);
+  it('serves all thirteen routes, the home page, the work list and eleven case studies (owner brief 2026-11-24: the study, CasePilot and ClearLedger added; Flywheel and Fathom moved into the study; 2026-12-05: the access gateway, the phone agent and permission aware search added)', () => {
+    expect(sitePagePaths()).toHaveLength(13);
   });
 
   it('renders six decision steps with Reviewer decides as the only dark human gate (R5, item 5)', () => {
@@ -119,11 +117,9 @@ describe('master copy served on every route (2026-10-08)', () => {
   it('places each cross-reference sentence exactly once, on its own page (R7, item 6)', () => {
     for (const path of sitePagePaths()) {
       const html = pages[path];
-      const decisionCount = path === DECISION_PATH ? 1 : 0;
-      const integrationCount = path === INTEGRATION_PATH ? 1 : 0;
-
-      expect(occurrences(html, escapeHtml(DECISION_SENTENCE)), `${path} decision sentence`).toBe(decisionCount);
-      expect(occurrences(html, escapeHtml(INTEGRATION_SENTENCE)), `${path} integration sentence`).toBe(integrationCount);
+      // 2026-12-09: the integration page was removed, so neither cross-reference sentence is served.
+      expect(occurrences(html, escapeHtml(DECISION_SENTENCE)), `${path} decision sentence`).toBe(0);
+      expect(occurrences(html, escapeHtml(INTEGRATION_SENTENCE)), `${path} integration sentence`).toBe(0);
     }
   });
 
@@ -145,7 +141,6 @@ describe('master copy served on every route (2026-10-08)', () => {
       }
     }
 
-    expect(pages[INTEGRATION_PATH]).not.toMatch(CROSS_TEAM);
     // Owner, 2026-11-25: no hyphens in site copy, so the decision page says "from other teams".
     expect(pages[DECISION_PATH]).toMatch(/data changes from other teams/i);
   });

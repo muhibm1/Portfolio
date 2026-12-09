@@ -17,7 +17,7 @@ const appSourcePath = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
 const BAD_IDS = ['../x', 'a/b', 'A-B', 'a b', ''];
 
 describe('staticRoutePaths', () => {
-  it('returns / then /work then /work/<id> for each of the sixteen case studies in data order, the study and the deployments first and the unlisted page last (owner brief 2026-11-24)', () => {
+  it('returns / then /work then /work/<id> for each of the eleven case studies in data order, the study and the deployments first and the unlisted page last (owner brief 2026-11-24)', () => {
     expect(staticRoutePaths(portfolioData.caseStudies)).toEqual([
       '/',
       '/work',
@@ -29,13 +29,8 @@ describe('staticRoutePaths', () => {
       '/work/building-around-a-model',
       '/work/agentops',
       '/work/apple-decision-support-agent',
-      '/work/erp-data-platform',
-      '/work/analyst-agent',
-      '/work/collections-agent',
       '/work/esper',
       '/work/orion',
-      '/work/apple-integration',
-      '/work/apple-data-health',
       '/work/atelier',
     ]);
   });
@@ -48,6 +43,11 @@ describe('staticRoutePaths', () => {
       { from: '/work/neural-newsletters-llm', to: '/work' },
       { from: '/work/flywheel', to: '/work/building-around-a-model' },
       { from: '/work/fathom', to: '/work/building-around-a-model' },
+      { from: '/work/erp-data-platform', to: '/work/clearledger' },
+      { from: '/work/analyst-agent', to: '/work/clearledger' },
+      { from: '/work/collections-agent', to: '/work/clearledger' },
+      { from: '/work/apple-integration', to: '/work/apple-decision-support-agent' },
+      { from: '/work/apple-data-health', to: '/work/apple-decision-support-agent' },
     ]);
     const served = staticRoutePaths(portfolioData.caseStudies);
     for (const { from, to } of REDIRECTS) {

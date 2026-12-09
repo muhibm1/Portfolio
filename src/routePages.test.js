@@ -183,6 +183,31 @@ describe('siteRedirects and redirectPage (owner brief 2026-10-21)', () => {
         to: '/work/building-around-a-model',
         targetUrl: 'https://muhibm1.github.io/Portfolio/work/building-around-a-model/',
       },
+      {
+        from: '/work/erp-data-platform',
+        to: '/work/clearledger',
+        targetUrl: 'https://muhibm1.github.io/Portfolio/work/clearledger/',
+      },
+      {
+        from: '/work/analyst-agent',
+        to: '/work/clearledger',
+        targetUrl: 'https://muhibm1.github.io/Portfolio/work/clearledger/',
+      },
+      {
+        from: '/work/collections-agent',
+        to: '/work/clearledger',
+        targetUrl: 'https://muhibm1.github.io/Portfolio/work/clearledger/',
+      },
+      {
+        from: '/work/apple-integration',
+        to: '/work/apple-decision-support-agent',
+        targetUrl: 'https://muhibm1.github.io/Portfolio/work/apple-decision-support-agent/',
+      },
+      {
+        from: '/work/apple-data-health',
+        to: '/work/apple-decision-support-agent',
+        targetUrl: 'https://muhibm1.github.io/Portfolio/work/apple-decision-support-agent/',
+      },
     ]);
   });
 

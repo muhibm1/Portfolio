@@ -220,7 +220,7 @@ describe('CaseStudyPage', () => {
     });
   });
 
-  const disclaimerSlugs = ['apple-decision-support-agent', 'apple-integration', 'apple-data-health'];
+  const disclaimerSlugs = ['apple-decision-support-agent'];
 
   it.each(disclaimerSlugs)('shows a disclaimer on %s', (slug) => {
     const study = caseStudies.find((candidate) => candidate.id === slug);
