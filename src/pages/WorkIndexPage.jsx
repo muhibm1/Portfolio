@@ -9,7 +9,7 @@ const PAGE_HEADING = pageMetaFor('/work').title.split(' | ')[0];
 
 /**
  * The /work page: every listed case study as one wide row. The three studies the home page
- * leads with come first, in the same order, then the rest in data order. A study with
+ * leads with come first, in the same order, then the rest in data order, with the baseline study last. A study with
  * `listed: false` keeps its page but gets no row. An entry of `extraRows` has no page of its
  * own and is placed after the study its `after` names.
  */
@@ -36,7 +36,9 @@ export default function WorkIndexPage() {
 function workRows(caseStudies, intro) {
   const listed = caseStudies.filter((study) => study.listed !== false);
   const lead = intro.featured.map((id) => listed.find((study) => study.id === id));
-  const ordered = [...lead, ...listed.filter((study) => !intro.featured.includes(study.id))];
+  const rest = listed.filter((study) => !intro.featured.includes(study.id));
+  // The fair baseline study (home: "study") is the last row (owner, 2026-12-09).
+  const ordered = [...lead, ...rest.filter((study) => study.home !== 'study'), ...rest.filter((study) => study.home === 'study')];
 
   const rows = [];
   for (const study of ordered) {
