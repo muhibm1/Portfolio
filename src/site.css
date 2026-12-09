@@ -236,7 +236,7 @@ a:hover > .st-arrow, a:hover .st-go { transform: translateX(3px); }
 .lc-button:disabled { opacity: .6; cursor: default; }
 .lc-notice { margin: 0; padding: 10px 14px; border-radius: var(--r-md); background: var(--surface-2); color: var(--ink); font-size: 14px; text-align: center; }
 .lc-fine { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); text-align: center; }
-.lc-log { list-style: none; margin: 4px 0 0; padding: 12px 14px; width: 100%; min-height: 120px; display: flex; flex-direction: column; gap: 8px; background: var(--surface-log); border: 1px solid var(--line-soft); border-radius: var(--r-md); font-size: 14px; line-height: 1.45; }
+.lc-log { list-style: none; margin: 4px 0 0; padding: 12px 14px; width: 100%; min-height: 120px; max-height: 240px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; background: var(--surface-log); border: 1px solid var(--line-soft); border-radius: var(--r-md); font-size: 14px; line-height: 1.45; }
 .lc-log-empty { color: var(--muted); }
 .lc-line { display: grid; grid-template-columns: 52px 1fr; gap: 8px; color: var(--ink-2); }
 .lc-who { font-weight: 600; color: var(--ink); }

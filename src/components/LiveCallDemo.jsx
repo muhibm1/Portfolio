@@ -23,6 +23,13 @@ export default function LiveCallDemo({ block, startCall }) {
   const [secondsLeft, setSecondsLeft] = useState(block.maxSeconds);
   const callRef = useRef(null);
   const thinkingRef = useRef(false);
+  const logRef = useRef(null);
+
+  // Keep the newest line in view as the log grows.
+  useEffect(() => {
+    const list = logRef.current;
+    if (list) list.scrollTop = list.scrollHeight;
+  }, [log]);
 
   function addLine(who, text) {
     if (!text) return;
@@ -137,7 +144,7 @@ export default function LiveCallDemo({ block, startCall }) {
         </button>
         {notice && <p className="lc-notice" role="status">{notice}</p>}
         <p className="lc-fine">{block.fineprint}</p>
-        <ol className="lc-log" aria-label="Call log" aria-live="polite">
+        <ol ref={logRef} className="lc-log" aria-label="Call log" aria-live="polite">
           {log.length === 0 && <li className="lc-log-empty">{block.logEmpty}</li>}
           {log.map((line, index) => (
             <li key={index} className={`lc-line lc-line-${line.who.toLowerCase()}`}>
