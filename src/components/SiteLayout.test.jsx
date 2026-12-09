@@ -21,7 +21,7 @@ describe('SiteLayout', () => {
     expect(document.title).toBe(pageMetaFor('/work').title);
   });
 
-  // Clicking a link to a new page starts that page at the top; going back keeps the browser's place.
+  // Clicking a link to a new page starts that page at the top; going back to another page does too.
   it('scrolls to the top when a link leads to a new page', () => {
     const scrollTo = vi.spyOn(window, 'scrollTo');
     renderLayoutAt('/');
@@ -50,7 +50,7 @@ describe('SiteLayout', () => {
     expect(scrollTo).not.toHaveBeenCalled();
   });
 
-  it('keeps the place when the visitor goes back', () => {
+  it('starts at the top when the visitor goes back to another page', () => {
     const scrollTo = vi.spyOn(window, 'scrollTo');
     renderLayoutAt('/');
     fireEvent.click(screen.getByRole('link', { name: 'Go to work' }));
@@ -58,7 +58,7 @@ describe('SiteLayout', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Go back' }));
 
-    expect(scrollTo).not.toHaveBeenCalled();
+    expect(scrollTo).toHaveBeenCalledWith(0, 0);
   });
 });
 
