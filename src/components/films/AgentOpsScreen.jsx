@@ -1,4 +1,5 @@
-import { Flip, Tick, Wipe } from './filmParts';
+import { prefersReducedMotion } from '../../prefersReducedMotion';
+import { Flip, Stream, StreamNode, Tick, Wipe } from './filmParts';
 
 // The scene each step of the recorded run first shows in, for the agent log under the panel.
 const LOG_FROM = { alert: 1, triage: 2, evidence: 3, merge: 4, rca: 5, approval: 6, execute: 7, verify: 8, postmortem: 9 };
@@ -23,6 +24,8 @@ export default function AgentOpsScreen({ scene, screen, replay }) {
   const fixed = scene >= S.verify;
   const pill = scene < 1 ? screen.pill.ok : fixed ? screen.pill.done : screen.pill.bad;
   const logLines = replay.evidence.logs.lines;
+  const streaming = scene === S.alert || scene === S.evidence || scene === S.execute;
+  const still = streaming && prefersReducedMotion();
   const agentLog = Object.entries(LOG_FROM)
     .filter(([, from]) => scene >= from)
     .flatMap(([step]) => replay.log[step] ?? []);
@@ -42,7 +45,7 @@ export default function AgentOpsScreen({ scene, screen, replay }) {
         ))}
       </nav>
 
-      <section className="fm-board">
+      <section className={`fm-board${scene === S.evidence ? ' fm-board-dim' : ''}`}>
         <div className="fm-kpis">
           {screen.kpis.map((kpi) => (
             <div key={kpi.label} className="fm-kpi">
@@ -118,7 +121,7 @@ export default function AgentOpsScreen({ scene, screen, replay }) {
         </div>
       </section>
 
-      <aside className={`fm-panel${scene >= 1 ? ' fm-panel-live' : ''}`}>
+      <aside className={`fm-panel${scene >= 1 ? ' fm-panel-live' : ''}${streaming ? ' fm-panel-fed' : ''}`}>
         <div className="fm-panel-head">
           <p className="fm-panel-name"><i />{screen.panel.name}</p>
           <p className="fm-panel-state">{screen.panel.states[Math.max(0, scene)]}</p>
@@ -255,6 +258,28 @@ export default function AgentOpsScreen({ scene, screen, replay }) {
           </div>
         </div>
       </aside>
+
+      {streaming && (
+        <svg className="fm-streams" viewBox="0 0 1280 720" key={scene}>
+          {scene === S.alert && (
+            <Stream id="fm-lane-alert" tone="bad" d="M440 254 H600 C680 254 690 290 740 290 H770" fade={[430, 770]} text={replay.alert.symptoms.join('  ·  ')} still={still} />
+          )}
+          {scene === S.evidence && (
+            <>
+              <Stream id="fm-lane-metrics" d="M196 150 H470 C600 150 620 290 740 290 H770" fade={[196, 770]} label={replay.evidence.metrics.label} labelAt={[200, 172]} still={still}
+                text={`${replay.alert.metric} ${replay.alert.change}  ·  ${replay.evidence.metrics.p99Label} ${replay.metrics.p99Before.from} → ${replay.metrics.p99Before.to}  ·  ${replay.metrics.poolUtilisation.name} ${replay.metrics.poolUtilisation.from} → ${replay.metrics.poolUtilisation.to}`} />
+              <Stream id="fm-lane-deploys" d="M196 290 H770" fade={[196, 770]} label={replay.evidence.deploys.label} labelAt={[200, 312]} still={still} speed={58}
+                text={`${replay.evidence.deploys.id}  ${replay.evidence.deploys.from} → ${replay.evidence.deploys.to}  ${replay.evidence.deploys.at}  ${replay.evidence.deploys.author}`} />
+              <Stream id="fm-lane-logs" tone="bad" d="M196 430 H470 C600 430 620 290 740 290 H770" fade={[196, 770]} label={replay.evidence.logs.label} labelAt={[200, 452]} still={still} speed={82}
+                text={logLines.map((entry) => `${entry.at} ${entry.level} ${entry.message}`).join('  ·  ')} />
+            </>
+          )}
+          {scene === S.execute && (
+            <Stream id="fm-lane-apply" tone="good" d="M330 500 H470 C600 500 620 290 740 290 H770" fade={[300, 800]} text={`${replay.execute.checks[2].text}  ${screen.panel.onceShort}`} back still={still} />
+          )}
+          <StreamNode x={796} y={290} />
+        </svg>
+      )}
     </div>
   );
 }

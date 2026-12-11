@@ -187,6 +187,26 @@
 .fm-feed-lines span { color: var(--f-acc); margin-right: 8px; }
 .fm-feed-audit span { color: var(--f-warn); }
 
+/* Streams of text along curved lanes, as in the home hero. */
+.fm-streams { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; pointer-events: none; animation: fm-fadein .9s .5s ease-out both; opacity: 0; }
+.fm-stream-lane { fill: none; stroke: rgba(207, 220, 255, .28); stroke-width: 1.5; }
+.fm-stream text { font-weight: 500; fill: #c9d6ff; }
+.fm-stream-bad .fm-stream-lane { stroke: rgba(255, 122, 133, .4); }
+.fm-stream-bad text { fill: #ffb3ba; }
+.fm-stream-good .fm-stream-lane { stroke: rgba(95, 224, 160, .45); }
+.fm-stream-good text { fill: #9af0c4; }
+.fm-stream .fm-stream-label { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; fill: var(--f-mut); }
+.fm-node-halo { fill: rgba(143, 168, 255, .16); animation: fm-halo 2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.fm-node-disc { fill: #2f4fd6; stroke: #8fa8ff; stroke-width: 1.5; filter: drop-shadow(0 0 16px rgba(143, 168, 255, .7)); }
+.fm-node-icon { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fm-node-out { stroke: var(--f-acc); stroke-width: 2; stroke-dasharray: 3 4; animation: fm-march .6s linear infinite; }
+@keyframes fm-halo { 50% { transform: scale(1.25); opacity: .5; } }
+@keyframes fm-march { to { stroke-dashoffset: -7; } }
+.fm-board > * { transition: opacity .8s; }
+.fm-board-dim > * { opacity: .16; }
+.fm-panel-fed .fm-panel-name i { animation: fm-fed 1.4s ease-in-out infinite; }
+@keyframes fm-fed { 50% { box-shadow: 0 0 0 9px rgba(143, 168, 255, .28), 0 0 26px 6px rgba(143, 168, 255, .55); } }
+
 /* Values that change part way through a scene. */
 .fm-flip { display: inline-grid; }
 .fm-flip span { grid-area: 1 / 1; }
@@ -273,6 +293,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .fm *, .fm *::before, .fm *::after { animation-duration: .01s !important; animation-delay: 0s !important; transition-duration: .01s !important; transition-delay: 0s !important; }
-  .fm-drift, .fm-scan::after, .fm-pill-bad { animation: none !important; }
+  .fm-drift, .fm-scan::after, .fm-pill-bad, .fm-panel-fed .fm-panel-name i, .fm-node-halo, .fm-node-out { animation: none !important; }
   .fm-playing .fm-seg-on i { animation: none !important; width: 100%; }
 }

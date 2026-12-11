@@ -2835,6 +2835,7 @@ export const portfolioData = {
                   "approved": "Approved",
                   "runbook": "Runbook checks, then the action",
                   "once": "Applied once, with an idempotency key",
+                  "onceShort": "Applied once.",
                   "verify": "Share of requests failing",
                   "cleared": "Round 1: cleared",
                   "report": "Incident report",
