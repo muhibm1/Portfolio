@@ -2,6 +2,7 @@
 @import "./look.css";
 @import "./chip.css";
 @import "./site.css";
+@import "./film.css";
 
 /* One bundled family, Inter (loaded in src/main.jsx), with a system fallback. The three names
    stay so existing font-sans, font-mono and font-display classes keep working. */
