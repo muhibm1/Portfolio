@@ -484,6 +484,298 @@ export const portfolioData = {
       ],
       sections: [
         {
+          "id": "watch",
+          "heading": "Watch it work",
+          "blocks": [
+            {
+              "type": "tour",
+              "system": "casepilot",
+              "label": "CasePilot, step by step",
+              "note": "The case and the reply are an example written for this tour, in the style of the blind test sets. The steps, tools and rules are the real system's.",
+              "steps": [
+                {
+                  "title": "A case arrives in Salesforce",
+                  "nodes": [
+                    "sf"
+                  ],
+                  "edges": [],
+                  "seconds": 7,
+                  "caption": "Meridian Fleet, a made up vehicle tracking company, runs its customer support in a real Salesforce account. A fleet manager opens a new case.",
+                  "detail": {
+                    "kind": "quote",
+                    "from": "New case from a customer",
+                    "text": "Since 6 this morning none of our vans show up on the map. Our dispatchers can't see the fleet at all. Please look at this urgently."
+                  }
+                },
+                {
+                  "title": "Read everything around it",
+                  "nodes": [
+                    "sf",
+                    "read"
+                  ],
+                  "edges": [
+                    [
+                      "sf",
+                      "read"
+                    ]
+                  ],
+                  "seconds": 8,
+                  "caption": "Seven read tools pull the case, the customer's account, their other cases and the help articles. The case text is fenced off with a random marker, so the model reads it as the customer's words, never as instructions.",
+                  "detail": {
+                    "kind": "facts",
+                    "items": [
+                      {
+                        "label": "Tools that read",
+                        "value": "7"
+                      },
+                      {
+                        "label": "Tools that propose",
+                        "value": "3"
+                      },
+                      {
+                        "label": "Tools that approve",
+                        "value": "None"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "title": "Sort the case",
+                  "nodes": [
+                    "tri"
+                  ],
+                  "edges": [
+                    [
+                      "read",
+                      "tri"
+                    ]
+                  ],
+                  "seconds": 7.5,
+                  "caption": "Claude Opus sorts the case three times and keeps the majority answer: what kind of problem it is, and which written rule it matches.",
+                  "detail": {
+                    "kind": "facts",
+                    "items": [
+                      {
+                        "label": "Kind of problem",
+                        "value": "Service outage"
+                      },
+                      {
+                        "label": "Rule matched",
+                        "value": "A whole fleet offline is Critical"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "title": "Code sets the priority",
+                  "nodes": [
+                    "rules"
+                  ],
+                  "edges": [
+                    [
+                      "tri",
+                      "rules"
+                    ]
+                  ],
+                  "seconds": 7.5,
+                  "caption": "The model only names the rule. Code turns that rule into the priority and builds the change to the case. The priority rules are 13 lines the customer can read and edit.",
+                  "detail": {
+                    "kind": "facts",
+                    "items": [
+                      {
+                        "label": "Priority",
+                        "value": "Critical"
+                      },
+                      {
+                        "label": "Set by",
+                        "value": "The written rule, not the model"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "title": "Draft the reply",
+                  "nodes": [
+                    "reply"
+                  ],
+                  "edges": [
+                    [
+                      "rules",
+                      "reply"
+                    ]
+                  ],
+                  "seconds": 8,
+                  "caption": "Claude Sonnet drafts the reply to the customer, then checks its own draft.",
+                  "detail": {
+                    "kind": "quote",
+                    "from": "Draft reply",
+                    "text": "Thank you for letting us know. We can see your vehicles stopped reporting this morning and have raised this as a critical case. Our team is working on it now, and we will update you as soon as we know more."
+                  }
+                },
+                {
+                  "title": "Check it against the policy",
+                  "nodes": [
+                    "pol"
+                  ],
+                  "edges": [
+                    [
+                      "reply",
+                      "pol"
+                    ]
+                  ],
+                  "seconds": 9.5,
+                  "caption": "Code checks the whole proposal against the customer's policy file: only allowed fields and values may change, and no reply may promise a refund, a cancellation or a data deletion, even in disguised wording.",
+                  "detail": {
+                    "kind": "checks",
+                    "items": [
+                      {
+                        "ok": true,
+                        "text": "Only allowed case fields change."
+                      },
+                      {
+                        "ok": true,
+                        "text": "The new priority is on the allowed list."
+                      },
+                      {
+                        "ok": true,
+                        "text": "The reply makes no banned promise."
+                      },
+                      {
+                        "ok": false,
+                        "text": "A draft saying \"we will refund this month's invoice\" would be refused here."
+                      }
+                    ]
+                  }
+                },
+                {
+                  "title": "Propose, never approve",
+                  "nodes": [
+                    "prop",
+                    "queue"
+                  ],
+                  "edges": [
+                    [
+                      "pol",
+                      "prop"
+                    ],
+                    [
+                      "prop",
+                      "queue"
+                    ]
+                  ],
+                  "seconds": 7.5,
+                  "caption": "The agent can only propose. There is no tool that approves, so it has no way to approve its own change. The proposal waits in a queue, with the rule it used.",
+                  "detail": {
+                    "kind": "facts",
+                    "items": [
+                      {
+                        "label": "Proposed change",
+                        "value": "Priority to Critical, send reply"
+                      },
+                      {
+                        "label": "Rule shown",
+                        "value": "A whole fleet offline is Critical"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "title": "A support rep decides",
+                  "nodes": [
+                    "queue",
+                    "rep"
+                  ],
+                  "edges": [
+                    [
+                      "queue",
+                      "rep"
+                    ]
+                  ],
+                  "seconds": 7,
+                  "caption": "The rep sees the sorted case, the draft reply and the rule behind each change, and approves or rejects it. Here the rep approves.",
+                  "detail": {
+                    "kind": "facts",
+                    "items": [
+                      {
+                        "label": "Decision",
+                        "value": "Approved"
+                      },
+                      {
+                        "label": "Made by",
+                        "value": "The support rep"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "title": "Written once",
+                  "nodes": [
+                    "write",
+                    "sf"
+                  ],
+                  "edges": [
+                    [
+                      "rep",
+                      "write"
+                    ],
+                    [
+                      "write",
+                      "sf"
+                    ]
+                  ],
+                  "seconds": 9,
+                  "caption": "On approval, code checks the policy again against the case as it is now, then writes once, signed in as a user with few rights. If the connection drops after Salesforce saved the change, it reads the case back instead of writing twice.",
+                  "detail": {
+                    "kind": "checks",
+                    "items": [
+                      {
+                        "ok": true,
+                        "text": "Policy checked again against the case as it is now."
+                      },
+                      {
+                        "ok": true,
+                        "text": "Change written to Salesforce once."
+                      }
+                    ]
+                  }
+                },
+                {
+                  "title": "On the record",
+                  "nodes": [
+                    "aud",
+                    "ev"
+                  ],
+                  "edges": [
+                    [
+                      "write",
+                      "aud"
+                    ]
+                  ],
+                  "seconds": 9,
+                  "caption": "An audit record keeps who approved what. The same system was tested on blind sets of 40 new cases, scored once on frozen code.",
+                  "detail": {
+                    "kind": "facts",
+                    "items": [
+                      {
+                        "label": "Last blind set",
+                        "value": "39 of 40 right on every measure"
+                      },
+                      {
+                        "label": "Changes without approval",
+                        "value": "0"
+                      },
+                      {
+                        "label": "Plain Opus, same tools",
+                        "value": "98 without approval"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
           id: "customer",
           heading: "Who uses it and what goes wrong",
           blocks: [
@@ -2371,6 +2663,320 @@ export const portfolioData = {
         { value: "14 of 15", label: "blind faults in a live microservice shop found and fixed, none changed without approval" },
       ],
       sections: [
+        {
+          "id": "watch",
+          "heading": "Watch it work",
+          "blocks": [
+            {
+              "type": "tour",
+              "system": "agentops",
+              "label": "AgentOps, step by step",
+              "note": "Every value comes from a recorded AgentOps run on a test shop. The AI's answers in that run were scripted in advance, so nothing here is live.",
+              "steps": [
+                {
+                  "title": "An alert arrives",
+                  "nodes": [
+                    "shop",
+                    "tri"
+                  ],
+                  "edges": [
+                    [
+                      "shop",
+                      "tri"
+                    ]
+                  ],
+                  "seconds": 7,
+                  "caption": "An online shop's checkout is failing. At 10:30 the monitoring alert reaches AgentOps: since 10:13 the share of failing checkout requests has jumped from 0.2% to 12%, and the slowest requests take twice as long.",
+                  "detail": {
+                    "kind": "log",
+                    "lines": [
+                      {
+                        "tag": "service",
+                        "text": "checkout"
+                      },
+                      {
+                        "tag": "error_rate",
+                        "text": "0.002 → 0.12 since 10:13"
+                      },
+                      {
+                        "tag": "p99 latency",
+                        "text": "210 → 425, doubled since 10:13"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "title": "Triage: first guesses",
+                  "nodes": [
+                    "tri"
+                  ],
+                  "edges": [
+                    [
+                      "shop",
+                      "tri"
+                    ]
+                  ],
+                  "seconds": 6.5,
+                  "caption": "Before reading any evidence, a model lists the likely causes and scores each one. The graph treats these as guesses to test, not answers.",
+                  "detail": {
+                    "kind": "facts",
+                    "items": [
+                      {
+                        "label": "A bad recent release",
+                        "value": "0.70"
+                      },
+                      {
+                        "label": "An overloaded database",
+                        "value": "0.20"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "title": "Read the evidence",
+                  "nodes": [
+                    "read",
+                    "shop"
+                  ],
+                  "edges": [
+                    [
+                      "tri",
+                      "read"
+                    ]
+                  ],
+                  "seconds": 9,
+                  "caption": "Three readers run at the same time over the shop's logs, its metrics and its release history. They only read. Nothing at this stage can change the shop.",
+                  "detail": {
+                    "kind": "log",
+                    "lines": [
+                      {
+                        "tag": "deploy-001",
+                        "text": "10:12:00 v2.14.3 → v2.15.0 by ci-bot"
+                      },
+                      {
+                        "tag": "log-002",
+                        "text": "10:12:31 checkout-api-7f3 started version v2.15.0"
+                      },
+                      {
+                        "tag": "log-003",
+                        "text": "10:13:12 ERROR KeyError: 'shipping_option' in handle_shipping_selection"
+                      },
+                      {
+                        "tag": "log-008",
+                        "text": "10:28:00 database connections in use 26 of 64"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "title": "Combine, with limits",
+                  "nodes": [
+                    "merge",
+                    "esc"
+                  ],
+                  "edges": [
+                    [
+                      "read",
+                      "merge"
+                    ]
+                  ],
+                  "seconds": 7.5,
+                  "caption": "Code merges what the readers found into 14 pieces of evidence. It also keeps count: the investigation has a fixed budget and a loop limit, and if no clear cause appears, everything goes to a person instead of a guess.",
+                  "detail": {
+                    "kind": "facts",
+                    "items": [
+                      {
+                        "label": "Evidence combined",
+                        "value": "14 pieces"
+                      },
+                      {
+                        "label": "Investigation budget",
+                        "value": "8 of 12 left"
+                      },
+                      {
+                        "label": "If the cause stays unclear",
+                        "value": "Hand to a person"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "title": "Name the root cause",
+                  "nodes": [
+                    "rca"
+                  ],
+                  "edges": [
+                    [
+                      "merge",
+                      "rca"
+                    ]
+                  ],
+                  "seconds": 10,
+                  "caption": "A model names the cause and must cite the evidence behind it. The release now scores 0.90 and the database 0.10.",
+                  "detail": {
+                    "kind": "quote",
+                    "from": "Root cause, citing deploy-001 and log-003",
+                    "text": "Version v2.15.0 (deploy-001) added code that reads the field shipping_option with no fallback. From 10:13, every request without that field crashes with a KeyError, a missing field error (log-003). The share of database connections in use stayed flat at 0.40."
+                  }
+                },
+                {
+                  "title": "A person decides",
+                  "nodes": [
+                    "appr"
+                  ],
+                  "edges": [
+                    [
+                      "rca",
+                      "appr"
+                    ]
+                  ],
+                  "seconds": 8.5,
+                  "caption": "The graph stops here and waits. It proposes one action, and nothing changes until an operator approves it, edits it or rejects it. In this run the operator approves.",
+                  "detail": {
+                    "kind": "facts",
+                    "items": [
+                      {
+                        "label": "Proposed action",
+                        "value": "rollback_deploy on deploy-001"
+                      },
+                      {
+                        "label": "Risk",
+                        "value": "High"
+                      },
+                      {
+                        "label": "Status",
+                        "value": "awaiting_approval"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "title": "Check the runbook",
+                  "nodes": [
+                    "run"
+                  ],
+                  "edges": [
+                    [
+                      "appr",
+                      "run"
+                    ]
+                  ],
+                  "seconds": 7.5,
+                  "caption": "Approval alone is not enough. Code checks that the action is on the runbook, the short list of actions allowed, and runs two safety checks before it touches anything.",
+                  "detail": {
+                    "kind": "checks",
+                    "items": [
+                      {
+                        "ok": true,
+                        "text": "The latest deployment is 18 minutes old, within the 120 minute limit."
+                      },
+                      {
+                        "ok": true,
+                        "text": "Previous version v2.14.3 is available."
+                      }
+                    ]
+                  }
+                },
+                {
+                  "title": "Apply it once",
+                  "nodes": [
+                    "apply",
+                    "aud"
+                  ],
+                  "edges": [
+                    [
+                      "run",
+                      "apply"
+                    ],
+                    [
+                      "apply",
+                      "aud"
+                    ]
+                  ],
+                  "seconds": 7.5,
+                  "caption": "The rollback runs with an idempotency key, a unique stamp that stops a retry after a crash from applying it twice. Every step is written to an append only audit log.",
+                  "detail": {
+                    "kind": "log",
+                    "lines": [
+                      {
+                        "tag": "audit",
+                        "text": "approval · decision approve"
+                      },
+                      {
+                        "tag": "audit",
+                        "text": "precondition · deployment_within_minutes · passed"
+                      },
+                      {
+                        "tag": "audit",
+                        "text": "dry_run · rollback_deploy on deploy-001"
+                      },
+                      {
+                        "tag": "audit",
+                        "text": "apply · applied · ok"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "title": "Verify the fix",
+                  "nodes": [
+                    "ver"
+                  ],
+                  "edges": [
+                    [
+                      "apply",
+                      "ver"
+                    ]
+                  ],
+                  "seconds": 8,
+                  "caption": "It checks that the fix worked, using the same numbers that raised the alarm. Had the symptoms not cleared, the graph would have gone back for more evidence.",
+                  "detail": {
+                    "kind": "log",
+                    "lines": [
+                      {
+                        "tag": "log-009",
+                        "text": "10:38:10 checkout-api-7f3 started version v2.14.3"
+                      },
+                      {
+                        "tag": "error_rate",
+                        "text": "0.12 → 0.004 → 0.002"
+                      },
+                      {
+                        "tag": "p99 latency",
+                        "text": "230 → 212"
+                      },
+                      {
+                        "tag": "verify",
+                        "text": "round 1 · cleared"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "title": "Write the report",
+                  "nodes": [
+                    "rep",
+                    "ck",
+                    "ls"
+                  ],
+                  "edges": [
+                    [
+                      "ver",
+                      "rep"
+                    ]
+                  ],
+                  "seconds": 9,
+                  "caption": "Last, it writes the incident report. Under the whole run, the graph saved a checkpoint after every step, so a crash resumes where it stopped, and every model call was traced in LangSmith.",
+                  "detail": {
+                    "kind": "quote",
+                    "from": "Incident report",
+                    "text": "Version v2.15.0 of checkout read the field shipping_option with no fallback, so every request without it failed. Rolling back the release brought the error rate and the response time back to normal."
+                  }
+                }
+              ]
+            }
+          ]
+        },
         {
           id: "why",
           heading: "Why I built it",

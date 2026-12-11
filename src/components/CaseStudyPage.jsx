@@ -10,6 +10,7 @@ import CaseStudyComparisonChart from './CaseStudyComparisonChart';
 import WalkthroughBlock from './WalkthroughBlock';
 import AgentOpsReplay from './AgentOpsReplay';
 import NarrationPlayer from './NarrationPlayer';
+import SystemTour from './SystemTour';
 import ContactFooter from './ContactFooter';
 import DeploymentSummary from './DeploymentSummary';
 import LiveCallDemo from './LiveCallDemo';
@@ -244,6 +245,8 @@ function Block({ block }) {
       return <CaseStudyBarChart charts={block.charts} caption={block.caption} />;
     case 'walkthrough':
       return <WalkthroughBlock block={block} />;
+    case 'tour':
+      return <SystemTour tour={block} system={findSystemBlock(block.system)} />;
     case 'narration':
       return <NarrationPlayer narration={block} variant="page" />;
     case 'replay':
@@ -420,4 +423,15 @@ function CaseStudyNeighbours({ previous, next }) {
       </div>
     </nav>
   );
+}
+
+// The `system` block a walkthrough draws on, found by its id across every case study.
+function findSystemBlock(id) {
+  for (const study of portfolioData.caseStudies) {
+    for (const section of study.sections) {
+      const found = section.blocks.find((block) => block.type === 'system' && block.id === id);
+      if (found) return found;
+    }
+  }
+  throw new Error(`No system block "${id}" for the walkthrough.`);
 }
