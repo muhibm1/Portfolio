@@ -132,7 +132,7 @@ function RetiredBanner({ text, link }) {
 }
 
 // The blue band at the top: where the study sits, its title, the two-line version of it, and the
-// link to its code.
+// link to its code where the code is public (or the line saying how to get it).
 function CaseStudyHeader({ caseStudy }) {
   return (
     <header className="st-band st-band-study">
@@ -152,6 +152,7 @@ function CaseStudyHeader({ caseStudy }) {
               View the code on GitHub
             </a>
           )}
+          {!caseStudy.codeLink && caseStudy.status && <span className="st-band-status">{caseStudy.status}</span>}
           <Link to="/work" className="st-band-back">
             <span aria-hidden="true">←</span> All case studies
           </Link>

@@ -85,6 +85,7 @@ a:hover > .st-arrow, a:hover .st-go { transform: translateX(3px); }
 .st-band-study h1 { font-size: clamp(34px, 4.4vw, 60px); max-width: 20em; }
 .st-band-study .st-band-lead { max-width: 68ch; }
 .st-band-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 28px; }
+.st-band-status { font-size: 15px; color: var(--dark-muted); }
 .st-band-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; font-weight: 500; color: var(--dark-muted); text-decoration: none; }
 .st-band-back:hover { color: var(--dark-ink); }
 

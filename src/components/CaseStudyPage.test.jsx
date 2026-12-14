@@ -133,6 +133,19 @@ describe('CaseStudyPage', () => {
     });
   });
 
+  // A study with no code link names its status in the header where the link would sit. The fair
+  // baseline study is the one page that does this now.
+  it('shows the fair baseline study\'s status in the header, with no code link', () => {
+    const study = caseStudies.find((candidate) => candidate.id === 'building-around-a-model');
+    renderCaseStudyAt('/work/building-around-a-model');
+
+    expect(study.codeLink).toBeUndefined();
+    expect(study.status).toBe('Written 24 November 2026');
+    const status = screen.getByText(study.status);
+    expect(status).toHaveClass('st-band-status');
+    expect(status.closest('header')).not.toBeNull();
+  });
+
   // The study (owner brief, 2026-11-24): the system-against-baseline chart, the Flywheel bars on
   // a fixed scale, the crash table and a numbered source list whose links open in a new tab.
   describe('the study page (owner brief 2026-11-24)', () => {
