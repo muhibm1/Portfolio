@@ -158,8 +158,8 @@
   .st-bar { height: auto; bottom: 14px; background: none; grid-template-columns: 1fr; justify-items: center; padding: 0; }
   .st-bar-more, .st-bar-links { display: none; }
   .st-tabs a { padding: 0 16px; }
-  .st-home { justify-content: flex-start; padding-top: calc(var(--top) + 32svh); padding-bottom: calc(var(--bottom) + 40px); }
-  .st-home-scene { top: 4svh; bottom: auto; height: 46svh; left: -12vw; right: -12vw; filter: blur(1.4px); opacity: .7; }
+  .st-home { padding-top: calc(var(--top) + 24px); padding-bottom: calc(var(--bottom) + 40px); }
+  .st-home-scene { display: none; }
   .st-home-copy p { font-size: 16px; }
   .st-home-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
   .st-home-links-row { display: contents; }
