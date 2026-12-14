@@ -36,17 +36,8 @@ shape. In summary, **confirmed** by reading the tree at this change's head:
   repositories (WorkHorse, Studbook, AgentOps) are linked wherever that work is discussed. Since the
   2026-10-19 Look the header carries no GitHub link; the contact band's last line points at the
   profile.
-- 2026-10-19 (TG-07): the Orion study adds a `walkthrough` block (`src/components/WalkthroughBlock.jsx`,
-  step state in `src/components/walkthroughs/useWalkthrough.js`) and a `status` field shown when a study
-  has no code link.
-- The Orion figure is a committed drawing, `src/components/walkthroughs/orion-bench.svg`, with its rig
-  `orion-bench.rig.js` beside it; the page is prerendered with the drawing at rest and animated after
-  hydration.
-- 2026-10-20 (TG-08): the Atelier study is the fifth case study. Its walkthrough is click-driven
-  (`autoplay: false`) and its steps carry agent cards; the drawing is `atelier-floor.svg` with
-  `atelier-floor.rig.js` and `AtelierFloor.jsx`.
-- The page shows no measured figures, only counters and labels of its own (Phase n of 12, list numbers, the
-  figure caption and the station numerals); a test fails if any other number appears in the walkthrough.
+- 2026-12-14: the Esper, Orion and Atelier case studies were dropped, and with them the `walkthrough`
+  block, its figures and the `status` line a study without a code link used to show.
 
 ---
 

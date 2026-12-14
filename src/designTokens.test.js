@@ -37,7 +37,7 @@ describe('the Look is one set of variables for every visitor (owner redesign 202
   });
 
   it('carries no dark set in any stylesheet, so a system or saved dark setting cannot change the page', () => {
-    for (const name of ['look.css', 'chip.css', 'site.css', 'index.css']) {
+    for (const name of ['look.css', 'site.css', 'index.css']) {
       const cssText = fs.readFileSync(path.join(repositoryRoot, 'src', name), 'utf8');
       expect(cssText).not.toMatch(/prefers-color-scheme/);
       expect(cssText).not.toMatch(/data-theme/);

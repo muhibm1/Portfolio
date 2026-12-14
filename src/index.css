@@ -1,6 +1,5 @@
 @import "tailwindcss";
 @import "./look.css";
-@import "./chip.css";
 @import "./site.css";
 
 /* One bundled family, Inter (loaded in src/main.jsx), with a system fallback. The three names

@@ -66,14 +66,14 @@ describe('CaseStudyPage', () => {
       }
     });
 
-    it('shows the callout text and no callout note or private-repository text, and the word walkthrough only on a study that has one (TG-07)', () => {
+    it('shows the callout text and no callout note or private-repository text, and never the word walkthrough (TG-07)', () => {
       const { container } = renderCaseStudyAt(`/work/${study.id}`);
 
       expect(screen.getByText(study.callout.text)).toBeInTheDocument();
       expect(study.callout.note).toBeUndefined();
       expect(container.textContent).not.toMatch(/private repository/i);
-      const hasWalkthrough = study.sections.some((section) => !section.hidden && section.blocks.some((block) => block.type === 'walkthrough'));
-      if (!hasWalkthrough) expect(container.textContent).not.toMatch(/walkthrough/i);
+      // The walkthrough block was removed with the Atelier page (2026-12-14), so no page shows the word.
+      expect(container.textContent).not.toMatch(/walkthrough/i);
     });
 
     it('shows the disclaimer only when the case study has one', () => {
@@ -103,7 +103,7 @@ describe('CaseStudyPage', () => {
   describe('a retired banner (owner brief 2026-10-21)', () => {
     it('shows the banner directly under the header band, with its link', async () => {
       const stubData = structuredClone(portfolioData);
-      const stub = stubData.caseStudies.find((study) => study.id === 'orion');
+      const stub = stubData.caseStudies.find((study) => study.id === 'clearledger');
       stub.banner = 'Retired October 2026. The newer work is on the work page.';
       stub.bannerLink = { text: 'work page', to: '/work' };
 
@@ -112,7 +112,7 @@ describe('CaseStudyPage', () => {
       const { default: StubCaseStudyPage } = await import('./CaseStudyPage');
 
       render(
-        <MemoryRouter initialEntries={['/work/orion']}>
+        <MemoryRouter initialEntries={['/work/clearledger']}>
           <Routes>
             <Route path="/work/:slug" element={<StubCaseStudyPage />} />
           </Routes>
@@ -124,31 +124,12 @@ describe('CaseStudyPage', () => {
       expect(within(note).getByRole('link', { name: 'work page' })).toHaveAttribute('href', '/work');
       // The blue band has to be the first thing on the page, because the site header sits over it.
       expect(note.compareDocumentPosition(screen.getByRole('heading', { level: 1 })) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
-      expect(note.compareDocumentPosition(screen.getByRole('heading', { level: 2, name: /how it works/i })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(note.compareDocumentPosition(screen.getByRole('heading', { level: 2, name: stub.sections.find((section) => !section.hidden).heading })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
 
     // Fathom stopped being a standalone study on 2026-11-24, so no page carries a banner now.
     it('shows no banner on any page', () => {
       expect(caseStudies.filter((study) => study.banner).map((study) => study.id)).toEqual([]);
-    });
-  });
-
-  // Orion's repository is private, so its page names its status where a code link would sit
-  // (owner's split brief, 2026-10-25). Fathom went public the same day and links its repository.
-  describe.each([
-    ['orion', 'Private · in daily use'],
-  ])('the %s case study (TG-07, D2)', (slug, status) => {
-    const study = caseStudies.find((candidate) => candidate.id === slug);
-
-    it('names its status in the header where a code link would sit, with no link to GitHub or anywhere private', () => {
-      const { container } = renderCaseStudyAt(`/work/${slug}`);
-
-      expect(study.status).toBe(status);
-      expect(study.codeLink).toBeUndefined();
-      expect(screen.getByText(status).closest('header')).not.toBeNull();
-      // The contact footer carries the one link to the GitHub profile; the study itself has none.
-      expect(container.querySelector('main').querySelectorAll('a[href*="github.com"]')).toHaveLength(0);
-      expect(screen.queryByRole('link', { name: /code:|view the code/i })).toBeNull();
     });
   });
 
@@ -186,37 +167,6 @@ describe('CaseStudyPage', () => {
         expect(link).toHaveAttribute('rel', 'noopener noreferrer');
         expect(link.getAttribute('href')).toMatch(/^https?:\/\//);
       }
-    });
-  });
-
-  describe('the atelier case study only (TG-08, D8, D10)', () => {
-    const atelier = caseStudies.find((study) => study.id === 'atelier');
-
-    it('says Ongoing project in the header where a code link would sit, with no link to GitHub or anywhere private', () => {
-      const { container } = renderCaseStudyAt('/work/atelier');
-
-      expect(atelier.status).toBe('Ongoing project');
-      expect(atelier.codeLink).toBeUndefined();
-      expect(screen.getByText('Ongoing project').closest('header')).not.toBeNull();
-      // The contact footer carries the one link to the GitHub profile; the study itself has none.
-      expect(container.querySelector('main').querySelectorAll('a[href*="github.com"]')).toHaveLength(0);
-      expect(screen.queryByRole('link', { name: /code:|view the code/i })).toBeNull();
-    });
-
-    // Every walkthrough is off the site for now (owner, 2026-11-24); the block stays in the data, hidden.
-    it('keeps the walkthrough in the data but does not show it', () => {
-      renderCaseStudyAt('/work/atelier');
-
-      const atelier = caseStudies.find((study) => study.id === 'atelier');
-      expect(atelier.sections.find((section) => section.id === 'walkthrough').hidden).toBe(true);
-      expect(screen.queryByRole('region', { name: 'Atelier walkthrough' })).toBeNull();
-      expect(document.getElementById('walkthrough')).toBeNull();
-    });
-
-    it('calls the private build system my build pipeline, in the visible words', () => {
-      renderCaseStudyAt('/work/atelier');
-
-      expect(screen.getAllByText(/my build pipeline/i).length).toBeGreaterThan(0);
     });
   });
 

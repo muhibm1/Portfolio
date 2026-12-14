@@ -6,10 +6,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { render } from "@testing-library/react";
-import { createElement } from "react";
 import { describe, expect, it } from "vitest";
-import WalkthroughBlock from "../components/WalkthroughBlock.jsx";
 import { portfolioData } from "./portfolioData.js";
 import { staticRoutePaths } from "../routePaths.js";
 // R156's term list and matcher functions live in scripts/forbidden-copy.mjs; this test imports
@@ -37,8 +34,6 @@ const KNOWN_BLOCK_TYPES = new Set([
   // Added 2026-10-13 for the WorkHorse run-ledger chart: one series per chart, every value also
   // written as text, so the set grows by one renderer with its own test file.
   "bars",
-  // Added 2026-10-19 (TG-07) for the Orion walkthrough: a console with a step rail and a figure.
-  "walkthrough",
   // Added 2026-12-09 for the spoken walkthrough on Agent Harbor: a recorded clip with captions, played
   // only when the visitor taps (owner).
   "narration",
@@ -76,13 +71,7 @@ const pinnedCaseStudyStats = {
   "casepilot": ["39 of 40", "0 vs 98", "34 of 35", "9"],
   "clearledger": ["538 of 600", "512 of 600", "94 vs 87", "192 of 200"],
   agentops: ["24 of 24", "3 of 24", "23 of 24", "14 of 15"],
-  esper: ["79%", "0%", "11 of 11"],
   "apple-decision-support-agent": ["30 to 350+", "2 weeks", "Zero", "~94%"],
-  // Added 2026-10-19 (TG-07); since the split on 2026-10-25 the agent stack's four figures, and
-  // Fathom's four headline results (owner's split brief).
-  orion: ["16", "4,599", "0.889", "158"],
-  // Added 2026-10-20 (TG-08): the Atelier sources hold no measured result, so the study has no stat cards.
-  atelier: [],
 };
 
 // The owner's master copy document (kept outside the repository; docs/sdlc/2026-10-08-align-the-site-to-the-owner-s-master-copy/spec.md "Data" quotes every string), copied verbatim.
@@ -315,83 +304,11 @@ const pinnedCaseStudyNarratives = {
     "calloutEyebrow": "What I'd bring to a client",
     "calloutText": "Find the review step everyone waits on, then separate the investigation from the judgment. Most review bottlenecks are not slow because the decision is hard, they are slow because the work required to make the decision has to be redone by hand every time. Automate that work, leave the judgment with the person accountable for it, and give them the evidence to disagree.",
     "contactHeading": "Have a queue like this? I reply within a day."
-  },
-  "esper": {
-    "eyebrow": "Case study · Personal system · Research agent · LangGraph",
-    "title": "Esper: a research agent that proves every sentence",
-    "lead": "A research agent that writes a confident report is easy to build. One whose every sentence can be traced to a quote on a real page is not, and the difference is the whole value of the thing. Esper is my attempt at the second kind. It is a pipeline built on LangGraph. The writer may only use claims that a separate checker has verified. Code confirms every quote exists on the saved page. A reviewer and a red team attack the draft before it is delivered. On eleven questions it backed 79% of its sentences with the page it cites, meaning the page supports the sentence. That compares with 29% for Open Deep Research, a research agent from LangChain, and 35% for a single model call. Against a coding agent with web search, told to cite, Esper backed 82% of its sentences to the agent's 58%.",
-    "atAGlance": [
-      {
-        "label": "What it is",
-        "value": "An AI research agent whose every sentence cites a quote found on a saved copy of the web page, with a library that remembers the facts it has checked"
-      },
-      {
-        "label": "Stack",
-        "value": "Python, LangGraph, LangSmith, Claude, SQLite, Flywheel"
-      },
-      {
-        "label": "Quality",
-        "value": "93 tests that use a scripted stand-in for the model, automatic checks on every change, and a blocking check (Flywheel, my agent-testing tool) that replays 22 recorded runs in under a minute"
-      }
-    ],
-    "calloutEyebrow": "What I'd bring to a client",
-    "calloutText": "A way to make an agent's output checkable rather than merely convincing: claims verified against their sources by a separate step, every sentence tied to a quote code can find, and an honest measurement against the obvious alternatives before anyone relies on it.",
-    "contactHeading": "Need an agent whose answers can be checked? Let's talk."
-  },
-  "orion": {
-    "eyebrow": "Case study · Personal system · Coding agents",
-    "title": "Orion: what my agents know before they start",
-    "lead": "Every coding agent starts a session knowing nothing about my work: not the design decisions, not the bug fixed last week, not the rule that came out of an incident. Orion closes that gap. It reads everything my projects have written down and done into one record, keeps it current with an always-on service, and gives an agent the context a new engineer would spend weeks picking up, before it touches a file. Every passage carries an id that reads back to its source, and no model is called on the way. Auspex, my trace viewer, grades each finished turn, and a mistake that repeats comes back through Orion as a lesson.",
-    "atAGlance": [
-      {
-        "label": "What it is",
-        "value": "A personal context layer over my engineering record, served to any coding agent through MCP"
-      },
-      {
-        "label": "Where it stands",
-        "value": "In daily use on my own machine and growing; private for now"
-      },
-      {
-        "label": "Covers",
-        "value": "16 repositories: 1,743 commits, 4,599 pull requests and issues, 943 sections of notes and design documents, and past agent sessions"
-      }
-    ],
-    "calloutEyebrow": "What I'd bring to a client",
-    "calloutText": "The habit of closing the loop on agents: give them the context before they work, cite every passage so nothing is taken on trust, grade what they actually did, and turn what keeps going wrong into a lesson the next run starts from.",
-    "contactHeading": "Running coding agents every day? Let's talk."
-  },
-  "atelier": {
-    "eyebrow": "Case study · Personal system · Design studio",
-    "title": "Atelier",
-    "lead": "A design studio made of AI agents, programs that each do one job on their own. You give it inspiration (screenshots, links, Notion notes, Figma frames) and a brief; it designs websites and web apps with Apple-product-page polish: motion that explains, visuals that pull you in, and pages that stay fast and easy to use.",
-    "atAGlance": [
-      {
-        "label": "What it is",
-        "value": "A design studio made of agents"
-      },
-      {
-        "label": "Where it stands",
-        "value": "An ongoing project"
-      },
-      {
-        "label": "What it makes",
-        "value": "Websites and web apps"
-      }
-    ],
-    "calloutEyebrow": "How it runs",
-    "calloutText": "Everything runs on a cloud computer with open source tools: a real browser to capture each site, and ffmpeg for the filmstrip and the video.",
-    "contactHeading": "Have a system that needs deploying? Let's talk."
   }
 };
 
 const pinnedRepositories = {
-  workhorse: "https://github.com/muhibm1/workhorse",
-  studbook: "https://github.com/muhibm1/studbook",
   agentops: "https://github.com/muhibm1/agentops",
-  flywheel: "https://github.com/muhibm1/flywheel",
-  studbookAgent: "https://github.com/muhibm1/studbook-agent",
-  fathom: "https://github.com/muhibm1/fathom",
-  erpDataPlatform: "https://github.com/muhibm1/erp-data-platform",
   clearledger: "https://github.com/muhibm1/clearledger",
   casepilot: "https://github.com/muhibm1/casepilot",
   agentAccessGateway: "https://github.com/muhibm1/agent-access-gateway",
@@ -442,7 +359,7 @@ function workhorseAndStudbookStrings(data) {
 }
 
 describe("portfolioData", () => {
-  it("names / then /work then /work/<id> for the case studies, the study and the three deployments first, the unlisted pages last (owner brief 2026-11-24: Flywheel and Fathom no longer standalone, Esper and Orion kept but unlisted)", () => {
+  it("names / then /work then /work/<id> for the case studies, the study and the deployments, with no unlisted page (owner brief 2026-11-24: Flywheel and Fathom no longer standalone; 2026-12-14: Esper, Orion and Atelier dropped)", () => {
     expect(staticRoutePaths(portfolioData.caseStudies)).toEqual([
       "/",
       "/work",
@@ -454,9 +371,6 @@ describe("portfolioData", () => {
       "/work/building-around-a-model",
       "/work/agentops",
       "/work/apple-decision-support-agent",
-      "/work/esper",
-      "/work/orion",
-      "/work/atelier",
     ]);
     expect(portfolioData.caseStudies.filter((study) => study.card.featured).map((study) => study.id)).toEqual([
       "casepilot",
@@ -475,11 +389,8 @@ describe("portfolioData", () => {
     expect(portfolioData.caseStudies.filter((study) => study.home === "study").map((study) => study.id)).toEqual([
       "building-around-a-model",
     ]);
-    expect(portfolioData.caseStudies.filter((study) => study.listed === false).map((study) => study.id)).toEqual([
-      "esper",
-      "orion",
-      "atelier",
-    ]);
+    // 2026-12-14 (owner): the unlisted Esper, Orion and Atelier pages were dropped; no unlisted page is left.
+    expect(portfolioData.caseStudies.filter((study) => study.listed === false).map((study) => study.id)).toEqual([]);
   });
 
   it("opens every deployment case study with all six summary rows: customer, problem, integration, testing, result and decision (owner brief 2026-11-24)", () => {
@@ -860,283 +771,5 @@ describe("homeReplay (TG-06)", () => {
 
   it("never mentions Paddock anywhere in the site data", () => {
     expect(JSON.stringify(portfolioData)).not.toMatch(/paddock/i);
-  });
-});
-
-// TG-07: the Orion case study. Its words are the owner's own Orion document, copied sentence by
-// sentence; a sentence using a word the copy scan bans is left out. Its thirteen walkthrough
-// steps come from the approved Look. Every number on the page is one the document states.
-// 2026-10-25 (owner's split brief): the data-platform half, walkthrough included, moved to the
-// Fathom page and the Orion page became the agent stack. Both pages are held to the same rule.
-describe("the Orion case study (TG-07; Fathom removed 2026-11-24)", () => {
-  const orion = portfolioData.caseStudies.find((study) => study.id === "orion");
-
-  // Every figure the owner's document states, as the exact phrase it appears in, so a number cannot
-  // be swapped for another one that happens to appear somewhere else (27 of 45 cannot become
-  // 21 of 45, although 21 Airflow pipelines is true). Sentences left out are not listed.
-  const PHRASES_IN_THE_DOCUMENT = [
-    "0 of 50", "8 of 50", "27 of 45 (60%)", "27 of 45", "87% (39 of 45)", "6 false alarms on 19 correct changes",
-    "625-model", "tier-1", "625 dbt models", "625", "621 of them", "21 Airflow pipelines", "45 real historical bugs",
-    "45 held-out bugs", "from 8 open source projects", "50-change benchmark", "50-bug tuning set", "60 scenarios",
-    "95 hand-labelled", "0.82 and 0.83", "0.39 with no context", "0.72 to 0.76", "0.56 to 0.58", "1.00", "0.95",
-    "16% with no context", "8 to 18%", "18% to 42%", "100% of relevant", "80% got a warning", "80% or more",
-    "90% or more", "60%", "$2.77", "$3 to $5", "$30 to $60", "2 min 9 s", "20 minutes", "raised 1",
-    "9 got a warning", "3 were raised", "from 45 to about 150", "Hand-check 30", "12 near-misses", "3 or fewer",
-    "one false alarm per 20 correct changes", "October 2026",
-    // Added 2026-10-25 (owner's request for an updated page), each from Orion's own results notes:
-    // pipelinebench/results/agentic-review.md and heldout-sonnet-5-5-*-x3.md (held-out recall over
-    // three runs), calitp-history-agent.md (the 26-week history replay), retrieval.md (the search
-    // eval), and the owner's "How Orion runs on your Mac" sheet (the ingest counts).
-    "64%", "62% to 64% across 3 runs", "76%", "mean of 3 runs", "3 of 6 known bugs", "26 weeks",
-    "116 merged changes", "2 of the 6", "0.889", "0.656", "42 hand-labelled", "0.113", "0.562",
-    "16 repositories", "1,743 commits", "4,599 pull requests", "943 sections", "21 past agent sessions",
-    "the 80% I set", "80% pass mark",
-    // Added 2026-10-25 from the owner's "Orion: how it works and how it was built" write-up,
-    // section 11, "Tried, and did not win" (retrieval.md and the held-out gated runs).
-    "from 0.889 to 0.813", "from 0.615 to 0.148", "100%",
-    // Added 2026-10-25 from the owner's "How Orion runs on your Mac" sheet (the architecture
-    // drawing) and Orion's own changelog for the parts added since (#64, the daemon's schedule).
-    "16 git checkouts", "120 s", "0.6 s", "every 30 s", "every 10 min", "every 30 min", "every 15 min",
-    "python3.12", "R@10 0.889", "BM25", "p50",
-    // Added 2026-10-25 for the split (owner's brief): Fathom's figures from Orion's
-    // pipelinebench results (llm-agents.md for citation recall, partner-calitp-dbt.md for the
-    // cal-itp sync, lineage and the 12-commit review, heldout-sonnet-5-5-baseline-x3.md for
-    // detection over three runs), and the agent stack's from the owner's sheet and Auspex's first
-    // full regrade on his Mac (158 turns, 5 cases).
-    "46%", "621 of 625", "4 of 625", "up from 4", "7 to 0", "12 real merged commits", "12 real commits",
-    "12 merged commits", "7 warnings, all false", "2 warnings, both correct", "45 real bugs", "74%",
-    "73% to 76%", "across 3 runs", "625 models", "16", "4,599", "158 turns", "158", "5 cases",
-    "past 80%", "over 80% full",
-    // Added 2026-10-25 for the owner's follow-up ("show the bulk and the weight of the work"):
-    // Orion's README and docs/hands-free.md at main 20a11d8 (tools, daemon jobs, lesson rungs,
-    // about 14,350 lines and 357 tests), and Fathom's README at main d993d56 (version, licence,
-    // adapters, rule types, providers, about 14,100 lines and 264 tests) with its results notes
-    // (accuracy.md, calitp-history-deterministic.md, calitp-history-model-consumers.md,
-    // partner-balboa.md, partner-httpx-sonnet-5-5.md and partner-hono-cobra-sonnet-5-5.md).
-    "7 tools", "25 October 2026", "Every 30 s", "Every 15 min", "Every 10 min", "Every 30 min",
-    "~14,000 lines", "357 tests", "5 jobs", "5 sources", "3 rankings", "4 rungs", "0 model calls",
-    "version 0.1", "Version 0.1", "Apache-2.0", "from 0.18 to 0.42", "0.60 on 45 held-out bugs",
-    "7 rule types", "4 warnings in 26 weeks", "0 false alarms a week", "2.23 warnings a week",
-    "0.81 false alarms a week", "7 of 43 to 1", "32 DAGs and 53 tasks", "26 merged changes",
-    "49 unrelated", "264 tests", "5 adapters", "7 MCP tools", "5 providers", "6 languages",
-  ];
-  // Numbers the page makes up from its own structure, not from the document: the thirteen steps,
-  // each step's place among them, the plan's step numbers, and the figure caption.
-  const DERIVED_NUMBERS = [
-    /Step (?:[1-9]|1[0-3]) of 13/g, // the readout's place in the run
-    /\b[Ss](?:how s|tep )(?:tep )?(?:[1-9]|1[0-3]),/g, // the spoken step names and the "show step" buttons
-    /Step [1-7]\./g, // the plan's own numbering
-    /Fig 1/g, // the figure caption
-    /^M[\d .,HVC-]+$/g, // an arrow path in the architecture drawing (geometry, not a figure)
-    /reads risk out of 100/g, // the drawing's description of its dial, which the studio wrote
-  ];
-
-  // Model names such as "Sonnet 5.5" are removed before counting, and so are digits stuck to
-  // letters, as in the project name h3.
-  function numbersIn(text) {
-    const withoutModels = text.replace(/\b(?:Sonnet|Opus|Haiku) 5\.5\b/g, "");
-    return withoutModels.match(/(?<![A-Za-z])\d+(?:\.\d+)?/g) ?? [];
-  }
-
-  // The numbers left in a text once every phrase the document states and every derived number is taken out.
-  function unknownNumbersIn(text) {
-    const escape = (phrase) => phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    // One pass from the left, so a phrase that starts first is taken whole even where another overlaps it.
-    const phrases = new RegExp([...PHRASES_IN_THE_DOCUMENT].sort((x, y) => y.length - x.length).map(escape).join("|"), "g");
-    let rest = text.replace(phrases, " ");
-    for (const pattern of DERIVED_NUMBERS) rest = rest.replace(pattern, " ");
-    return numbersIn(rest);
-  }
-
-  it("keeps Orion reachable but unlisted, with its status and no code link (owner brief 2026-11-24)", () => {
-    expect(orion.listed).toBe(false);
-    expect(orion.card.featured).toBe(false);
-    expect(orion.status).toBe("Private · in daily use");
-    expect(orion).not.toHaveProperty("codeLink");
-    expect(portfolioData.caseStudies.some((study) => study.id === "fathom")).toBe(false);
-  });
-
-  it("states only figures the owner's document states, in the phrase it states them (D3)", () => {
-    expect(collectStrings(orion).flatMap(unknownNumbersIn)).toEqual([]);
-  });
-
-  it("keeps Orion free of the data-platform walkthrough, review and gate (split brief 2026-10-25)", () => {
-    expect(collectBlocks(orion).some((block) => block.type === "walkthrough")).toBe(false);
-    const text = collectStrings(orion).join("\n");
-    expect(text).not.toMatch(/preflight|orion gate|orion review|PipelineBench|dbt/i);
-  });
-
-  it("notices a figure that was changed to another one the document also states (D3)", () => {
-    expect(unknownNumbersIn("It caught 27 of 45 real historical bugs.")).toEqual([]);
-    expect(unknownNumbersIn("It caught 21 of 45 real historical bugs.")).toEqual(["21"]);
-    expect(unknownNumbersIn("It made 0 of 50 unsafe decisions, against 9 of 50.")).toEqual(["9", "50"]);
-  });
-
-  it("leaves out the sentences that use words the copy scan bans, and the sample verdict (D3)", () => {
-    const text = collectStrings(orion).join("\n");
-    expect(text).not.toMatch(/95%|sandbox|boundar/i);
-    expect(text).not.toMatch(/88\/100|CON-031|INC-230/);
-    // Plan step 4's sentence about facts missing from the diff is left out whole, because it names Go.
-    expect(text).not.toMatch(/Today's misses need facts|byteLength|Unwrap/);
-  });
-
-  it("holds no repository address or link in the Orion text", () => {
-    const text = collectStrings(orion).join("\n");
-    expect(text).not.toMatch(/github\.com|https?:\/\//i);
-  });
-});
-
-// TG-08: the Atelier case study. Every sentence on its page is copied from the Atelier README, its
-// studio skill, its agent files or the step data of the approved Look; a sentence that uses a
-// banned word or states a number is left out whole; the private build system's name is replaced.
-describe("the Atelier case study (TG-08)", () => {
-  const atelier = portfolioData.caseStudies.find((study) => study.id === "atelier");
-  const walkthrough = collectBlocks(atelier).find((block) => block.type === "walkthrough");
-  const AGENT_KINDS = ["agent", "tool", "person"];
-
-  // The page states no number. Names with a digit stuck to a letter (W3C, mp4) are not figures, as
-  // on the Orion page. Numbers the page makes up from its own structure are stripped first: each
-  // phase's place among the twelve, the list numbering, the spoken phase names, the figure caption
-  // and the station numerals inside the drawing.
-  const DERIVED_NUMBERS = [
-    /\b(?:[1-9]|1[0-2]) of 12(?!\d)/g, // "Phase 3 of 12" and the readout's "3 of 12"
-    /\b[Ss]how phase (?:[1-9]|1[0-2]),/g, // the "show phase" buttons
-    /Fig 1/g, // the figure caption
-  ];
-
-  function numbersIn(text) {
-    let rest = text;
-    for (const pattern of DERIVED_NUMBERS) rest = rest.replace(pattern, " ");
-    return rest.match(/(?<![A-Za-z])\d+(?:\.\d+)?/g) ?? [];
-  }
-
-  // All the words a visitor reads or hears from the walkthrough once rendered: text, labels and titles.
-  function renderedWords() {
-    const { container, unmount } = render(createElement(WalkthroughBlock, { block: walkthrough }));
-    const numbering = [...container.querySelectorAll(".wt-n")].map((node) => node.textContent);
-    container.querySelectorAll(".wt-n, .iso-face-text").forEach((node) => node.remove());
-    const attributes = [...container.querySelectorAll("[aria-label], [title], [alt]")].flatMap((node) => [
-      node.getAttribute("aria-label"),
-      node.getAttribute("title"),
-      node.getAttribute("alt"),
-    ]);
-    const words = [container.textContent, ...attributes.filter(Boolean)].join("\n");
-    unmount();
-    return { words, numbering };
-  }
-
-  it("is unlisted, after the listed studies, with the words Ongoing project and no code link (D7, D8, owner brief 2026-10-21)", () => {
-    expect(portfolioData.caseStudies.map((study) => study.id).indexOf("atelier")).toBe(portfolioData.caseStudies.length - 1);
-    expect(atelier.listed).toBe(false);
-    expect(atelier.status).toBe("Ongoing project");
-    expect(atelier).not.toHaveProperty("codeLink");
-    expect(atelier.stats).toEqual([]);
-  });
-
-  it("states no number anywhere in its data (D6)", () => {
-    expect(collectStrings(atelier).flatMap(numbersIn)).toEqual([]);
-  });
-
-  it("states no number in what the walkthrough renders, and counts its twelve phases (D6)", () => {
-    const { words, numbering } = renderedWords();
-    expect(words).toContain("Phase 1 of 12");
-    expect(numbersIn(words)).toEqual([]);
-    expect(numbering).toEqual(Array.from({ length: 12 }, (_, index) => String(index + 1).padStart(2, "0")));
-  });
-
-  it("notices a figure that comes in from the sources, and lets a name with a digit in it pass (D6)", () => {
-    expect(numbersIn("It takes stills at phone 390, tablet 834, desktop 1440.")).toEqual(["390", "834", "1440"]);
-    expect(numbersIn("A score 1 to 10 for each rubric line.")).toEqual(["1", "10"]);
-    expect(numbersIn("Exits 1 when a blocking gate fails.")).toEqual(["1"]);
-    expect(numbersIn("Node 22.12 or newer, 16 finer steps and a grid of 120 pulsing dots.")).toEqual(["22.12", "16", "120"]);
-    expect(numbersIn("Playwright (Apache-2.0) and a scroll.mp4 in W3C Design Tokens.")).toEqual(["2.0"]);
-    expect(numbersIn("Phase 3 of 12, Show phase 4, and Fig 1.")).toEqual([]);
-  });
-
-  it("leaves out the sentences that use a banned word or state a number, and never reworded them (D6)", () => {
-    const text = collectStrings(atelier).join("\n");
-    expect(text).not.toMatch(/plugin|atelier:/i);
-    expect(text).not.toMatch(/Stage 0|built now/i);
-    expect(text).not.toMatch(/Exits|finer steps|pulsing dots|Node 22|Apache-2|Linear's homepage|about three seconds/);
-    expect(text).not.toMatch(/phone 390|tablet 834|desktop 1440|score 1 to 10|1 to 7|Before step 2/);
-  });
-
-  it("says my build pipeline where the sources name the build system (D6)", () => {
-    const text = collectStrings(atelier).join("\n");
-    expect(text).toMatch(/my build pipeline/i);
-  });
-
-  it("holds no repository address or link in the Atelier text (D8)", () => {
-    const text = collectStrings(atelier).join("\n");
-    expect(text).not.toMatch(/github\.com|https?:\/\//i);
-  });
-
-  it("holds a walkthrough block of twelve uniquely named phases in the studio's order (D10)", () => {
-    expect(walkthrough.figure).toBe("atelier-floor");
-    expect(walkthrough.autoplay).toBe(false);
-    expect(walkthrough.steps.map((step) => step.id)).toEqual([
-      "intake", "brief", "strategy", "ideas", "lanes", "rig", "critics", "pick", "refine", "library", "handoff", "visitors",
-    ]);
-    expect(walkthrough.glowStep).toBe("pick");
-    expect(walkthrough.steps.some((step) => step.id === walkthrough.glowStep)).toBe(true);
-  });
-
-  it("tags eleven phases built and the last one alone designed, and names where a person decides on three (D10)", () => {
-    const designed = walkthrough.steps.filter((step) => step.tag === "designed").map((step) => step.id);
-    expect(designed).toEqual(["visitors"]);
-    expect(walkthrough.steps.at(-1).id).toBe("visitors");
-    expect(walkthrough.steps.filter((step) => step.tag === "built")).toHaveLength(11);
-    expect(walkthrough.steps.filter((step) => typeof step.person === "string").map((step) => step.id)).toEqual(["brief", "pick", "handoff"]);
-    expect(walkthrough.legend.map((item) => item.term)).toEqual(["built", "designed", "a person decides"]);
-  });
-
-  it("gives every agent a name, a kind, a role and the next reader, and every phase a list of agents (D10)", () => {
-    let total = 0;
-    for (const step of walkthrough.steps) {
-      expect(step.label.length).toBeGreaterThan(0);
-      expect(step.does.length).toBeGreaterThan(0);
-      expect(Array.isArray(step.agents), step.id).toBe(true);
-      for (const agent of step.agents) {
-        total += 1;
-        expect(AGENT_KINDS).toContain(agent.kind);
-        for (const key of ["name", "role", "next"]) {
-          expect(agent[key]?.length, `${step.id} ${agent.name} ${key}`).toBeGreaterThan(0);
-        }
-        // Three lines name a tool of the host the studio runs on, so those sentences are left out whole and the card has no such row.
-        for (const key of ["reads", "writes"]) {
-          const left = ["Engineer writes", "The same lane, rig and critics writes", "Muhammad reads"].includes(`${agent.name} ${key}`);
-          if (left) expect(agent[key], `${agent.name} ${key}`).toBeUndefined();
-          else expect(agent[key]?.length, `${step.id} ${agent.name} ${key}`).toBeGreaterThan(0);
-        }
-      }
-    }
-    expect(total).toBe(16);
-    expect(walkthrough.steps.find((step) => step.id === "visitors").agents).toEqual([]);
-  });
-
-  it("carries every control, chrome and announcement string in the block, so no component holds words", () => {
-    for (const key of ["prev", "next", "replay", "skip", "show"]) expect(walkthrough.controls[key]).toBeTruthy();
-    expect(walkthrough.states.still).toBeTruthy();
-    for (const key of ["step", "agent"]) expect(walkthrough.announce[key]).toBeTruthy();
-    for (const key of ["stepOf", "person", "personInList", "who", "whoInOrder", "noAgents", "backTo", "reads", "writes", "next", "designedSuffix", "showAria"]) {
-      expect(walkthrough.labels[key], key).toBeTruthy();
-    }
-    expect(walkthrough.readout).toBeUndefined();
-  });
-});
-
-// Owner, 2026-10-21: the Orion walkthrough opens the page in place of the terms grid, and plays
-// 15% faster than the Atelier one.
-// 2026-10-25 (owner's split brief): the walkthrough moved to Fathom, after its opening problem;
-// Orion opens on where it sits, then the record, its tools, search, the daemon, its drawing, Auspex, lessons, the weight of the work and what's next.
-describe("Orion page order and pace", () => {
-  const orion = findCaseStudy("orion");
-
-  it("follows the brief's order", () => {
-    expect(orion.sections.map((section) => section.id)).toEqual(["loop", "record", "tools", "retrieval", "always-on", "architecture", "auspex", "lessons", "weight", "plan"]);
-  });
-
-  it("leaves Atelier's walkthrough at the default pace", () => {
-    expect(collectBlocks(findCaseStudy("atelier")).find((block) => block.type === "walkthrough").pace).toBeUndefined();
   });
 });
