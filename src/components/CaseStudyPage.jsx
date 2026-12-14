@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { portfolioData } from '../data/portfolioData';
 import NotFoundPage from '../pages/NotFoundPage';
@@ -9,7 +10,6 @@ import CaseStudyTable from './CaseStudyTable';
 import CaseStudyComparisonChart from './CaseStudyComparisonChart';
 import AgentOpsReplay from './AgentOpsReplay';
 import NarrationPlayer from './NarrationPlayer';
-import ContactFooter from './ContactFooter';
 import DeploymentSummary from './DeploymentSummary';
 import LiveCallDemo from './LiveCallDemo';
 
@@ -42,13 +42,11 @@ export default function CaseStudyPage() {
   if (position === -1) return <NotFoundPage />;
 
   const caseStudy = caseStudies[position];
-  const { previous, next } = neighboursOf(caseStudies, caseStudy);
   // A section flagged hidden stays in the data but is not shown.
   const shownSections = caseStudy.sections.filter((section) => !section.hidden);
 
   return (
-    <>
-      <main>
+    <main className="st-page">
         <CaseStudyHeader caseStudy={caseStudy} />
         {caseStudy.banner && <RetiredBanner text={caseStudy.banner} link={caseStudy.bannerLink} />}
 
@@ -66,13 +64,10 @@ export default function CaseStudyPage() {
         </div>
 
         {/* Page two: the deep dive. */}
-        <section aria-labelledby="deep-dive-heading" className="border-t border-line bg-surface">
-          <div className={`${pageClasses} pt-12 tab:pt-16`}>
-            <p className="st-eyebrow">The deep dive</p>
-            <h2 id="deep-dive-heading" className="st-h2 mt-3.5">
-              How it works, and how it was tested.
-            </h2>
-          </div>
+        <section aria-labelledby="deep-dive-heading" className="border-t border-line">
+          <h2 id="deep-dive-heading" className="st-sr">
+            How it works, and how it was tested
+          </h2>
           <div className={`${pageClasses} grid grid-cols-1 gap-8 pt-10 md:grid-cols-[220px_1fr] md:gap-12`}>
             <OnThisPageNav sections={shownSections} />
             <div className="flex min-w-0 flex-col gap-16 pb-16">
@@ -85,26 +80,8 @@ export default function CaseStudyPage() {
             </div>
           </div>
         </section>
-
-        <CaseStudyNeighbours previous={previous} next={next} />
-      </main>
-      <ContactFooter heading={caseStudy.contactHeading} />
-    </>
+    </main>
   );
-}
-
-// The listed case studies before and after this one, wrapping at both ends. A study with
-// `listed: false` is never offered as a neighbour; its own page points at the last and first
-// listed studies, so nothing links to an unlisted page.
-function neighboursOf(caseStudies, caseStudy) {
-  const listed = caseStudies.filter((study) => study.listed !== false);
-  const count = listed.length;
-  const position = listed.indexOf(caseStudy);
-  if (position === -1) return { previous: listed[count - 1], next: listed[0] };
-  return {
-    previous: listed[(position - 1 + count) % count],
-    next: listed[(position + 1) % count],
-  };
 }
 
 // The notice above a retired study's header. `link.text` must occur once in `text`; it becomes a
@@ -137,7 +114,6 @@ function CaseStudyHeader({ caseStudy }) {
   return (
     <header className="st-band st-band-study">
       <div className="st-wrap">
-        <p className="st-band-eyebrow">{caseStudy.eyebrow}</p>
         <h1>{caseStudy.title}</h1>
         <p className="st-band-lead">{caseStudy.intro}</p>
         <div className="st-band-actions">
@@ -147,15 +123,12 @@ function CaseStudyHeader({ caseStudy }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={githubSnapshotLabel(caseStudy.codeLink.label)}
-              className="st-btn st-btn-light"
+              className="st-pill"
             >
               View the code on GitHub
             </a>
           )}
           {!caseStudy.codeLink && caseStudy.status && <span className="st-band-status">{caseStudy.status}</span>}
-          <Link to="/work" className="st-band-back">
-            <span aria-hidden="true">←</span> All case studies
-          </Link>
         </div>
         {caseStudy.narration && <NarrationPlayer narration={caseStudy.narration} variant="band" />}
       </div>
@@ -183,17 +156,52 @@ function AtAGlanceAndStats({ caseStudy }) {
   );
 }
 
+// The section list beside the deep dive. It stays in view while the page scrolls, scrolls on its
+// own when it is taller than the window, and marks the section being read.
 function OnThisPageNav({ sections }) {
+  const current = useCurrentSection(sections);
   return (
-    <nav aria-label="On this page" className="flex flex-col gap-3 pt-2">
-      <span className="font-mono text-xs uppercase tracking-widest text-muted">On this page</span>
+    <nav aria-label="On this page" className="st-rail">
       {sections.map((section) => (
-        <a key={section.id} href={`#${section.id}`} className="text-sm text-muted transition-colors hover:text-ink">
+        <a
+          key={section.id}
+          href={`#${section.id}`}
+          aria-current={current === section.id ? 'location' : undefined}
+        >
           {section.heading}
         </a>
       ))}
     </nav>
   );
+}
+
+// The id of the last section whose top has passed the upper third of the window, or '' before
+// the first one.
+function useCurrentSection(sections) {
+  const [current, setCurrent] = useState('');
+
+  useEffect(() => {
+    const update = () => {
+      const line = window.innerHeight / 3;
+      let found = '';
+      for (const section of sections) {
+        const element = document.getElementById(section.id);
+        if (element && element.getBoundingClientRect().top <= line) found = section.id;
+      }
+      setCurrent(found);
+    };
+    // The first reading waits a frame, so hydrating the page schedules no update of its own.
+    const frame = requestAnimationFrame(update);
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [sections]);
+
+  return current;
 }
 
 // A section is `{ id, heading, eyebrow?, subtitle?, blocks }`; the subtitle is one line that
@@ -394,27 +402,10 @@ function SplitBlock({ table, stats }) {
 
 function Callout({ callout }) {
   return (
-    <div className="flex flex-col gap-3 rounded-[10px] border border-dark bg-dark p-9">
-      <p className="font-mono text-xs uppercase tracking-widest text-dark-muted">{callout.eyebrow}</p>
-      <p className="text-lg leading-relaxed text-dark-ink sm:text-xl">{callout.text}</p>
-      {callout.note && <p className="text-sm text-dark-muted">{callout.note}</p>}
+    <div className="st-callout">
+      <p className="st-mono">{callout.eyebrow}</p>
+      <p className="st-callout-text">{callout.text}</p>
+      {callout.note && <p className="st-callout-note">{callout.note}</p>}
     </div>
-  );
-}
-
-function CaseStudyNeighbours({ previous, next }) {
-  return (
-    <nav aria-label="Case studies" className="border-t border-line bg-surface">
-      <div className={`${pageClasses} flex flex-col gap-4 py-10 sm:flex-row sm:items-center sm:justify-between`}>
-        <Link to={`/work/${previous.id}`} rel="prev" className="flex flex-col gap-1">
-          <span className="font-mono text-xs uppercase tracking-widest text-muted">Previous</span>
-          <span className="font-display text-base font-semibold text-ink">{previous.title}</span>
-        </Link>
-        <Link to={`/work/${next.id}`} rel="next" className="flex flex-col gap-1 sm:items-end sm:text-right">
-          <span className="font-mono text-xs uppercase tracking-widest text-muted">Next case study</span>
-          <span className="font-display text-base font-semibold text-ink">{next.title}</span>
-        </Link>
-      </div>
-    </nav>
   );
 }

@@ -18,10 +18,13 @@ const indexHtmlText = fs.readFileSync(path.join(repositoryRoot, 'index.html'), '
 
 const GOOGLE_FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
+// Owner's redesign, 2026-12-14: Hanken Grotesk for text in three weights, Geist Mono for the
+// small labels in one.
 const EXPECTED_WEIGHT_IMPORTS = [
-  '@fontsource/inter/400.css',
-  '@fontsource/inter/500.css',
-  '@fontsource/inter/600.css',
+  '@fontsource/hanken-grotesk/400.css',
+  '@fontsource/hanken-grotesk/500.css',
+  '@fontsource/hanken-grotesk/600.css',
+  '@fontsource/geist-mono/400.css',
 ];
 
 describe('fonts (R131, R147, D19, ADR 0002)', () => {
@@ -30,6 +33,11 @@ describe('fonts (R131, R147, D19, ADR 0002)', () => {
     expect(packageJson.dependencies['@fontsource/ibm-plex-sans']).toBe('5.3.0');
     expect(packageJson.dependencies['@fontsource/ibm-plex-mono']).toBe('5.3.0');
     expect(packageJson.dependencies['@fontsource/space-grotesk']).toBe('5.3.0');
+  });
+
+  it('pins the two redesign families at exactly 5.3.1', () => {
+    expect(packageJson.dependencies['@fontsource/hanken-grotesk']).toBe('5.3.1');
+    expect(packageJson.dependencies['@fontsource/geist-mono']).toBe('5.3.1');
   });
 
   it('pins react and react-dom at exactly 19.3.0', () => {
@@ -42,7 +50,7 @@ describe('fonts (R131, R147, D19, ADR 0002)', () => {
     expect(packageJson.dependencies['thinking-orbs']).toBeUndefined();
   });
 
-  it('imports exactly the three Inter weight files in main.jsx and nothing else from @fontsource', () => {
+  it('imports exactly the four weight files the redesign uses in main.jsx and nothing else from @fontsource', () => {
     for (const weightImport of EXPECTED_WEIGHT_IMPORTS) {
       expect(mainJsxText).toContain(weightImport);
     }

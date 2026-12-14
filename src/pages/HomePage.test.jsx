@@ -6,185 +6,48 @@ import SiteLayout from '../components/SiteLayout';
 import HomePage from './HomePage';
 
 // G6, G12. Mounted inside SiteLayout, the way the site's route table does. The page is the
-// owner's 2026-12-03 redesign: a full-screen hero on AgentOps, About with How I work, the three
-// lead case studies with a button to all of them, Experience from the resume, then Contact.
+// owner's 2026-12-14 redesign: the About heading and its two paragraphs, with the AgentOps
+// picture beside them. Case studies and Experience are tabs of their own; no button repeats them.
 describe('HomePage', () => {
-  const { home, personal, caseStudies } = portfolioData;
+  const { home, personal } = portfolioData;
 
-  it('renders the hero heading and its two lines on AgentOps', () => {
+  it('opens on the About heading as the one h1, with its two paragraphs', () => {
     renderHomePage();
 
-    expect(screen.getByRole('heading', { level: 1, name: 'AI agents teams can trust.' })).toBeInTheDocument();
-    expect(screen.getByText(home.hero.sub)).toBeInTheDocument();
-    expect(home.hero.sub).toBe(
-      'AgentOps investigates an outage, proposes a fix with evidence, and waits for a person to approve.',
-    );
+    const headings = within(screen.getByRole('main')).getAllByRole('heading');
+    expect(headings).toHaveLength(1);
+    expect(headings[0]).toHaveProperty('tagName', 'H1');
+    expect(headings[0]).toHaveTextContent(home.about.heading);
+    for (const paragraph of home.about.paragraphs) expect(screen.getByText(paragraph)).toBeInTheDocument();
   });
 
-  it('gives the hero two buttons: the AgentOps case study, and its public code in a new tab', () => {
+  it('holds the moving picture, hidden from assistive tech, with one sentence saying what it shows', () => {
     renderHomePage();
 
-    const hero = within(screen.getByRole('heading', { level: 1 }).closest('section'));
-    const links = hero.getAllByRole('link');
-    expect(links).toHaveLength(2);
-    expect(hero.getByRole('link', { name: 'Read the case study' })).toHaveAttribute('href', '/work/agentops');
-    const code = hero.getByRole('link', { name: /View the code/ });
-    expect(code).toHaveAttribute('href', personal.repositories.agentops);
-    expect(code).toHaveAttribute('target', '_blank');
-    expect(code).toHaveAttribute('rel', 'noopener noreferrer');
+    const main = screen.getByRole('main');
+    expect(main.querySelector('canvas')).toHaveAttribute('aria-hidden', 'true');
+    expect(within(main).getByText(home.hero.scene.description)).toHaveClass('st-sr');
   });
 
-  it('holds the moving picture in the hero, hidden from assistive tech, with one sentence saying what it shows', () => {
+  it('adds no buttons to the case studies or the code; the tabs and the bar do that', () => {
     renderHomePage();
 
-    const hero = screen.getByRole('heading', { level: 1 }).closest('section');
-    expect(hero.querySelector('canvas')).toHaveAttribute('aria-hidden', 'true');
-    expect(within(hero).getByText(home.hero.scene.description)).toBeInTheDocument();
+    const main = within(screen.getByRole('main'));
+    expect(main.queryByRole('link', { name: /case stud/i })).toBeNull();
+    expect(main.queryByRole('link', { name: /view the code/i })).toBeNull();
+    expect(main.queryByRole('button')).toBeNull();
   });
 
-  it('shows no trusted-by line, customer logos, eyebrow or caption in the hero', () => {
+  it('keeps LinkedIn, GitHub, email and More about me in the page for phones, where the bar hides them', () => {
     renderHomePage();
 
-    const hero = screen.getByRole('heading', { level: 1 }).closest('section');
-    expect(hero.querySelectorAll('img')).toHaveLength(0);
-    expect(within(hero).queryByText(/trusted by/i)).toBeNull();
-    expect(hero.querySelectorAll('p:not(.st-sr)')).toHaveLength(1);
-  });
-
-  it('shows no AgentOps replay on the home page', () => {
-    renderHomePage();
-
-    expect(screen.queryByRole('region', { name: /replay/i })).toBeNull();
-    expect(screen.queryByRole('tab')).toBeNull();
-  });
-
-  it('orders the sections hero, About, case studies, Experience, Contact', () => {
-    renderHomePage();
-
-    const order = [
-      screen.getByRole('heading', { level: 1 }),
-      document.getElementById('about'),
-      document.getElementById('work'),
-      document.getElementById('experience'),
-      document.getElementById('contact'),
-    ];
-    for (const element of order) expect(element).not.toBeNull();
-    for (let index = 0; index < order.length - 1; index += 1) {
-      expect(order[index].compareDocumentPosition(order[index + 1]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    }
-  });
-
-  it('renders About and How I work in the same section, with the four principles', () => {
-    renderHomePage();
-
-    const about = within(document.getElementById('about'));
-    expect(about.getByRole('heading', { level: 2, name: home.about.heading })).toBeInTheDocument();
-    for (const paragraph of home.about.paragraphs) expect(about.getByText(paragraph)).toBeInTheDocument();
-    expect(about.getByRole('heading', { level: 2, name: 'How I work' })).toBeInTheDocument();
-    expect(about.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)).toEqual([
-      'Find the step everyone waits on',
-      "Connect what's already there",
-      'Put the rules in code',
-      'Measure before claiming',
-    ]);
-    for (const item of home.principles.items) expect(about.getByText(item.text)).toBeInTheDocument();
-  });
-
-  it('shows three case study cards, AgentOps, Agent Access Gateway and CasePilot, and no other study', () => {
-    renderHomePage();
-
-    const work = document.getElementById('work');
-    const cardLinks = [...work.querySelectorAll('a.st-card')].map((link) => link.getAttribute('href'));
-    expect(cardLinks).toEqual(['/work/agentops', '/work/agent-access-gateway', '/work/casepilot']);
-    for (const study of caseStudies) {
-      if (home.caseStudiesIntro.featured.includes(study.id)) continue;
-      expect(work.querySelector(`a[href="/work/${study.id}"]`), study.id).toBeNull();
-    }
-  });
-
-  it('puts one clear button to the dedicated case studies page beside the section heading', () => {
-    renderHomePage();
-
-    const work = within(document.getElementById('work'));
-    expect(work.getByRole('heading', { level: 2, name: home.caseStudiesIntro.heading })).toBeInTheDocument();
-    const all = work.getByRole('link', { name: /All case studies/ });
-    expect(all).toHaveAttribute('href', '/work');
-    expect(all).toHaveClass('st-btn-royal');
-  });
-
-  it('shows no standalone card for Flywheel, Fathom, SourceLens or Foothold (owner brief 2026-11-24)', () => {
-    renderHomePage();
-
-    for (const name of ['Flywheel', 'Fathom', 'SourceLens', 'Foothold']) {
-      expect(screen.queryByRole('heading', { name: new RegExp(name) })).toBeNull();
-    }
-  });
-
-  it('renders the four experience roles from the resume, the first one open', () => {
-    renderHomePage();
-
-    const experience = document.getElementById('experience');
-    const headings = within(experience).getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent);
-    expect(headings).toEqual([
-      'Data Engineer · Apple Maps',
-      'Software Engineer · Neural Newsletters',
-      'AI Instructor · edX',
-      'Software Consultant · Freelance',
-    ]);
-    const roles = [...experience.querySelectorAll('details')];
-    expect(roles.map((role) => role.open)).toEqual([true, false, false, false]);
-  });
-
-  it('writes every highlight into the page, labelled where the resume labels it, so a closed role is still readable without script', () => {
-    renderHomePage();
-
-    const experience = document.getElementById('experience');
-    for (const role of home.experience.roles) {
-      for (const highlight of role.highlights) {
-        expect(experience.textContent).toContain(highlight.text);
-        if (highlight.label) expect(experience.textContent).toContain(`${highlight.label}: ${highlight.text}`);
-      }
-    }
-    expect([...experience.querySelectorAll('li b')].map((label) => label.textContent.trim())).toEqual([
-      'Decision Support Agent:',
-      'Enterprise Integration:',
-      'Reliability:',
-      'Automation:',
-      'Pipeline Recovery:',
-      'Performance:',
-    ]);
-  });
-
-  it('shows both degrees under the roles, one per line', () => {
-    renderHomePage();
-
-    const line = document.querySelector('#experience .st-edu');
-    expect(line).toHaveTextContent('B.S. Computer Science · UT Dallas · 2022');
-    expect(line).toHaveTextContent('A.A.S. Business Admin · Austin Community College · 2020');
-  });
-
-  it('keeps a single h1 first, with every other heading an h2 or h3 and no level skipped', () => {
-    renderHomePage();
-
-    const levels = screen.getAllByRole('heading').map((heading) => Number(heading.tagName[1]));
-
-    expect(levels[0]).toBe(1);
-    expect(levels.filter((level) => level === 1)).toHaveLength(1);
-    expect(levels.slice(1).every((level) => level === 2 || level === 3)).toBe(true);
-    expect(levels[1]).toBe(2);
-  });
-
-  it('ends with the contact footer: the heading, then email, LinkedIn and GitHub', () => {
-    renderHomePage();
-
-    const footer = within(screen.getByRole('contentinfo'));
-    expect(footer.getByRole('heading', { level: 2, name: home.contact.heading })).toBeInTheDocument();
-    expect(footer.getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual([
-      `mailto:${personal.email}`,
+    const row = within(screen.getByRole('main').querySelector('.st-home-links'));
+    expect(row.getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual([
       personal.linkedin,
       personal.github,
+      `mailto:${personal.email}`,
+      '/about',
     ]);
-    expect(footer.getByText(personal.location)).toBeInTheDocument();
   });
 
   it('has no resume control anywhere on the page', () => {
@@ -210,7 +73,6 @@ function renderHomePage() {
       <Routes>
         <Route element={<SiteLayout />}>
           <Route index element={<HomePage />} />
-          <Route path="work/:slug" element={<div>Stub outlet</div>} />
         </Route>
       </Routes>
     </MemoryRouter>,

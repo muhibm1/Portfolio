@@ -28,12 +28,12 @@ describe('route table (E2)', () => {
     );
   });
 
-  it('renders the not-found page with links to / and /work for an unknown slug', () => {
+  it('renders the not-found page for an unknown slug, with the tabs to / and /work still in reach', () => {
     renderAppAt('/work/no-such');
 
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Page not found');
-    const main = within(screen.getByRole('main'));
-    expect(main.getByRole('link', { name: /home/i })).toHaveAttribute('href', '/');
-    expect(main.getByRole('link', { name: /work/i })).toHaveAttribute('href', '/work');
+    const tabs = within(screen.getByRole('navigation', { name: 'Main' }));
+    expect(tabs.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
+    expect(tabs.getByRole('link', { name: 'Case studies' })).toHaveAttribute('href', '/work');
   });
 });

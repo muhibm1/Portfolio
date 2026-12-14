@@ -11,8 +11,10 @@ const NOT_FOUND_TEXT = 'Page not found';
 
 /** The distinctive text each served path renders, used to prove that path's real markup came back. */
 function distinctiveTextFor(path) {
-  if (path === '/') return portfolioData.home.hero.heading;
-  if (path === '/work') return portfolioData.home.caseStudiesIntro.lead;
+  if (path === '/') return portfolioData.home.about.heading;
+  if (path === '/work') return portfolioData.caseStudies[0].row.name;
+  if (path === '/experience') return portfolioData.home.experience.where;
+  if (path === '/about') return portfolioData.home.aboutPage.heading;
   const caseStudy = portfolioData.caseStudies.find((study) => `/work/${study.id}` === path);
   return caseStudy.title;
 }

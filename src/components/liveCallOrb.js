@@ -27,8 +27,8 @@ export function drawOrb(ctx, { size, t, state, level = 0, still = false }) {
   // The halo: wider and brighter while the agent speaks.
   const haloReach = r * (1.45 + (state === 'speaking' ? voice * 0.5 : 0));
   const halo = ctx.createRadialGradient(cx, cy, r * 0.8, cx, cy, haloReach);
-  halo.addColorStop(0, 'rgba(143,168,255,0.35)');
-  halo.addColorStop(1, 'rgba(143,168,255,0)');
+  halo.addColorStop(0, 'rgba(237,237,234,0.18)');
+  halo.addColorStop(1, 'rgba(237,237,234,0)');
   ctx.fillStyle = halo;
   ctx.beginPath();
   ctx.arc(cx, cy, haloReach, 0, Math.PI * 2);
@@ -36,9 +36,9 @@ export function drawOrb(ctx, { size, t, state, level = 0, still = false }) {
 
   // The sphere itself.
   const body = ctx.createRadialGradient(cx - r * 0.35, cy - r * 0.4, r * 0.1, cx, cy, r);
-  body.addColorStop(0, '#a9bcff');
-  body.addColorStop(0.45, '#2348d8');
-  body.addColorStop(1, '#0c1c5c');
+  body.addColorStop(0, '#f4f4f1');
+  body.addColorStop(0.45, '#8f8e88');
+  body.addColorStop(1, '#2a2a2d');
   ctx.fillStyle = body;
   ctx.beginPath();
   ctx.arc(cx, cy, r, 0, Math.PI * 2);
@@ -51,9 +51,9 @@ export function drawOrb(ctx, { size, t, state, level = 0, still = false }) {
   ctx.clip();
   const turn = still ? 0 : t * DRIFT[state] * Math.PI * 2;
   const blobs = [
-    { phase: 0, reach: 0.45, size: 0.75, colour: '143,168,255' },
-    { phase: 2.1, reach: 0.5, size: 0.6, colour: '233,238,252' },
-    { phase: 4.2, reach: 0.4, size: 0.7, colour: '26,54,168' },
+    { phase: 0, reach: 0.45, size: 0.75, colour: '237,237,234' },
+    { phase: 2.1, reach: 0.5, size: 0.6, colour: '255,255,255' },
+    { phase: 4.2, reach: 0.4, size: 0.7, colour: '63,174,106' },
   ];
   for (const blob of blobs) {
     const angle = turn + blob.phase;
@@ -72,7 +72,7 @@ export function drawOrb(ctx, { size, t, state, level = 0, still = false }) {
   ctx.restore();
 
   // A soft rim so the sphere reads as glass.
-  ctx.strokeStyle = 'rgba(233,238,252,0.35)';
+  ctx.strokeStyle = 'rgba(237,237,234,0.3)';
   ctx.lineWidth = Math.max(1, size * 0.006);
   ctx.beginPath();
   ctx.arc(cx, cy, r - ctx.lineWidth, 0, Math.PI * 2);
@@ -80,7 +80,7 @@ export function drawOrb(ctx, { size, t, state, level = 0, still = false }) {
 
   // Listening: a ring that follows the caller's voice.
   if (state === 'listening') {
-    ctx.strokeStyle = `rgba(35,72,216,${0.18 + voice * 0.5})`;
+    ctx.strokeStyle = `rgba(237,237,234,${0.18 + voice * 0.5})`;
     ctx.lineWidth = Math.max(1.5, size * 0.01);
     ctx.beginPath();
     ctx.arc(cx, cy, r * (1.18 + voice * 0.25), 0, Math.PI * 2);
@@ -93,7 +93,7 @@ export function drawOrb(ctx, { size, t, state, level = 0, still = false }) {
     const orbit = r * 1.28;
     for (let i = 0; i < count; i += 1) {
       const a = (still ? 0 : t * (state === 'thinking' ? 2.4 : 1.6)) + (i * Math.PI * 2) / count;
-      ctx.fillStyle = state === 'thinking' ? '#2348d8' : '#8fa8ff';
+      ctx.fillStyle = state === 'thinking' ? '#8f8e88' : '#ededea';
       ctx.beginPath();
       ctx.arc(cx + Math.cos(a) * orbit, cy + Math.sin(a) * orbit, size * 0.018, 0, Math.PI * 2);
       ctx.fill();
