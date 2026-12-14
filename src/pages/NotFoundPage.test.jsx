@@ -3,31 +3,20 @@ import { MemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
 import NotFoundPage from './NotFoundPage';
 
+// Owner's redesign, 2026-12-14: the page says only that nothing is here. The tabs in the bottom
+// bar (SiteLayout) take the visitor home or to the case studies, so the page adds no buttons.
 describe('NotFoundPage', () => {
-  it('shows a level-one heading saying the page was not found, inside the blue band the header sits over', () => {
+  it('shows a level-one heading saying the page was not found, and one line under it', () => {
     renderNotFoundPage();
 
-    const heading = screen.getByRole('heading', { level: 1, name: /not found/i });
-    expect(heading).toBeInTheDocument();
-    expect(heading.closest('.st-band')).not.toBeNull();
-    expect(document.querySelector('main').firstElementChild).toHaveClass('st-band');
+    expect(screen.getByRole('heading', { level: 1, name: /not found/i })).toBeInTheDocument();
+    expect(screen.getByText('There is no page at this address.')).toBeInTheDocument();
   });
 
-  it('links back to the home page and to the work index with the site\'s buttons', () => {
+  it('adds no links of its own', () => {
     renderNotFoundPage();
 
-    const homeLink = screen.getByRole('link', { name: 'Back to home' });
-    const workLink = screen.getByRole('link', { name: 'Browse all work' });
-    expect(homeLink).toHaveAttribute('href', '/');
-    expect(workLink).toHaveAttribute('href', '/work');
-    expect(homeLink).toHaveClass('st-btn');
-    expect(workLink).toHaveClass('st-btn');
-  });
-
-  it('renders the contact footer', () => {
-    renderNotFoundPage();
-
-    expect(screen.getByRole('contentinfo')).toHaveAttribute('id', 'contact');
+    expect(screen.queryAllByRole('link')).toHaveLength(0);
   });
 });
 

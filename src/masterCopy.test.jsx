@@ -22,7 +22,8 @@ const INTEGRATION_SENTENCE =
   'The judgment behind these requests is covered in the decision support agent case study. This one is about what happens after the decision is made.';
 const THROUGHPUT_SENTENCE = 'It came from removing the investigation in front of it.';
 // 2026-12-03 (owner): the redesign's headline; the description tags carry home.metaDescription.
-const HERO_HEADING = 'AI agents teams can trust.';
+// Owner's redesign, 2026-12-14: the home page opens on the About heading.
+const HERO_HEADING = portfolioData.home.about.heading;
 const HERO_LEAD = portfolioData.home.metaDescription;
 
 // The master document's item 1 and item 2 list.
@@ -95,8 +96,8 @@ function gateStepCountInData(path) {
 }
 
 describe('master copy served on every route (2026-10-08)', () => {
-  it('serves all ten routes, the home page, the work list and eight case studies (owner brief 2026-11-24: the study, CasePilot and ClearLedger added; Flywheel and Fathom moved into the study; 2026-12-05: the access gateway, the phone agent and permission aware search added; 2026-12-14: Esper, Orion and Atelier dropped)', () => {
-    expect(sitePagePaths()).toHaveLength(10);
+  it('serves all twelve routes, the home page, the work list and eight case studies, Experience and More about me (owner brief 2026-11-24: the study, CasePilot and ClearLedger added; Flywheel and Fathom moved into the study; 2026-12-05: the access gateway, the phone agent and permission aware search added; 2026-12-14: Esper, Orion and Atelier dropped, the two tab pages added)', () => {
+    expect(sitePagePaths()).toHaveLength(12);
   });
 
   it('renders six decision steps with Reviewer decides as the only dark human gate (R5, item 5)', () => {

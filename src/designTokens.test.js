@@ -32,8 +32,8 @@ describe('the Look is one set of variables for every visitor (owner redesign 202
     }
   });
 
-  it('declares color-scheme light', () => {
-    expect(LIGHT_BLOCK).toMatch(/color-scheme:\s*light/);
+  it('declares color-scheme dark (owner redesign 2026-12-14)', () => {
+    expect(LIGHT_BLOCK).toMatch(/color-scheme:\s*dark/);
   });
 
   it('carries no dark set in any stylesheet, so a system or saved dark setting cannot change the page', () => {
@@ -84,16 +84,16 @@ describe('Tailwind reads the Look through variables (TG-06)', () => {
 });
 
 describe('type, focus and motion rules', () => {
-  it('names Inter in all three family stacks', () => {
-    expect(THEME_BLOCK).toMatch(/--font-sans:\s*["']?Inter/i);
-    expect(THEME_BLOCK).toMatch(/--font-mono:\s*["']?Inter/i);
-    expect(THEME_BLOCK).toMatch(/--font-display:\s*["']?Inter/i);
+  it('names Hanken Grotesk for text and Geist Mono for labels in the family stacks', () => {
+    expect(THEME_BLOCK).toMatch(/--font-sans:\s*["']?Hanken Grotesk/i);
+    expect(THEME_BLOCK).toMatch(/--font-mono:\s*["']?Geist Mono/i);
+    expect(THEME_BLOCK).toMatch(/--font-display:\s*["']?Hanken Grotesk/i);
   });
 
-  it('names the same family in the Look variables', () => {
-    expect(light.display).toMatch(/^"Inter"/);
-    expect(light.body).toMatch(/^"Inter"/);
-    expect(light.mono).toMatch(/^"Inter"/);
+  it('names the same families in the Look variables', () => {
+    expect(light.display).toMatch(/^"Hanken Grotesk"/);
+    expect(light.body).toMatch(/^"Hanken Grotesk"/);
+    expect(light.mono).toMatch(/^"Geist Mono"/);
   });
 
   it('declares a global :focus-visible rule with an outline', () => {

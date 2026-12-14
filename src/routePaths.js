@@ -3,9 +3,9 @@
 
 const SAFE_SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
-/** / then /work then /work/<id> for each case study, in data order. Throws on an unsafe id. */
+/** /, /work, /work/<id> for each case study in data order, then /experience and /about. Throws on an unsafe id. */
 export function staticRoutePaths(caseStudies) {
-  return ['/', '/work', ...caseStudies.map((study) => `/work/${validatedSlug(study.id)}`)];
+  return ['/', '/work', ...caseStudies.map((study) => `/work/${validatedSlug(study.id)}`), '/experience', '/about'];
 }
 
 function validatedSlug(id) {

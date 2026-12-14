@@ -15,10 +15,9 @@ describe('CaseStudyPage', () => {
   });
 
   describe.each(caseStudies)('the $id case study (G10)', (study) => {
-    it('renders the eyebrow, heading and lead', () => {
+    it('renders the heading and lead (owner redesign 2026-12-14: no eyebrow over the title)', () => {
       renderCaseStudyAt(`/work/${study.id}`);
 
-      expect(screen.getByText(study.eyebrow)).toBeInTheDocument();
       expect(screen.getByRole('heading', { level: 1, name: study.title })).toBeInTheDocument();
       expect(screen.getByText(study.intro)).toBeInTheDocument();
     });
@@ -84,10 +83,12 @@ describe('CaseStudyPage', () => {
       }
     });
 
-    it('shows the contact band heading', () => {
+    it('carries no contact band, back link or next study link; the bottom bar does that work', () => {
       renderCaseStudyAt(`/work/${study.id}`);
 
-      expect(screen.getByRole('heading', { name: study.contactHeading })).toBeInTheDocument();
+      expect(screen.queryByRole('heading', { name: study.contactHeading })).toBeNull();
+      expect(screen.queryByRole('link', { name: /all case studies/i })).toBeNull();
+      expect(document.querySelector('a[rel="prev"], a[rel="next"]')).toBeNull();
     });
 
     it('never shows a tab role or the removed simulator link', () => {
@@ -205,38 +206,14 @@ describe('CaseStudyPage', () => {
 
   const listed = caseStudies.filter((study) => study.listed !== false);
 
-  it('links from the first listed case study back to the last listed one and on to the second', () => {
-    renderCaseStudyAt(`/work/${listed[0].id}`);
-
-    expect(prevLink()).toHaveAttribute('href', `/work/${listed[listed.length - 1].id}`);
-    expect(nextLink()).toHaveAttribute('href', `/work/${listed[1].id}`);
-  });
-
-  it('links from the last listed case study on to the first', () => {
-    renderCaseStudyAt(`/work/${listed[listed.length - 1].id}`);
-
-    expect(nextLink()).toHaveAttribute('href', `/work/${listed[0].id}`);
-  });
-
-  it('points a middle case study at its immediate listed neighbours', () => {
-    renderCaseStudyAt(`/work/${listed[1].id}`);
-
-    expect(prevLink()).toHaveAttribute('href', `/work/${listed[0].id}`);
-    expect(nextLink()).toHaveAttribute('href', `/work/${listed[2].id}`);
-  });
-
   it.each(caseStudies.filter((study) => study.listed === false).map((study) => study.id))(
-    'never links to the unlisted %s page from another page, and points its own neighbours at listed pages',
+    'never links to the unlisted %s page from another page',
     (slug) => {
       for (const study of listed) {
         const { unmount } = renderCaseStudyAt(`/work/${study.id}`);
         expect(document.querySelectorAll(`a[href="/work/${slug}"]`)).toHaveLength(0);
         unmount();
       }
-
-      renderCaseStudyAt(`/work/${slug}`);
-      expect(prevLink()).toHaveAttribute('href', `/work/${listed[listed.length - 1].id}`);
-      expect(nextLink()).toHaveAttribute('href', `/work/${listed[0].id}`);
     },
   );
 
@@ -253,13 +230,6 @@ describe('CaseStudyPage', () => {
     for (const key of keys) {
       expect(within(summary).getByText(study.deploymentSummary[key])).toBeInTheDocument();
     }
-  });
-
-  it('mails the contact band to personal.email', () => {
-    renderCaseStudyAt(`/work/${caseStudies[0].id}`);
-
-    const emailLink = screen.getByRole('link', { name: new RegExp(personal.email) });
-    expect(emailLink).toHaveAttribute('href', `mailto:${personal.email}`);
   });
 
   it('renders the not-found page for an unknown slug', () => {
@@ -349,12 +319,4 @@ function renderCaseStudyAt(path) {
       </Routes>
     </MemoryRouter>,
   );
-}
-
-function prevLink() {
-  return screen.getByRole('link', { name: /^previous/i });
-}
-
-function nextLink() {
-  return screen.getByRole('link', { name: /next case study/i });
 }

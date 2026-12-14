@@ -20,6 +20,8 @@ export function pageMetaFor(pathname) {
 
   if (path === '/') return homeMeta();
   if (path === '/work') return workIndexMeta();
+  if (path === '/experience') return experienceMeta();
+  if (path === '/about') return aboutMeta();
 
   const caseStudy = portfolioData.caseStudies.find((study) => `/work/${study.id}` === path);
   if (caseStudy) return caseStudyMeta(caseStudy);
@@ -70,6 +72,24 @@ function workIndexMeta() {
     title: `Case studies | ${SITE_NAME}`,
     description: portfolioData.home.caseStudiesIntro.lead,
     canonical: `${SITE_URL}work/`,
+    ogImage: OG_IMAGE,
+  };
+}
+
+function experienceMeta() {
+  return {
+    title: `Experience | ${SITE_NAME}`,
+    description: portfolioData.home.experience.metaDescription,
+    canonical: `${SITE_URL}experience/`,
+    ogImage: OG_IMAGE,
+  };
+}
+
+function aboutMeta() {
+  return {
+    title: `More about me | ${SITE_NAME}`,
+    description: portfolioData.home.aboutPage.metaDescription,
+    canonical: `${SITE_URL}about/`,
     ogImage: OG_IMAGE,
   };
 }

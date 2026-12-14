@@ -6,11 +6,11 @@
 
 const SPEED = 52; // pixels a second, on both sides of the node
 const CANVAS_PAD = 64; // the canvas reaches this far past the stage, so nothing is clipped
-const FONT = '"Inter", sans-serif';
+const FONT = '"Hanken Grotesk", sans-serif';
 const MESSAGE_GAP = '        ';
 const OUTPUT_GAP = '      ';
 const CHIP_EVERY_MS = 2600;
-const COLOR = { line: '#cfdcff', text: '#b4c3f0', accent: '#8fa8ff', label: '#97a5d1' };
+const COLOR = { line: 'rgba(237,237,234,.16)', text: '#8f8e88', accent: '#edede9', label: '#77766f' };
 const ICONS = {
   alert: { rects: [], paths: ['M6 16v-5a6 6 0 0 1 12 0v5l1.5 2.5h-15z', 'M10 21h4'] },
   log: { rects: [[4, 3, 16, 18, 3]], paths: ['M8 8h8M8 12h8M8 16h5'] },

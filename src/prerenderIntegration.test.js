@@ -15,9 +15,11 @@ const SHELL_HTML =
   '</head><body><div id="root"></div></body></html>';
 
 function distinctiveTextFor(path) {
-  if (path === '/') return portfolioData.home.hero.heading;
-  // The page's lead, which holds no character React escapes in markup.
-  if (path === '/work') return portfolioData.home.caseStudiesIntro.lead;
+  if (path === '/') return portfolioData.home.about.heading;
+  // Names that hold no character React escapes in markup.
+  if (path === '/work') return portfolioData.caseStudies[0].row.name;
+  if (path === '/experience') return portfolioData.home.experience.where;
+  if (path === '/about') return portfolioData.home.aboutPage.heading;
   const caseStudy = portfolioData.caseStudies.find((study) => `/work/${study.id}` === path);
   return caseStudy.title;
 }

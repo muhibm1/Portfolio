@@ -124,6 +124,8 @@ export const portfolioData = {
       eyebrow: "Experience",
       heading: "Where the work happened.",
       lead: "Open any role for the highlights.",
+      where: "Based in Austin, TX. Open to relocation.",
+      metaDescription: "Roles, highlights and education: data engineering at Apple Maps and AI deployment work.",
       roles: [
         {
           company: "Apple Maps",
@@ -190,6 +192,13 @@ export const portfolioData = {
         { degree: "B.S. Computer Science · UT Dallas", date: "2022" },
         { degree: "A.A.S. Business Admin · Austin Community College", date: "2020" },
       ],
+    },
+
+    // The page behind "More about me" in the bottom bar. A placeholder until the owner writes it.
+    aboutPage: {
+      heading: "More about me",
+      text: "Coming soon.",
+      metaDescription: "More about Muhammad Muhibullah.",
     },
 
     contact: {

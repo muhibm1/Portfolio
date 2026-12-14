@@ -1,29 +1,32 @@
 import { useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router';
 import { pageMetaFor } from '../pageMeta';
+import Intro from './Intro';
+import SiteBar from './SiteBar';
 import SiteHeader from './SiteHeader';
 
 /**
- * The frame around every route: the header, then the page's own content. Each page renders its
- * own <main> and, where it has one, its own footer, so the Outlet is not wrapped in either.
+ * The frame around every route: the opening on the home page, the name at the top, the page's own
+ * content and the bar at the bottom. Each page renders its own <main>.
  */
 export default function SiteLayout() {
-  usePageTitle();
+  const { pathname } = useLocation();
+  usePageTitle(pathname);
   useScrollToTopOnNewPage();
 
   return (
     <div className="min-h-screen bg-page font-sans text-ink antialiased selection:bg-ink selection:text-on-ink">
+      {pathname === '/' && <Intro />}
       <SiteHeader />
       <Outlet />
+      <SiteBar />
     </div>
   );
 }
 
 // The tab title follows route changes, sourced from the same per-route meta the prerender
 // script uses for the built page's <title> (src/pageMeta.js).
-function usePageTitle() {
-  const { pathname } = useLocation();
-
+function usePageTitle(pathname) {
   useEffect(() => {
     document.title = pageMetaFor(pathname).title;
   }, [pathname]);

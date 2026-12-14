@@ -20,13 +20,14 @@ recruiters. No backend, no database, no auth, no visitor data collection.
    `src/entry-server.jsx`, writing each page's own markup and, from `src/pageMeta.js`, its title,
    description, canonical link and Open Graph and Twitter tags into the served HTML; `src/main.jsx`
    then hydrates that markup in the browser instead of rendering from empty.
-2. `src/App.jsx` is the route table: home, `/work` and each `/work/:slug` case study render inside
-   `SiteLayout`, which supplies the header, the mobile menu and the footer on every route.
+2. `src/App.jsx` is the route table: home, `/work`, each `/work/:slug` case study, `/experience`
+   and `/about` render inside `SiteLayout`, which supplies the opening on the home page, the name
+   at the top and the tab bar at the bottom on every route.
 3. Every page and section is one default-exported component in `src/pages/` or
    `src/components/`, one file each.
 4. All copy, metrics and case studies come from `src/data/portfolioData.js`.
    Nothing is fetched at runtime.
-5. The only outbound calls are the self-hosted Inter typeface (served from
+5. The only outbound calls are the self-hosted Hanken Grotesk and Geist Mono typefaces (served from
    this site, not Google), a LinkedIn link, `mailto:` links, and the live call on the phone
    support agent study, which connects to ElevenLabs (`api.elevenlabs.io`) only after a visitor
    presses Call. Full detail in `docs/sdlc/codebase-map.md`.
@@ -36,8 +37,8 @@ recruiters. No backend, no database, no auth, no visitor data collection.
 - Branches: `wh/<change-id>`; commits: conventional
 - Content changes go in `src/data/portfolioData.js`, never inline in a component
 - Styling is Tailwind utility classes in JSX; shared tokens and keyframes in `src/index.css`.
-  The header, hero, home sections, case-study rows and footer use the `st-` classes in
-  `src/site.css`; colours come from the variables in `src/look.css` (one look, no dark set)
+  The frame, the pages and the case-study page use the `st-` classes in `src/site.css`; colours
+  come from the variables in `src/look.css` (one dark look for every visitor, 2026-12-14)
 - Tests, when they exist, live next to the component as `*.test.jsx`; never edit a test to make
   it pass
 - No analytics, cookies, tracking pixels, embedded widgets or hosted forms. Ever.

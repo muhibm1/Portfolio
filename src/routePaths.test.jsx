@@ -17,7 +17,7 @@ const appSourcePath = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
 const BAD_IDS = ['../x', 'a/b', 'A-B', 'a b', ''];
 
 describe('staticRoutePaths', () => {
-  it('returns / then /work then /work/<id> for each of the eight case studies in data order (owner brief 2026-11-24; Esper, Orion and Atelier dropped 2026-12-14)', () => {
+  it('returns / then /work then /work/<id> for each of the eight case studies in data order, then /experience and /about (owner brief 2026-11-24; Esper, Orion and Atelier dropped and the two tab pages added 2026-12-14)', () => {
     expect(staticRoutePaths(portfolioData.caseStudies)).toEqual([
       '/',
       '/work',
@@ -29,6 +29,8 @@ describe('staticRoutePaths', () => {
       '/work/building-around-a-model',
       '/work/agentops',
       '/work/apple-decision-support-agent',
+      '/experience',
+      '/about',
     ]);
   });
 
@@ -53,7 +55,7 @@ describe('staticRoutePaths', () => {
     }
   });
 
-  it('covers exactly the route patterns App.jsx defines, index, work, work/:slug and * (GC3)', () => {
+  it('covers exactly the route patterns App.jsx defines, index, work, work/:slug, experience, about and * (GC3)', () => {
     const appSource = fs.readFileSync(appSourcePath, 'utf8');
     const routeTags = appSource.match(/<Route\b[^>]*\/?>/g) ?? [];
 
@@ -64,11 +66,11 @@ describe('staticRoutePaths', () => {
       .map((match) => match[1]);
 
     expect(indexRoutes).toHaveLength(1);
-    expect(new Set(pathValues)).toEqual(new Set(['work', 'work/:slug', '*']));
+    expect(new Set(pathValues)).toEqual(new Set(['work', 'work/:slug', 'experience', 'about', '*']));
   });
 
-  it('returns / and /work for an empty case-study list (EG3)', () => {
-    expect(staticRoutePaths([])).toEqual(['/', '/work']);
+  it('returns /, /work, /experience and /about for an empty case-study list (EG3)', () => {
+    expect(staticRoutePaths([])).toEqual(['/', '/work', '/experience', '/about']);
   });
 
   it.each(BAD_IDS)('throws naming the id for the URL-unsafe id %j (FL1, R118)', (badId) => {
