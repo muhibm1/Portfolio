@@ -13,6 +13,12 @@ export default function HomePage() {
     <main className="st-home">
       <div className="st-home-scene">
         <HeroScene scene={hero.scene} />
+        <Link className="st-scene-link" to={hero.primaryTo}>
+          <span className="st-dot" aria-hidden="true" />
+          <b>{hero.sceneLink.name}</b>
+          <span>{hero.sceneLink.text}</span>
+          <span className="st-scene-link-arrow" aria-hidden="true">→</span>
+        </Link>
       </div>
       <div className="st-home-copy">
         <h1 className="st-rise">{about.heading}</h1>
