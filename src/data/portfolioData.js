@@ -47,6 +47,8 @@ export const portfolioData = {
       primaryTo: "/work/agentops",
       codeCta: "View the code",
       codeHref: REPOSITORIES.agentops,
+      // The small link under the moving picture that says what it shows.
+      sceneLink: { name: "AgentOps", text: "Finds the cause of an outage, fixes it once a person approves" },
       // The moving picture under the headline (src/components/HeroScene.jsx): four kinds of
       // signal run in from the left, one line of resolved incidents runs out to the right, and
       // the chip above the centre names the step AgentOps is on. The actions are the five the
