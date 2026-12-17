@@ -196,8 +196,11 @@ export const portfolioData = {
       ],
     },
 
-    // The page behind "More about me" in the bottom bar. A placeholder until the owner writes it.
+    // The page behind "More about me" in the bottom bar. A placeholder until the owner writes it,
+    // so the bar leaves the link out until linkInBar is true (2026-12-17: a link to "Coming soon."
+    // only confused readers).
     aboutPage: {
+      linkInBar: false,
       heading: "More about me",
       text: "Coming soon.",
       metaDescription: "More about Muhammad Muhibullah.",

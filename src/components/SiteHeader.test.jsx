@@ -57,11 +57,15 @@ describe('SiteBar', () => {
     );
   });
 
-  it('carries More about me, then LinkedIn, GitHub and email once each, all in the bar', () => {
+  it('carries More about me only once that page is written, then LinkedIn, GitHub and email once each, all in the bar', () => {
     renderSiteLayoutAt('/');
 
     const bar = within(screen.getByRole('contentinfo'));
-    expect(bar.getByRole('link', { name: 'More about me' })).toHaveAttribute('href', '/about');
+    if (portfolioData.home.aboutPage.linkInBar) {
+      expect(bar.getByRole('link', { name: 'More about me' })).toHaveAttribute('href', '/about');
+    } else {
+      expect(bar.queryByRole('link', { name: 'More about me' })).toBeNull();
+    }
     expect(bar.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', personal.linkedin);
     expect(bar.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', personal.github);
     expect(bar.getByRole('link', { name: 'Email' })).toHaveAttribute('href', `mailto:${personal.email}`);
