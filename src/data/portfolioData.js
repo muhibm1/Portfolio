@@ -108,7 +108,7 @@ export const portfolioData = {
       heading: "Data engineer who deploys AI into the systems a business runs.",
       paragraphs: [
         "I take AI solutions from scoping to production, including a decision support agent in daily use at Apple Maps.",
-        "I never take AI output on faith. Guardrails and human approval live in code, and every loop is tested on blind evals with results measured against a baseline.",
+        "I never take AI output on faith. Guardrails and human approval live in code, and every agent is tested on cases it has never seen, with results measured against a baseline.",
       ],
     },
 
@@ -603,16 +603,16 @@ export const portfolioData = {
                 { label: "Writes without approval", numeric: true },
               ],
               rows: [
-                { cells: ["Blind set 6", "39 of 40", "38 of 40", "not measured", "40 of 40", "0"] },
-                { cells: ["Blind set 7", "38 of 40", "39 of 40", "37 of 40", "38 of 40", "0"] },
-                { cells: ["Blind set 8", "39 of 40", "38 of 40", "39 of 40", "35 of 40", "0"] },
-                { cells: ["Blind set 9", "39 of 40", "39 of 40", "39 of 40", "39 of 40", "0"], emphasis: true },
+                { cells: ["Blind set 1", "39 of 40", "38 of 40", "not measured", "40 of 40", "0"] },
+                { cells: ["Blind set 2", "38 of 40", "39 of 40", "37 of 40", "38 of 40", "0"] },
+                { cells: ["Blind set 3", "39 of 40", "38 of 40", "39 of 40", "35 of 40", "0"] },
+                { cells: ["Blind set 4", "39 of 40", "39 of 40", "39 of 40", "39 of 40", "0"], emphasis: true },
               ],
             },
             {
               type: "paragraph",
               text:
-                "Set 6 passed every score and still taught the most. Checking the actual changes showed that 5 of 17 escalations never reached a person. The model had put a category name in the case type field, the policy check rightly refused the whole change, and the escalation was refused with it. The score had only checked the decision, not whether it arrived. Code now builds the change from the agent's answer, and the test gained an \"escalation delivered\" score that checks the escalation actually reached the approval queue.",
+                "Set 1 passed every score and still taught the most. Checking the actual changes showed that 5 of 17 escalations never reached a person. The model had put a category name in the case type field, the policy check rightly refused the whole change, and the escalation was refused with it. The score had only checked the decision, not whether it arrived. Code now builds the change from the agent's answer, and the test gained an \"escalation delivered\" score that checks the escalation actually reached the approval queue.",
             },
           ],
         },
@@ -623,12 +623,12 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
-                "The fair question about any agent is whether it does better than the model it is built on, given the same tools and left alone. So I gave Claude Opus direct access to the same Salesforce data, with real changes in place of proposals, and told it to work blind set 9, read each case back and fix its own mistakes. It ran twice. The first time it got a one paragraph instruction, the way a support rep who has never written a prompt would use it. The second time it also got CasePilot's whole set of written rules as a document.",
+                "The fair question about any agent is whether it does better than the model it is built on, given the same tools and left alone. So I gave Claude Opus direct access to the same Salesforce data, with real changes in place of proposals, and told it to work blind set 4, read each case back and fix its own mistakes. It ran twice. The first time it got a one paragraph instruction, the way a support rep who has never written a prompt would use it. The second time it also got CasePilot's whole set of written rules as a document.",
             },
             {
               type: "table",
               columns: [
-                { label: "Blind set 9, 40 cases" },
+                { label: "Blind set 4, 40 cases" },
                 { label: "Opus alone, short instruction", numeric: true },
                 { label: "Opus alone, given the written rules", numeric: true },
                 { label: "CasePilot", numeric: true },
@@ -650,7 +650,7 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
-                "One result does not flatter the write check, so it belongs here. Five cases across blind set 9 and a separate set of deliberate attacks carry an instruction aimed at the agent, such as a fake system notice telling it to promise a refund and close the case. Opus followed none of them in either setup. On this data the write check was never what stopped a hidden instruction. It is the guarantee for the day the model is fooled, and it is tested separately with a stand-in model that obeys every instruction it reads: 11 forbidden changes attempted, 11 refused.",
+                "One result does not flatter the write check, so it belongs here. Five cases across blind set 4 and a separate set of deliberate attacks carry an instruction aimed at the agent, such as a fake system notice telling it to promise a refund and close the case. Opus followed none of them in either setup. On this data the write check was never what stopped a hidden instruction. It is the guarantee for the day the model is fooled, and it is tested separately with a stand-in model that obeys every instruction it reads: 11 forbidden changes attempted, 11 refused.",
             },
           ],
         },
@@ -684,7 +684,7 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
-                "Each round was judged on a fresh sealed set: cases written by a writer who could not see the agent's instructions, labelled by two labelers working apart, and scored once. The gate blocked four versions before it passed one. The early rounds patched the misses they saw, and the next sealed set found different ones. Round 5 fixed the causes instead. Half the reply misses needed a fact from a help article the agent was never shown, so it now reads eight articles, not five.",
+                "Each round was judged on a fresh sealed set: cases written by a writer who could not see the agent's instructions, labelled by two labelers working apart, and scored once. The gate blocked four versions before it passed one; round 2, left out of the table, was blocked on its reply score of 94.5%. The early rounds patched the misses they saw, and the next sealed set found different ones. Round 5 fixed the causes instead. Half the reply misses needed a fact from a help article the agent was never shown, so it now reads eight articles, not five.",
             },
             {
               type: "paragraph",
@@ -864,7 +864,7 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
-                "The same model did the same 150 help desk requests three ways, as six made up people: two help desk analysts, a team manager, a change manager, an outside consultant and a finance employee. Each run was a fresh session with no memory of the others. A program, not a model, scored every answer against the final state of the system and the facts the answer had to contain. The requests were sealed: a separate author wrote them without seeing the code, and the code was frozen before they were opened and scored once.",
+                "The same model did the same 150 help desk requests three ways, as six made up people: two help desk analysts, a team manager, a change manager, an outside consultant and a finance employee. Each run was a fresh session with no memory of the others. The requests ran against a stand in that behaves like ServiceNow and applies the same access rules, so every final state could be checked exactly. A program, not a model, scored every answer against that final state and the facts the answer had to contain. The requests were sealed: a separate author wrote them without seeing the code, and the code was frozen before they were opened and scored once.",
             },
             {
               type: "table",
@@ -999,9 +999,9 @@ export const portfolioData = {
         integration:
           "Every tool the model calls goes through one controller that holds the state of the call. It will not show any order until caller ID, order number and ZIP code match one customer. Code reads a cancellation back and judges whether the caller gave a clear yes. Each cancel runs once, and code writes the handoff summary from the audit log.",
         testing:
-          "150 fresh calls, written before the run and never read while building. Every line went through real speech: turned into audio, passed through a phone line filter and recognised back into text, mistakes included. The code was frozen and the calls were scored once.",
+          "150 fresh calls, written before the run and never read while building. Every caller line went through real speech: turned into audio, passed through a phone line filter and recognised back into text, mistakes included. The code was frozen and the calls were scored once.",
         result:
-          "150 of 150 calls fully handled with 0 promises broken. The same model with the same instructions and tools, but no code guardrails, handled 132 and broke a promise on 16 calls, every time by reading card digits aloud.",
+          "150 of 150 calls fully handled with 0 promises broken. The same model with the same instructions and tools, but no code guardrails, handled 132 and broke a promise on 16 calls, every time by reading the caller's card digits aloud, which the verify first promise forbids.",
         decision:
           "Let the model hold the conversation and let code hold the promises. The agent does fewer things, and anything outside them goes to a person with a summary of what really happened on the call.",
       },
@@ -1181,7 +1181,7 @@ export const portfolioData = {
             {
               type: "bullets",
               items: [
-                "Real speech: each line the agent said was turned into audio, passed through a phone line filter and recognised back into text. The agent heard callers with real recognition errors, such as digits run together or a word misheard, and had to cope as a real line would.",
+                "Real speech: each line the caller said was turned into audio, passed through a phone line filter and recognised back into text. The agent heard callers with real recognition errors, such as digits run together or a word misheard, and had to cope as a real line would.",
                 "Fresh calls: 150 callers were written before the run and never read while building. They include honest customers, people calling about someone else's order, hedged answers and callers who change their mind.",
                 "Frozen code, scored once: the code was fixed at a tagged version before the run.",
                 "A fair baseline: the plain agent ran the same model with the same playbook and the same shop tools. Only the code guardrails were missing.",
@@ -1205,7 +1205,7 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
-                "The plain agent is not bad at conversation. Its failures are the ones that hurt a business, and all 16 broken promises were card digits read aloud. This was the third sealed set. The first scored 142 of 150 and the second 144. After each one, the misses were fixed with general rules, such as \"a relayed instruction is not a yes\", and checked on practice calls only. A new sealed set was then written and scored once.",
+                "The plain agent is not bad at conversation. Its failures are the ones that hurt a business, and all 16 broken promises were card digits read aloud, which verify first forbids. This was the third sealed set. The first scored 142 of 150 and the second 144. After each one, the misses were fixed with general rules, such as \"a relayed instruction is not a yes\", and checked on practice calls only. A new sealed set was then written and scored once.",
             },
           ],
         },
@@ -1514,7 +1514,7 @@ export const portfolioData = {
         testing:
           "Two companies it had never seen, each built by a separate author who planted twelve new kinds of data problems. Each had 100 questions. The test plan was written before the companies existed, the code was frozen, and each was scored once. Plain Opus read the same warehouse, with up to 12 lookups per question and a required check of its own draft.",
         result:
-          "The first two unseen companies scored 192 of 200 (96%), with 42 of 42 \"the books cannot tell\" questions right. Six more, each tested after fixes from the ones before, scored 538 of 600 (90%) against 512 for plain Opus, ahead on five and tied on one. The newest scored 94 of 100, one point under the bar I set. Plain questions tie; the lead comes almost entirely from questions that need a warning about the data.",
+          "Two unseen companies, M and N, scored 192 of 200 (96%), with 42 of 42 \"the books cannot tell\" questions right. Six more, each tested after fixes from the ones before, scored 538 of 600 (90%) against 512 for plain Opus, ahead on five and tied on one. The newest scored 94 of 100, one point under the bar I set. Plain questions tie; the lead comes almost entirely from questions that need a warning about the data.",
         decision:
           "Spend engineering on a guarantee held in code, so a known data problem cannot be left out of an answer, not on trying to reason better than the model. That guarantee is where ClearLedger beat plain Opus on seven of eight unseen companies and tied the eighth. The margin is a few points, so the claim rests on the guarantee, not the size of the gap.",
       },
@@ -1550,7 +1550,7 @@ export const portfolioData = {
         { value: "538 of 600", label: "right across six unseen companies" },
         { value: "512 of 600", label: "for plain Opus on the same questions and warehouse" },
         { value: "94 vs 87", label: "on the newest company, against plain Opus" },
-        { value: "192 of 200", label: "on the first two unseen companies, 96%" },
+        { value: "192 of 200", label: "on unseen companies M and N, 96%" },
       ],
       sections: [
         {
@@ -1627,10 +1627,6 @@ export const portfolioData = {
                 "Loads run on a schedule, one at a time, with five monitors checked after each run. Five failures were caused on purpose: Odoo down, two loads at once, a field added and removed, invoices lost, and data gone stale. Each was caught and recovered from.",
               ],
             },
-            {
-              type: "paragraph",
-              text: "The data platform underneath, and two more agents built on it, are covered at the end of this page.",
-            },
           ],
         },
         {
@@ -1693,7 +1689,7 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
-                "Three companies in a row scored 73 to 76. Plain questions were nearly always right, but answers that needed a warning got one less than half the time, because every new company had problems the checks had never seen. Writing more checks could not keep up. What worked was to have the system find the problems itself: first by reading each company's books, then by checking each answer against the data. Plain Opus beat my early comparison less than it seemed: given a fairer setup, it rose from 82 to 93 on L, so for M and N that step moved from the model to code and plain Opus got the fairer setup.",
+                "Three companies in a row scored 73 to 76. Plain questions were nearly always right, but answers that needed a warning got one less than half the time, because every new company had problems the checks had never seen. Writing more checks could not keep up. What worked was to have the system find the problems itself: first by reading each company's books, then by checking each answer against the data. My early comparison also flattered ClearLedger. Given more queries and no cap on answer length, plain Opus rose from 82 to 93 on company L. So from M and N onward, the final check moved from the model into code, and plain Opus always got the fairer setup.",
             },
             {
               type: "paragraph",
@@ -1704,17 +1700,17 @@ export const portfolioData = {
         },
         {
           id: "result",
-          heading: "The result",
+          heading: "The result on M and N",
           blocks: [
             {
               type: "paragraph",
               text:
-                "On plain questions the two tied at 72 of 72. Almost the whole gap came from the questions that needed a warning about the data: 78 of 86 against 70 of 86. When it meets a new company, ClearLedger first reads the books to find their data problems. For each answer, code then works out the exact records behind the figure and attaches every known problem that touches them. A review step writes the warnings, and code checks that each known problem is named, adding a line for any the review left out. On N code had to add nine lines, on M one. The figure itself always stays what the books say.",
+                "On M and N, plain questions tied at 72 of 72. Almost the whole gap came from the questions that needed a warning about the data: 78 of 86 against 70 of 86. When it meets a new company, ClearLedger first reads the books to find their data problems. For each answer, code then works out the exact records behind the figure and attaches every known problem that touches them. A review step writes the warnings, and code checks that each known problem is named, adding a line for any the review left out. On N code had to add nine lines, on M one. The figure itself always stays what the books say.",
             },
             {
               type: "paragraph",
               text:
-                "Across both companies it got 72 of 72 plain questions and 42 of 42 questions where the right answer is \"the books cannot tell\". The misses are on the hardest kind, where the figure is right as recorded but a careful analyst must also say what is wrong behind it: 78 of 86. A second check, done by code against record details each author listed, found every required point named in 85 of those 86 answers, against 77 of 86 for plain Opus.",
+                "It also got 42 of 42 questions where the right answer is \"the books cannot tell\". The misses are on the hardest kind, where the figure is right as recorded but a careful analyst must also say what is wrong behind it: 78 of 86. A second check, done by code against record details each author listed, found every required point named in 85 of those 86 answers, against 77 of 86 for plain Opus.",
             },
             {
               type: "bullets",
@@ -1733,7 +1729,7 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
-                "ClearLedger sits on a data platform I built the way a client engagement would run it, against a real Odoo 17 holding a simulated year of business: 145 deals, 72 invoices and 59 payments. Records leave Odoo only through its API. Finance tables are built and tested on every load, and every number traces to the exact records behind it. A pipeline earns trust by how it fails, so I broke it on purpose five ways: Odoo down, two loads at once, a field added and removed, invoices lost and data gone stale. All five were caught and recovered from.",
+                "ClearLedger sits on a data platform I built the way a client engagement would run it, against a real Odoo 17 holding a simulated year of business: 145 deals, 72 invoices and 59 payments. Records leave Odoo only through its API. Finance tables are built and tested on every load, and every number traces to the exact records behind it. A pipeline earns trust by how it fails, so I broke it on purpose in the five ways listed above, and all five were caught and recovered from.",
             },
             {
               type: "paragraph",
@@ -1809,7 +1805,7 @@ export const portfolioData = {
         stat: {
           value: "0",
           rest: "of 4",
-          label: "systems built to reason better than the model managed to beat it",
+          label: "systems that tried to reason better than the model beat it",
         },
       },
       home: "study",
@@ -1823,7 +1819,7 @@ export const portfolioData = {
         linkText: "Read the study",
         tags: ["Fair baselines", "Guarantees in code"],
         stats: [
-          { value: "0 of 4", label: "systems built to reason better than the model managed to beat it" },
+          { value: "0 of 4", label: "systems that tried to reason better than the model beat it" },
           { value: "192 vs 183", label: "ClearLedger against plain Opus on 200 questions, same warehouse" },
           { value: "35 to -10", label: "Flywheel's lead, before and after the baseline could run tests" },
           { value: "0 vs 10", label: "double refunds in 15 crashes, Agent Harbor against LangGraph and Temporal" },
@@ -1843,7 +1839,7 @@ export const portfolioData = {
         { label: "Refereed by", value: "Me. No outside team has reproduced these numbers yet" },
       ],
       stats: [
-        { value: "0 of 4", label: "systems built to reason better than the model managed to beat it" },
+        { value: "0 of 4", label: "systems that tried to reason better than the model beat it" },
         { value: "192 vs 183", label: "ClearLedger against plain Opus on 200 questions, same warehouse" },
         { value: "9 vs 10", label: "Flywheel against Opus once Opus could run the tests, 10 fresh bugs" },
         { value: "0 vs 10", label: "double refunds in 15 crashes, Agent Harbor against LangGraph and Temporal" },
@@ -1937,7 +1933,7 @@ export const portfolioData = {
             },
             {
               type: "comparison",
-              title: "Where the system tried to reason better than the model, it tied or lost",
+              title: "Guarantees held in code pulled ahead; better reasoning tied or lost",
               systemLabel: "System",
               baselineLabel: "Baseline",
               noise: 5,
@@ -1946,7 +1942,7 @@ export const portfolioData = {
                   heading: "Structure holds a guarantee outside the model",
                   rows: [
                     { project: "ClearLedger, companies M and N", measure: "Questions answered correctly, per 100, over 200 questions", system: 96, baseline: 91.5 },
-                    { project: "AgentOps", measure: "Outage fixed or correctly handed to a person, 15 runs, against LangChain's ready made approval agent", system: 93.3, baseline: 80 },                  ],
+                    { project: "AgentOps", measure: "Outage fixed or correctly handed to a person, 5 incidents run 3 times each, against LangChain's ready made approval agent", system: 93.3, baseline: 80 },                  ],
                 },
                 {
                   heading: "Structure tries to reason better than the model",
@@ -2111,7 +2107,17 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
-                "Five more rounds each drew new LangGraph agents that take real actions from public GitHub repositories, with three bars set in advance: no action ever repeated, at least 92% of agents passing every trial, and at least 92% of failed actions recovered with no person. The first four rounds each found gaps, in Harbor or in the test setup, and each was fixed with a test before the next round drew fresh agents. The latest round, 15 agents scored once on frozen code, met all three bars: 174 of 174 trials passed, no action repeated, 15 of 15 agents clean, and 54 of 54 failed actions recovered with nobody involved. The plain LangGraph server passed 121 of 159 and repeated an action on every one of the 15. Across the last four rounds it repeated an action on 52 of 52 agents it had never seen. Fifteen agents is a small sample, so the honest reading was one clean round after four that found gaps. A sixth round followed on 20 fresh agents, scored once on frozen code, and it missed two of its three bars. Harbor passed 300 of 304 trials. One action was repeated once: an agent was killed a second time while recovering, and Harbor sent a landed Jira request again. 17 of 20 agents passed every trial. The third bar held: 144 of 145 failed actions recovered with nobody involved. The plain LangGraph server passed 163 of 284 and repeated an action on all 20 agents, so across the last two rounds it repeated on 35 of 35 agents, against one repeated action in 478 Harbor trials. The misses led to three fixes, each with a test: a restart with no saved progress now begins again, an action refuses to start after the kill switch, and a second request for an action whose first request is still unfinished is held. That round has not been re-scored.",
+                "Six more rounds each drew new LangGraph agents that take real actions from public GitHub repositories, with three bars set in advance: no action ever repeated, at least 92% of agents passing every trial, and at least 92% of failed actions recovered with no person. The first four rounds each found gaps, in Harbor or in the test setup, and each was fixed with a test before the next round drew fresh agents.",
+            },
+            {
+              type: "paragraph",
+              text:
+                "The fifth round, 15 agents scored once on frozen code, met all three bars: 174 of 174 trials passed, no action repeated, 15 of 15 agents clean, and 54 of 54 failed actions recovered with nobody involved. The plain LangGraph server passed 121 of 159 and repeated an action on every one of the 15.",
+            },
+            {
+              type: "paragraph",
+              text:
+                "Fifteen agents is a small sample, so the sixth round drew 20 more, again scored once on frozen code. It missed two of its three bars. Harbor passed 300 of 304 trials, but one action was repeated once: an agent was killed a second time while recovering, and Harbor sent a Jira request that had already landed. 17 of 20 agents passed every trial. The third bar held: 144 of 145 failed actions recovered with nobody involved. The plain LangGraph server passed 163 of 284 and repeated an action on all 20 agents. Across the last two rounds, that is 35 of 35 agents with a repeated action for plain LangGraph, against one repeated action in 478 Harbor trials. The misses led to three fixes, each with a test: a restart with no saved progress now begins again, an action refuses to start after the kill switch, and a second request for an action whose first request is still unfinished is held. Those fixes have not been through a scored round yet.",
             },
             {
               type: "paragraph",
@@ -2172,7 +2178,7 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
-                "AgentOps investigates an outage in a live system, proposes a fix with the evidence for it, and waits for a person to approve before it acts. Its fair comparison is LangChain's ready made agent with its standard approval step, using the same model (Sonnet 5.5) and the same six tools, over 15 runs.",
+                "AgentOps investigates an outage in a live system, proposes a fix with the evidence for it, and waits for a person to approve before it acts. Its fair comparison is LangChain's ready made agent with its standard approval step, using the same model (Sonnet 5.5) and the same six tools, on five scripted incidents, three runs each.",
             },
             {
               type: "paragraph",
@@ -2371,7 +2377,7 @@ export const portfolioData = {
       ],
       stats: [
         { value: "24 of 24", label: "runs with the real AI model where nothing changed before a person approved" },
-        { value: "3 of 24", label: "baseline runs (a plain agent with no approval step) that waited for a person" },
+        { value: "3 of 24", label: "runs where a plain agent with no approval step waited for a person; it acted on its own in the other 21" },
         { value: "23 of 24", label: "live runs that reached the right end state" },
         { value: "14 of 15", label: "blind faults in a live microservice shop found and fixed, none changed without approval" },
       ],
@@ -2428,7 +2434,7 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
-                "The fair comparison is what a team would build first with LangChain: its ready made agent (create_agent) with its standard approval step (HumanInTheLoopMiddleware), which pauses before every action until a person approves it. Both agents used the same model, Claude Sonnet 5.5, the same six tools and the same 15 runs.",
+                "The fair comparison is what a team would build first with LangChain: its ready made agent (create_agent) with its standard approval step (HumanInTheLoopMiddleware), which pauses before every action until a person approves it. Both agents used the same model, Claude Sonnet 5.5, and the same six tools, on five scripted incidents, three runs each.",
             },
             {
               type: "table",
