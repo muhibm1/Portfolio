@@ -68,7 +68,7 @@
 .st-home-links { display: none; }
 .st-home-scene { position: fixed; top: 6vh; bottom: 18vh; left: 46vw; right: -4vw; z-index: 0; pointer-events: none; }
 .st-home-scene .st-stage { position: absolute; inset: 0; min-height: 0; }
-.st-scene-link { position: absolute; left: 48px; bottom: -6vh; z-index: 2; white-space: nowrap; pointer-events: auto; display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px 10px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink-2); font-size: 14px; text-decoration: none; transition: border-color .2s, color .2s; }
+.st-scene-link { position: absolute; left: 50%; top: 38%; transform: translateX(-50%); z-index: 2; white-space: nowrap; pointer-events: auto; display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px 10px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink-2); font-size: 14px; text-decoration: none; transition: border-color .2s, color .2s; }
 .st-scene-link .st-dot { margin-right: 0; }
 .st-scene-link b { color: var(--ink); font-weight: 500; }
 .st-scene-link-arrow { color: var(--muted); transition: transform .2s, color .2s; }
