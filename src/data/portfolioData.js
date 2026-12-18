@@ -1517,7 +1517,7 @@ export const portfolioData = {
         testing:
           "Two companies it had never seen, each built by a separate author who planted twelve new kinds of data problems. Each had 100 questions. The test plan was written before the companies existed, the code was frozen, and each was scored once. Plain Opus read the same warehouse, with up to 12 lookups per question and a required check of its own draft.",
         result:
-          "Two unseen companies, M and N, scored 192 of 200 (96%), with 42 of 42 \"the books cannot tell\" questions right. Six more, each tested after fixes from the ones before, scored 538 of 600 (90%) against 512 for plain Opus, ahead on five and tied on one. The newest scored 94 of 100, one point under the bar I set. Plain questions tie; the lead comes almost entirely from questions that need a warning about the data.",
+          "Two unseen companies, M and N, scored 192 of 200 (96%), with 42 of 42 \"the books cannot tell\" questions right. Six more, each tested after fixes from the ones before, scored 538 of 600 (90%) against 512 for plain Opus, ahead on five and tied on one. The newest scored 94 of 100, one point under my bar of 95. Plain questions tie; the lead comes almost entirely from questions that need a warning about the data.",
         decision:
           "Spend engineering on a guarantee held in code, so a known data problem cannot be left out of an answer, not on trying to reason better than the model. That guarantee is where ClearLedger beat plain Opus on seven of eight unseen companies and tied the eighth. The margin is a few points, so the claim rests on the guarantee, not the size of the gap.",
       },
@@ -1541,7 +1541,7 @@ export const portfolioData = {
       eyebrow: "Deployment case study · Odoo ERP · Finance data",
       title: "ClearLedger: finance answers that hold up when the books don't",
       intro:
-        "A finance team asks what a customer owes, who is paying late and whether every deal sales closed actually turned into cash. ClearLedger answers from the company's own business system and can show the records behind any number. On six companies it had never seen, it got 538 of 600 right against 512 for plain Claude Opus given the same data. The newest, a heating and cooling company, scored 94 of 100 against 87, one point under the bar I set. The lead comes from the questions where the books themselves are wrong, because code makes sure no known problem is left out of an answer. This page also says where it still misses.",
+        "A finance team asks what a customer owes, who is paying late and whether every deal sales closed actually turned into cash. ClearLedger answers from the company's own business system and can show the records behind any number. On six companies it had never seen, it got 538 of 600 right against 512 for plain Claude Opus given the same data. The newest, a heating and cooling company, scored 94 of 100 against 87, one point under my bar of 95. The lead comes from the questions where the books themselves are wrong, because code makes sure no known problem is left out of an answer. This page also says where it still misses.",
       metaDescription:
         "A finance agent on a company's own books: 538 of 600 right on six companies it had never seen, against 512 for plain Opus on the same warehouse.",
       atAGlance: [
@@ -1697,7 +1697,7 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
-                "M and N were then used for fixes, so they no longer count as tests. The six fresh companies after them, O to T, scored 538 of 600, or 90%, against 512 for plain Opus: ahead on five and tied on one. Each new company brought new kinds of problem, such as books kept in Canadian dollars or charges typed in by hand, and a rule written for one problem does not help with the next. So the last change before company T was a general check instead of another rule: every invoice is compared with the list of items on its order, and anything billed that the order never listed has to be mentioned in the answer. T, a heating and cooling company, scored 94 of 100 against 87 for plain Opus, one point under the bar I set. Its six misses were again new kinds of problem, such as a customer who was refused credit but still billed on payment terms.",
+                "M and N were then used for fixes, so they no longer count as tests. The six fresh companies after them, O to T, scored 538 of 600, or 90%, against 512 for plain Opus: ahead on five and tied on one. Each new company brought new kinds of problem, such as books kept in Canadian dollars or charges typed in by hand, and a rule written for one problem does not help with the next. So the last change before company T was a general check instead of another rule: every invoice is compared with the list of items on its order, and anything billed that the order never listed has to be mentioned in the answer. T, a heating and cooling company, scored 94 of 100 against 87 for plain Opus, one point under my bar of 95. Its six misses were again new kinds of problem, such as a customer who was refused credit but still billed on payment terms.",
             },
           ],
         },
@@ -2164,7 +2164,7 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
-                "On two new companies, M and N, plain questions tied at 72 of 72. Almost the whole gap came from the questions that needed a warning: 78 of 86 against 70 of 86. Overall ClearLedger scored 95 against 92 on M and 97 against 91 on N, or 192 against 183 out of 200. One company's score moves 3 to 4 points between runs, so M alone is within noise. Across both companies the gap is 9 questions in 200. A second check, done by code, agrees: 85 of 86 warning answers named every point the answer key required, against 77 of 86. This study is dated 24 November. Six more unseen companies were scored in December: 538 of 600 against 512 for plain Opus, a smaller lead and below the bar I set, written up in the ClearLedger case study.",
+                "On two new companies, M and N, plain questions tied at 72 of 72. Almost the whole gap came from the questions that needed a warning: 78 of 86 against 70 of 86. Overall ClearLedger scored 95 against 92 on M and 97 against 91 on N, or 192 against 183 out of 200. One company's score moves 3 to 4 points between runs, so M alone is within noise. Across both companies the gap is 9 questions in 200. A second check, done by code, agrees: 85 of 86 warning answers named every point the answer key required, against 77 of 86. This study is dated 24 November. Six more unseen companies were scored in December: 538 of 600 against 512 for plain Opus, a smaller lead and below my bar of 95 in 100, written up in the ClearLedger case study.",
             },
             {
               type: "paragraph",
