@@ -68,7 +68,7 @@ const pinnedCaseStudyStats = {
   // 2026-11-24 (owner's brief): the study and the two new deployments; AgentOps drops its
   // cost stat for the live shop result.
   "building-around-a-model": ["0 of 4", "192 vs 183", "9 vs 10", "0 vs 10"],
-  "casepilot": ["39 of 40", "0 vs 98", "34 of 35", "9"],
+  "casepilot": ["39 of 40", "0 vs 98", "35 of 35", "9"],
   "clearledger": ["538 of 600", "512 of 600", "94 vs 87", "192 of 200"],
   agentops: ["24 of 24", "3 of 24", "23 of 24", "14 of 15"],
   "apple-decision-support-agent": ["30 to 350+", "2 weeks", "Zero", "~94%"],
@@ -278,7 +278,7 @@ const pinnedCaseStudyNarratives = {
       },
       {
         "label": "Quality",
-        "value": "998 automated tests that run on every change, with no AI model or API key needed to run them"
+        "value": "1,225 automated tests that run on every change, with no AI model or API key needed to run them"
       }
     ],
     "calloutEyebrow": "What I'd bring to a client",
