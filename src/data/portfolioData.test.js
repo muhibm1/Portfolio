@@ -73,7 +73,7 @@ const pinnedCaseStudyStats = {
   agentops: ["24 of 24", "3 of 24", "23 of 24", "14 of 15"],
   "apple-decision-support-agent": ["30 to 350+", "2 weeks", "Zero", "~94%"],
   // 2026-12-18: Joi, his personal assistant, added as a supporting study for his review.
-  joi: ["9", "0", "94%", "110 vs 115"],
+  joi: ["9", "0"],
 };
 
 // The owner's master copy document (kept outside the repository; docs/sdlc/2026-10-08-align-the-site-to-the-owner-s-master-copy/spec.md "Data" quotes every string), copied verbatim.

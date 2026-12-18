@@ -3191,8 +3191,6 @@ export const portfolioData = {
       stats: [
         { value: "9", label: "permission switches for a job, with sending as me and spending money off unless I ask" },
         { value: "0", label: "permissions a web page, an email, a notification or a memory can switch on" },
-        { value: "94%", label: "of questions the memory work never saw got the right memory first. My bar is 97%, so not met yet" },
-        { value: "110 vs 115", label: "hidden build checks passed, against a plain coding agent. Building is not where she wins" },
       ],
       sections: [
         {
