@@ -17,7 +17,13 @@ const BASENAME = computeBasename(`${BASE}/`);
 
 const paths = [...staticRoutePaths(portfolioData.caseStudies), '/no-such-page'];
 
+// Each test's root, unmounted after it, so no React work is left scheduled once the test
+// environment is torn down (an unmounted root crashed the run on CI with "window is not defined").
+let root = null;
+
 afterEach(() => {
+  if (root) act(() => root.unmount());
+  root = null;
   document.body.innerHTML = '';
 });
 
@@ -33,7 +39,7 @@ describe('hydration parity (E1)', () => {
     const textBefore = container.textContent;
 
     act(() => {
-      hydrateRoot(
+      root = hydrateRoot(
         container,
         <MemoryRouter basename={BASENAME} initialEntries={[fullPath]}>
           <App />
