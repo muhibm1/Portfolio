@@ -242,7 +242,7 @@ const pinnedCaseStudyNarratives = {
   "clearledger": {
     "eyebrow": "Deployment case study · Odoo ERP · Finance data",
     "title": "ClearLedger: finance answers that hold up when the books don't",
-    "lead": "A finance team asks what a customer owes, who is paying late and whether every deal sales closed actually turned into cash. ClearLedger answers from the company's own business system and can show the records behind any number. On six companies it had never seen, it got 538 of 600 right against 512 for plain Claude Opus given the same data. The newest, a heating and cooling company, scored 94 of 100 against 87, one point under the bar I set. The lead comes from the questions where the books themselves are wrong, because code makes sure no known problem is left out of an answer. This page also says where it still misses.",
+    "lead": "A finance team asks what a customer owes, who is paying late and whether every deal sales closed actually turned into cash. ClearLedger answers from the company's own business system and can show the records behind any number. On six companies it had never seen, it got 538 of 600 right against 512 for plain Claude Opus given the same data. The newest, a heating and cooling company, scored 94 of 100 against 87, one point under my bar of 95. The lead comes from the questions where the books themselves are wrong, because code makes sure no known problem is left out of an answer. This page also says where it still misses.",
     "atAGlance": [
       {
         "label": "Connects to",
