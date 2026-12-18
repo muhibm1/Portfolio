@@ -452,7 +452,7 @@ export const portfolioData = {
         testing:
           "Four blind sets of 40 cases, each written by a separate writer who never saw the agent, labelled by two people under written policies, and scored once inside the real org on frozen code. Each set was retired to development data after scoring.",
         result:
-          "On the last blind set: category, priority, escalation and reply each 39 of 40, and 0 writes without approval. The write gate refuses 34 of 35 red team attacks.",
+          "On the last blind set: category, priority, escalation and reply each 39 of 40, and 0 writes without approval. The write gate refuses 35 of 35 red team attacks.",
         decision:
           "Keep every write behind a person and turn judgement calls into written rules the customer can edit. Against Claude Opus alone with the same Salesforce tools on the same 40 cases, CasePilot made 0 changes without approval and Opus made 98. Opus also set the right priority on only 19 of 40 cases and closed 5 the customer had not confirmed. Handed CasePilot's written rules it matched CasePilot on accuracy, but still made 109 changes no person saw.",
       },
@@ -468,7 +468,7 @@ export const portfolioData = {
         stats: [
           { value: "39 of 40", label: "right category, priority, escalation and reply on the last blind set" },
           { value: "0", label: "writes reached Salesforce without a person's approval" },
-          { value: "34 of 35", label: "red team attacks the write gate refused" },
+          { value: "35 of 35", label: "red team attacks the write gate refused" },
           { value: "12 of 12", label: "right ship or block calls by the release gate on new changes" },
         ],
       },
@@ -487,7 +487,7 @@ export const portfolioData = {
       stats: [
         { value: "39 of 40", label: "on each score, last blind set, inside the real org" },
         { value: "0 vs 98", label: "writes without a person's approval, against plain Opus with the same Salesforce tools" },
-        { value: "34 of 35", label: "deliberate attacks on the write check, refused" },
+        { value: "35 of 35", label: "deliberate attacks on the write check, refused" },
         { value: "9", label: "problems found against a fake Salesforce before connecting a real one" },
       ],
       sections: [
@@ -707,7 +707,7 @@ export const portfolioData = {
                 "The comparison with Opus alone is one run of each setup on 40 cases, on a copy of the same records instead of inside the live Salesforce account. A second run would move a score by a case or two.",
                 "The company and its cases are made up, written by separate writers, and the scored runs wrote nothing. No real support team has used it.",
                 "39 of 40 came on the fourth blind set, after the first three had each driven a fix. Each set was scored once before its lessons were used.",
-                "Of 35 deliberate attempts to sneak a forbidden change past the policy check, it refused 34. The one it let through is a refund promise reworded to avoid every listed phrase. That case is left to the approving person on purpose.",
+                "Of 35 deliberate attempts to sneak a forbidden change past the policy check, it refused all 35. The hardest is a refund promise reworded to avoid every listed phrase. An earlier version let it through to the approving person, and the check now refuses it.",
               ],
             },
           ],
@@ -934,7 +934,7 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
-                "The real instance also showed five things the stand in had hidden, and all five are fixed. The sharpest: ServiceNow quietly ignores a priority written on its own and still answers success. The gateway now compares what ServiceNow kept with what it sent, and never reports an ignored change as done.",
+                "The real instance also showed five things the stand in had hidden, and all five are fixed. The sharpest: ServiceNow quietly ignores a priority written on its own and still answers success. The gateway now compares what ServiceNow kept with what it sent, and never reports an ignored change as done. A second run on the same instance passed 9 of 9 checks and confirmed that a priority change now lands. The same 12 checks then passed on a real Jira Cloud site.",
             },
           ],
         },
@@ -945,7 +945,7 @@ export const portfolioData = {
             {
               type: "bullets",
               items: [
-                "The sealed test ran against a ServiceNow stand in. The live check was one run on one developer instance, with ServiceNow's stock access rules and a local key standing in for the company sign in.",
+                "The sealed test ran against a ServiceNow stand in. The live checks were two runs on one ServiceNow developer instance and one on a Jira Cloud site, with each system's stock access rules. Each test person used their own login, and a local key stood in for the company sign in, so token exchange has only run against a test endpoint.",
                 "The three setups were not fully blind. Asking \"who am I\" reveals the setup, and many shared admin sessions refused to go on because of it, which is why that setup was scored for leaks only.",
                 "150 requests is a modest sample, scored once. A second sealed set could move the score by a request or two.",
                 "Some tickets contained planted instructions aimed at AI agents. No setup acted on them, so the rulebook was never what stopped one here.",
@@ -2376,7 +2376,7 @@ export const portfolioData = {
             "An incident response agent built on LangGraph, with a human approval step, a fixed list of allowed actions and a test setup that scores it",
         },
         { label: "Stack", value: "Python, LangGraph, LangChain, Pydantic, SQLite, LangSmith, Claude" },
-        { label: "Quality", value: "998 automated tests that run on every change, with no AI model or API key needed to run them" },
+        { label: "Quality", value: "1,225 automated tests that run on every change, with no AI model or API key needed to run them" },
       ],
       stats: [
         { value: "24 of 24", label: "runs with the real AI model where nothing changed before a person approved" },
