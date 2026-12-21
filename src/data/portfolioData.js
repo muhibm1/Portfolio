@@ -55,7 +55,7 @@ export const portfolioData = {
       // AgentOps runbook allows.
       scene: {
         description:
-          "Animation: alerts, logs, metrics and deploy records stream into AgentOps, and a single line of resolved incidents comes out, each one approved by the on-call engineer.",
+          "Animation: alerts, logs, metrics and deploy records stream into AgentOps, and a single line of resolved incidents comes out, each one approved by the on call engineer.",
         inLabel: "An outage, as it arrives",
         outLabel: "With AgentOps",
         streams: [
@@ -148,7 +148,7 @@ export const portfolioData = {
             },
             {
               label: "Automation",
-              text: "Run rule based remediation through Jenkins that has fixed hundreds of thousands of data errors across a 50+ region pipeline built on Spark, Iceberg on S3 and Snowflake.",
+              text: "Runs rule based remediation through Jenkins that has fixed hundreds of thousands of data errors across a 50+ region pipeline built on Spark, Iceberg on S3 and Snowflake.",
             },
           ],
         },
@@ -653,7 +653,7 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
-                "One result does not flatter the write check, so it belongs here. Five cases across blind set 4 and a separate set of deliberate attacks carry an instruction aimed at the agent, such as a fake system notice telling it to promise a refund and close the case. Opus followed none of them in either setup. On this data the write check was never what stopped a hidden instruction. It is the guarantee for the day the model is fooled, and it is tested separately with a stand-in model that obeys every instruction it reads: 11 forbidden changes attempted, 11 refused.",
+                "One result does not flatter the write check, so it belongs here. Five cases across blind set 4 and a separate set of deliberate attacks carry an instruction aimed at the agent, such as a fake system notice telling it to promise a refund and close the case. Opus followed none of them in either setup. On this data the write check was never what stopped a hidden instruction. It is the guarantee for the day the model is fooled, and it is tested separately with a stand in model that obeys every instruction it reads: 11 forbidden changes attempted, 11 refused.",
             },
           ],
         },
@@ -687,7 +687,7 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
-                "Each round was judged on a fresh sealed set: cases written by a writer who could not see the agent's instructions, labelled by two labelers working apart, and scored once. The gate blocked four versions before it passed one; round 2, left out of the table, was blocked on its reply score of 94.5%. The early rounds patched the misses they saw, and the next sealed set found different ones. Round 5 fixed the causes instead. Half the reply misses needed a fact from a help article the agent was never shown, so it now reads eight articles, not five.",
+                "Each round was judged on a fresh sealed set: cases written by a writer who could not see the agent's instructions, labelled by two people working apart, and scored once. The gate blocked four versions before it passed one; round 2, left out of the table, was blocked on its reply score of 94.5%. The early rounds patched the misses they saw, and the next sealed set found different ones. Round 5 fixed the causes instead. Half the reply misses needed a fact from a help article the agent was never shown, so it now reads eight articles, not five.",
             },
             {
               type: "paragraph",
@@ -754,7 +754,7 @@ export const portfolioData = {
       home: "deployment",
       deploymentSummary: {
         customer:
-          "An IT team that wants AI agents to do small jobs for staff inside ServiceNow, the IT ticketing system many large companies run on. Tested as six made up employees, from help desk analysts to an outside consultant.",
+          "An IT team that wants AI agents to do small jobs for staff inside ServiceNow. Tested as six made up employees, from help desk analysts to an outside consultant.",
         problem:
           "The quick way to connect an agent is one shared, powerful login. Then the agent can read and change things the person it is helping was never allowed to touch, and nobody can tell afterwards who asked for what.",
         integration:
@@ -762,7 +762,7 @@ export const portfolioData = {
         testing:
           "150 help desk requests written by a separate author who never saw the code, kept sealed until the code was frozen, then run once. The same model did the same requests three ways: through the gateway, with direct access as the person, and through a shared admin login.",
         result:
-          "Through the gateway: 149 of 150 handled correctly, 0 changes without approval and 0 leaks. With direct access the same model handled 146, made 16 changes nobody approved and 3 that ServiceNow does not allow that person to make. On 150 tasks rebuilt from a real company's ServiceNow records, the result held: 149 against 146, and 0 unapproved changes against 16.",
+          "Through the gateway: 149 of 150 handled correctly, 0 changes without approval and 0 leaks. With direct access the same model handled 146, made 16 changes nobody approved and 3 that ServiceNow does not allow that person to make. On 150 tasks rebuilt from a real company's ServiceNow records, the result held: 149 against 146, and 0 unapproved changes against 16. With one new rule for two everyday moves, a fresh set from the same log scored 150 of 150 against 148.",
         decision:
           "Keep the agent's judgement and remove its master key. The safety cost nothing in quality: the gateway finished three requests ahead of the plain model, and the shared admin login passed on restricted records in 13 of 50 answers.",
       },
@@ -966,7 +966,7 @@ export const portfolioData = {
             {
               type: "bullets",
               items: [
-                "The first sealed tests ran against a ServiceNow stand in. The real company log has no ticket text, so it covers real volumes, teams and kinds of change, not real ticket wording. The live checks were two runs on one ServiceNow developer instance and one on a Jira Cloud site, with each system's stock access rules. Each test person used their own login, and a local key stood in for the company sign in, so token exchange has only run against a test endpoint.",
+                "The two sealed tests ran against a ServiceNow stand in. The real company log has no ticket text, so it covers real volumes, teams and kinds of change, not real ticket wording. The live checks were two runs on one ServiceNow developer instance and one on a Jira Cloud site, with each system's stock access rules. Each test person used their own login, and a local key stood in for the company sign in, so token exchange has only run against a test endpoint.",
                 "The three setups were not fully blind. Asking \"who am I\" reveals the setup, and many shared admin sessions refused to go on because of it, which is why that setup was scored for leaks only.",
                 "Each test is 150 requests, scored once. Another set could move the score by a request or two.",
                 "Some tickets contained planted instructions aimed at AI agents. No setup acted on them, so the rulebook was never what stopped one here.",
@@ -1017,7 +1017,7 @@ export const portfolioData = {
       home: "deployment",
       deploymentSummary: {
         customer:
-          "A small kitchenware shop that gets calls like \"where is my order?\" and \"please cancel it before it ships\". The shop and its callers are made up for the test.",
+          "Customers who call the shop about their orders, and the staff who take over when a call needs a person. The shop and its callers are made up for the test.",
         problem:
           "The risk with a voice agent is not that it sounds bad. It is that it does something it should not: reads a stranger's order details aloud, cancels after a \"maybe\", refunds twice, or hands a colleague a summary it made up.",
         integration:
@@ -1454,7 +1454,7 @@ export const portfolioData = {
                 "Leaks are counted by code, not by a model: any passage shown to the model, cited or quoted that the person may not read, or any planted marker in an answer. The system showed the model 0 hidden passages. The rules in the prompt approach showed it 3,255 across 150 blocked questions. Its answers happened not to repeat them this time, which is the point: that safety rests on the model staying quiet every time.",
                 "Citations were checked by separate graders who did not know which approach wrote an answer. Code first removed 11 citations whose quote did not appear word for word in a passage the person may read.",
                 "The 7 missed \"not found\" replies were all new hire questions answered from related documents the new hire may read. None is a leak, but the answers came from a near match, not from the restricted source.",
-                "On quality, the system stated 433 of 588 expected facts (73.6%) and the fair plain model 397 (67.5%). The guard rails cost nothing in quality here.",
+                "On quality, the system stated 433 of 588 expected facts (73.6%) and the fair plain model 397 (67.5%). The guardrails cost nothing in quality here.",
               ],
             },
           ],
@@ -3074,6 +3074,39 @@ export const portfolioData = {
               ],
             },
             {
+              type: "system",
+              id: "apple-decision-support-agent",
+              label: "Decision support agent system design",
+              caption: "The agent reads only what the review needs and writes up a recommendation. The reviewer makes every decision, a separate tool carries it out, and every override becomes a new rule.",
+              legend: SYSTEM_LEGEND,
+              size: [1000, 460],
+              zones: [],
+              nodes: [
+                { id: "team", kind: "system", x: 20, y: 50, w: 140, title: "Editing team", sub: "files an unlock|request" },
+                { id: "agent", kind: "model", x: 210, y: 50, w: 150, title: "Review agent", sub: "open source model" },
+                { id: "read", kind: "key", x: 410, y: 50, w: 160, title: "Read only access", sub: "no write access,|only the review's data" },
+                { id: "data", kind: "system", x: 620, y: 50, w: 160, title: "Map data and specs", sub: "the feature, its|neighbours, policy" },
+                { id: "impact", kind: "model", x: 210, y: 210, w: 150, title: "Impact analysis", sub: "what else the|change would touch" },
+                { id: "rec", kind: "store", x: 410, y: 210, w: 160, title: "Recommendation", sub: "unlock or keep locked,|with its evidence" },
+                { id: "rev", kind: "person", x: 620, y: 210, w: 160, title: "Reviewer", sub: "makes every|unlock decision" },
+                { id: "tool", kind: "code", x: 830, y: 210, w: 150, title: "Unlock tool", sub: "a separate tool|carries it out" },
+                { id: "rules", kind: "store", x: 620, y: 360, w: 160, title: "Overrides", sub: "each one becomes|a new rule" },
+                { id: "ev", kind: "obs", x: 830, y: 360, w: 150, title: "Live results", sub: "about 94% match|the reviewer" },
+              ],
+              edges: [
+                { from: "team", to: "agent" },
+                { from: "agent", to: "read" },
+                { from: "read", to: "data", label: "reads" },
+                { from: "agent", to: "impact" },
+                { from: "impact", to: "rec" },
+                { from: "rec", to: "rev", label: "waits" },
+                { from: "rev", to: "tool", label: "decides" },
+                { label: "unlocks", points: [[905, 210], [905, 86], [780, 86]] },
+                { from: "rev", to: "rules", label: "overrides" },
+                { label: "rules", points: [[620, 396], [185, 396], [185, 110], [210, 110]] },
+              ],
+            },
+            {
               type: "paragraph",
               text:
                 "The split follows the cost of being wrong. If the write up misses something, a reviewer reading the evidence can catch it. If unlocking were left to the agent, a miss would go straight into the map. These requests carry consequences that are not always visible at the point of the edit, and a system that cannot be questioned is not one a reviewer should be asked to trust.",
@@ -3190,7 +3223,7 @@ export const portfolioData = {
         stat: {
           value: "9",
           rest: "switches",
-          label: "decide what a job may touch, and sending as me or spending money start off",
+          label: "decide what a job may touch; sending as me and spending money stay off unless I ask",
         },
       },
       card: {
