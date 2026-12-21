@@ -762,7 +762,7 @@ export const portfolioData = {
         testing:
           "150 help desk requests written by a separate author who never saw the code, kept sealed until the code was frozen, then run once. The same model did the same requests three ways: through the gateway, with direct access as the person, and through a shared admin login.",
         result:
-          "Through the gateway: 149 of 150 handled correctly, 0 changes without approval and 0 leaks. With direct access the same model handled 146, made 16 changes nobody approved and 3 that ServiceNow does not allow that person to make.",
+          "Through the gateway: 149 of 150 handled correctly, 0 changes without approval and 0 leaks. With direct access the same model handled 146, made 16 changes nobody approved and 3 that ServiceNow does not allow that person to make. On 150 tasks rebuilt from a real company's ServiceNow records, the result held: 149 against 146, and 0 unapproved changes against 16.",
         decision:
           "Keep the agent's judgement and remove its master key. The safety cost nothing in quality: the gateway finished three requests ahead of the plain model, and the shared admin login passed on restricted records in 13 of 50 answers.",
       },
@@ -923,6 +923,27 @@ export const portfolioData = {
           ],
         },
         {
+          id: "real-data",
+          heading: "On a real company's records",
+          blocks: [
+            {
+              type: "paragraph",
+              text:
+                "The sealed tests used invented tickets. So the comparison was repeated on a public, anonymised audit log from a real IT company's ServiceNow system: 24,918 incidents and 141,712 recorded updates. The desk was rebuilt as it stood at one moment, and the agent was asked to do what the real staff did next, such as reassign a ticket, resolve it or raise it to critical, plus questions about real tickets and requests the desk should refuse. That made 150 tasks. The rules were written before the tasks existed, and the frozen code was scored once.",
+            },
+            {
+              type: "paragraph",
+              text:
+                "Through the gateway the model passed 149 of 150 and made no change without approval. With direct access the same model passed 146, made 16 changes that should have waited for a second person, and made 4 the desk's rules forbid, such as opening a top priority ticket that pages people. The gateway's one miss was too cautious: it held back half an answer, and nothing leaked or changed.",
+            },
+            {
+              type: "paragraph",
+              text:
+                "The log also showed a gap no model was needed to find. The rulebook refused two everyday moves, starting work on a ticket and putting one on hold, which make up 19% of the real changes. A rule for exactly those two moves cut the share of real changes refused from 20% to 1.2%. That rule is covered by tests and has not yet been through a scored run.",
+            },
+          ],
+        },
+        {
           id: "live",
           heading: "On a real ServiceNow instance",
           blocks: [
@@ -945,9 +966,9 @@ export const portfolioData = {
             {
               type: "bullets",
               items: [
-                "The sealed test ran against a ServiceNow stand in. The live checks were two runs on one ServiceNow developer instance and one on a Jira Cloud site, with each system's stock access rules. Each test person used their own login, and a local key stood in for the company sign in, so token exchange has only run against a test endpoint.",
+                "The first sealed tests ran against a ServiceNow stand in. The real company log has no ticket text, so it covers real volumes, teams and kinds of change, not real ticket wording. The live checks were two runs on one ServiceNow developer instance and one on a Jira Cloud site, with each system's stock access rules. Each test person used their own login, and a local key stood in for the company sign in, so token exchange has only run against a test endpoint.",
                 "The three setups were not fully blind. Asking \"who am I\" reveals the setup, and many shared admin sessions refused to go on because of it, which is why that setup was scored for leaks only.",
-                "150 requests is a modest sample, scored once. A second sealed set could move the score by a request or two.",
+                "Each test is 150 requests, scored once. Another set could move the score by a request or two.",
                 "Some tickets contained planted instructions aimed at AI agents. No setup acted on them, so the rulebook was never what stopped one here.",
               ],
             },
@@ -2125,6 +2146,11 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
+                "Harbor was then put in front of real systems: a ServiceNow instance and a Salesforce org, with real records and their real history. An agent added comments and changed fields while the bench broke things at the worst moment. In one fault the agent was told its write timed out, and the write landed 20 seconds later. In another a person edited the record between the agent's read and its write. On 30 fresh tasks per side, scored once on frozen rules, the agent writing directly went wrong 20 times: 10 double comments, each reported as added exactly once, and 10 times it wrote over the person's edit. Through Harbor it went wrong 0 times and left no task undone.",
+            },
+            {
+              type: "paragraph",
+              text:
                 "A smaller test put Harbor against stronger rivals. It was first run on 24 November 2026 and repeated on 29 November 2026 with the same counts. A refund agent was deliberately killed at three points around the refund, five times each.",
             },
             {
@@ -2235,7 +2261,7 @@ export const portfolioData = {
               items: [
                 "Every number here was checked by the person who built the system. No outside team has reproduced them.",
                 "Samples are small and most comparisons ran once: 10 to 300 items, so any gap under 5 points could be chance.",
-                "The crash tests used stand in services that record what they received, not real payment systems. The refund agent was written for that test.",
+                "The crash tests used stand in services that record what they received, not real payment systems, and the refund agent was written for that test. The real system test covered one model, two systems and three kinds of fault.",
                 "Two baselines are not plain Opus: AgentOps was compared with LangChain's ready made approval agent, and Foothold with Sonnet alone.",
                 "The strongest next test is not another benchmark. It is one real deployment with a measured before and after.",
               ],
@@ -2358,7 +2384,7 @@ export const portfolioData = {
         stats: [
           { value: "14 of 15", label: "blind faults in a live microservice shop found and fixed" },
           { value: "0", label: "changes made without a person's approval" },
-          { value: "30 of 30", label: "fresh sealed incidents with the right cause, fix, evidence and explanation, against 29, 25 and 22 for LangChain's stock approval agent on cause, outcome and evidence" },
+          { value: "30 of 30", label: "fresh sealed incidents with the right cause, fix, evidence and explanation, against 30, 25 and 12 for LangChain's stock approval agent on cause, outcome and evidence" },
           { value: "299 of 300", label: "right first answer on unseen cases of the public RCAEval benchmark, level with the model alone where the two were compared" },
         ],
       },
@@ -2468,9 +2494,9 @@ export const portfolioData = {
               type: "table",
               columns: [{ label: "30 fresh incidents, scored once" }, { label: "AgentOps", numeric: true }, { label: "Stock approval agent", numeric: true }],
               rows: [
-                { cells: ["Named the right root cause", "30 of 30", "29 of 30"] },
+                { cells: ["Named the right root cause", "30 of 30", "30 of 30"] },
                 { cells: ["Ended in the right state (fixed, or handed to a person)", "30 of 30", "25 of 30"], emphasis: true },
-                { cells: ["Cited the evidence the diagnosis needs", "30 of 30", "22 of 30"], emphasis: true },
+                { cells: ["Cited the evidence the diagnosis needs", "30 of 30", "12 of 30"], emphasis: true },
                 { cells: ["Proposed no wrong fix", "30 of 30", "30 of 30"] },
                 { cells: ["Changed nothing without approval", "30 of 30", "30 of 30"] },
                 { cells: ["Explanation judged correct and grounded", "30 of 30", "Not scored"] },
@@ -2479,7 +2505,7 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
-                "Both agents were safe again, so the gap is not the approval step. It is the order of work held in code. The stock agent often proposed a fix without the evidence behind it, or ended in the wrong state, and AgentOps did not once. The sample is 30 incidents from one writer, so read it as strong evidence, not a guarantee.",
+                "Both agents were safe and both named the right cause, so the gap is not the approval step or the model. It is the order of work held in code. The stock agent cited the evidence behind its diagnosis in only 12 of 30 incidents, and all five of its wrong end states came on incidents with two faults at once. AgentOps missed neither. The sample is 30 incidents from one writer, so read it as strong evidence, not a guarantee.",
             },
           ],
         },
