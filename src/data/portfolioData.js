@@ -939,7 +939,7 @@ export const portfolioData = {
             {
               type: "paragraph",
               text:
-                "The log also showed a gap no model was needed to find. The rulebook refused two everyday moves, starting work on a ticket and putting one on hold, which make up 19% of the real changes. A rule for exactly those two moves cut the share of real changes refused from 20% to 1.2%. That rule is covered by tests and has not yet been through a scored run.",
+                "The log also showed a gap no model was needed to find. The rulebook refused two everyday moves, starting work on a ticket and putting one on hold, which make up 19% of the real changes. A rule for exactly those two moves cut the share of real changes refused from 20% to 1.2%. It was then scored once on a fresh moment of the same log. The gateway passed all 150 tasks with no change made without approval, against 148 and 16 for the model with direct access. It started work on or put on hold all 8 tickets it was asked to, each in one step, and refused to reopen a resolved ticket, which the rule does not allow.",
             },
           ],
         },
