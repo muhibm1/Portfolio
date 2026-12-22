@@ -17,7 +17,7 @@ const appSourcePath = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
 const BAD_IDS = ['../x', 'a/b', 'A-B', 'a b', ''];
 
 describe('staticRoutePaths', () => {
-  it('returns / then /work then /work/<id> for each of the nine case studies in data order, then /experience and /about (owner brief 2026-11-24; Esper, Orion and Atelier dropped and the two tab pages added 2026-12-14; Joi added 2026-12-18)', () => {
+  it('returns / then /work then /work/<id> for each of the eight case studies in data order, then /experience and /about (owner brief 2026-11-24; Esper, Orion and Atelier dropped and the two tab pages added 2026-12-14)', () => {
     expect(staticRoutePaths(portfolioData.caseStudies)).toEqual([
       '/',
       '/work',
@@ -29,7 +29,6 @@ describe('staticRoutePaths', () => {
       '/work/building-around-a-model',
       '/work/agentops',
       '/work/apple-decision-support-agent',
-      '/work/joi',
       '/experience',
       '/about',
     ]);
