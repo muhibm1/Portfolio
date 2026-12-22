@@ -72,8 +72,6 @@ const pinnedCaseStudyStats = {
   "clearledger": ["538 of 600", "512 of 600", "94 vs 87", "192 of 200"],
   agentops: ["24 of 24", "3 of 24", "23 of 24", "14 of 15"],
   "apple-decision-support-agent": ["30 to 350+", "2 weeks", "Zero", "~94%"],
-  // 2026-12-18: Joi, his personal assistant, added as a supporting study for his review.
-  joi: ["9", "0"],
 };
 
 // The owner's master copy document (kept outside the repository; docs/sdlc/2026-10-08-align-the-site-to-the-owner-s-master-copy/spec.md "Data" quotes every string), copied verbatim.
@@ -306,28 +304,6 @@ const pinnedCaseStudyNarratives = {
     "calloutEyebrow": "What I'd bring to a client",
     "calloutText": "Find the review step everyone waits on, then separate the investigation from the judgment. Most review bottlenecks are not slow because the decision is hard, they are slow because the work required to make the decision has to be redone by hand every time. Automate that work, leave the judgment with the person accountable for it, and give them the evidence to disagree.",
     "contactHeading": "Have a queue like this? I reply within a day."
-  },
-  "joi": {
-    "eyebrow": "Personal project · Voice · macOS",
-    "title": "Joi: a voice assistant on my Mac that acts only on my own words",
-    "lead": "Joi is a voice assistant I built for my own Mac and use every day. I hold two keys, ask out loud, and she answers out loud with my screen as context. She can also take on real work in the background, such as changing code, moving things in my calendar or building a small app, and she does it without stopping to ask me at every step. That much freedom is only sensible if the limits live in code. In Joi, nothing she reads, hears or remembers can give her permission to act. Only my own words can.",
-    "atAGlance": [
-      {
-        "label": "Runs on",
-        "value": "My own Mac, since October 2026"
-      },
-      {
-        "label": "Models",
-        "value": "Claude for conversation and for background jobs, ElevenLabs for her voice, Apple's speech recognition on the Mac"
-      },
-      {
-        "label": "Works in",
-        "value": "My code folders, GitHub, calendar, notes and reminders, as far as the permission switches allow"
-      }
-    ],
-    "calloutEyebrow": "The decision",
-    "calloutText": "Let the model decide what to say and what to try. Let code decide what is possible, and let only my own words change that.",
-    "contactHeading": "Want an agent that does real work and cannot be talked into more? Let's talk."
   }
 };
 
@@ -395,7 +371,6 @@ describe("portfolioData", () => {
       "/work/building-around-a-model",
       "/work/agentops",
       "/work/apple-decision-support-agent",
-      "/work/joi",
       "/experience",
       "/about",
     ]);
