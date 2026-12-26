@@ -27,7 +27,9 @@ choices, not legal advice.
   wiretap claims mostly target tools that let another company watch a visit.
 - No names, emails, cities or addresses in the database. No selling, sharing or ads.
 - Visitors who send Global Privacy Control or Do Not Track are not counted.
-- `/privacy` says all this in plain words. Change it when the counter changes.
+- There is no privacy page (owner, 2026-12-26). The notice laws checked (California, Delaware, Nevada)
+  cover data that can identify or contact a person, and none is kept here. If the counter ever keeps
+  names, emails, addresses or a lasting visitor id, or the site gains a form, add a notice first.
 - Rows are deleted after 12 months.
 
 Supabase and GitHub, as hosts, see each visitor's address and keep it in their own short logs.
@@ -35,8 +37,7 @@ Supabase and GitHub, as hosts, see each visitor's address and keep it in their o
 ## Leaving someone out
 
 Open the site once with `?count=off` in each browser that should not count, for example
-`https://muhibm1.github.io/Portfolio/?count=off`. `?count=on` undoes it. The switch on `/privacy` does
-the same. Safari can forget the choice after a week without a visit to the site.
+`https://muhibm1.github.io/Portfolio/?count=off`. `?count=on` undoes it. Safari can forget the choice after a week without a visit to the site.
 
 ## Parts
 

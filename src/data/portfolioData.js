@@ -206,20 +206,6 @@ export const portfolioData = {
       metaDescription: "More about Muhammad Muhibullah.",
     },
 
-    // The /privacy page (owner, 2026-12-26). Keep it true to analytics/README.md.
-    privacyPage: {
-      heading: "Privacy",
-      paragraphs: [
-        "This site counts visits so I can see which work people read. It records the page, the links and buttons pressed, time on the page, how far it was scrolled, the type of device and the site you came from.",
-        "It uses no cookies and no ad trackers, and nothing is sold or shared for advertising. Your internet address is used to count you once per day and is not saved with the visit. GitHub, which hosts the site, and Supabase, which hosts the counts, see that address as any web host does and may keep it in short technical logs. Counts are deleted after a year.",
-        "If your browser sends a Global Privacy Control or Do Not Track signal, you are not counted. You can also turn counting off here.",
-      ],
-      turnOff: "Don't count my visits",
-      turnOn: "Count my visits again",
-      offNote: "Counting is off in this browser.",
-      metaDescription: "What this site counts about visits, and how to turn it off.",
-    },
-
     contact: {
       heading: "Have a process your team needs to trust? Let's talk.",
       rows: { email: "Email", linkedin: "LinkedIn", github: "GitHub", location: "Location" },

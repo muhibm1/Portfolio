@@ -38,7 +38,7 @@ describe('HomePage', () => {
     expect(main.queryByRole('button')).toBeNull();
   });
 
-  it('keeps LinkedIn, GitHub, email, Privacy and More about me in the page for phones, where the bar hides them', () => {
+  it('keeps LinkedIn, GitHub, email and More about me in the page for phones, where the bar hides them', () => {
     renderHomePage();
 
     const row = within(screen.getByRole('main').querySelector('.st-home-links'));
@@ -46,7 +46,6 @@ describe('HomePage', () => {
       personal.linkedin,
       personal.github,
       `mailto:${personal.email}`,
-      '/privacy',
       '/about',
     ]);
   });

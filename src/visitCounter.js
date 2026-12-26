@@ -6,7 +6,6 @@
 const ENDPOINT = 'https://tvlgjvflbbgyrjeofxyp.supabase.co/functions/v1/collect';
 const LIVE_HOST = 'muhibm1.github.io';
 const OFF_KEY = 'count-visits';
-const listeners = new Set();
 
 /** True unless this browser turned counting off or sends a privacy signal. */
 export function countingAllowed() {
@@ -15,7 +14,7 @@ export function countingAllowed() {
 }
 
 /** Whether counting was turned off in this browser. */
-export function turnedOffHere() {
+function turnedOffHere() {
   try {
     return localStorage.getItem(OFF_KEY) === 'off';
   } catch {
@@ -31,13 +30,6 @@ export function setCounting(on) {
   } catch {
     // Storage is refused; the choice cannot be kept.
   }
-  listeners.forEach((listener) => listener());
-}
-
-/** Calls `listener` whenever the choice changes. Returns a function that stops it. */
-export function onCountingChange(listener) {
-  listeners.add(listener);
-  return () => listeners.delete(listener);
 }
 
 /** The name a click is stored under: a link's destination or a button's own label. */
