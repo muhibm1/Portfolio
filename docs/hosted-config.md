@@ -198,12 +198,12 @@ updated 2026-09-28 by the same change's revision (task T21, D24).
 
 ## Subprocessors
 
-- **GitHub Inc. (GitHub Pages hosting) is the only remaining subprocessor.** Every page view
-  discloses the visitor's IP address to GitHub. This is unavoidable for any host (spec
+- **GitHub Inc. (GitHub Pages hosting) and Supabase Inc. (visit counts, since 2026-12-26) are the subprocessors.** Every page view
+  discloses the visitor's IP address to GitHub, and to Supabase unless counting is off. This is unavoidable for any host (spec
   "Security and privacy").
 - Google Fonts is no longer one: the fonts are self-hosted (R37, R38). Confirmed on 2026-09-12:
   `grep -c "fonts.googleapis.com\|fonts.gstatic.com" index.html` returns 0.
-- The site sets no cookies and loads no analytics, tracking pixels, embedded widgets or hosted
+- The site sets no cookies and loads no third-party analytics, tracking pixels, embedded widgets or hosted
   forms (`CLAUDE.md`). The LinkedIn link and the `mailto:` links send nothing until a visitor
   clicks them.
 - Adding any third-party script, font host, analytics tool or email provider adds a
