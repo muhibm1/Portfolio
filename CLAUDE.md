@@ -1,7 +1,8 @@
 # Muhammad Muhibullah portfolio: working in this repository
 
 A static Vite and React single-page site that presents the owner's experience and case studies to
-recruiters. No backend, no database, no auth, no visitor data collection.
+recruiters. No backend for the pages, no auth. Anonymous visit counts go to the owner's own database
+(`analytics/README.md`).
 
 ## Commands
 
@@ -30,7 +31,7 @@ recruiters. No backend, no database, no auth, no visitor data collection.
 5. The only outbound calls are the self-hosted Hanken Grotesk and Geist Mono typefaces (served from
    this site, not Google), a LinkedIn link, `mailto:` links, and the live call on the phone
    support agent study, which connects to ElevenLabs (`api.elevenlabs.io`) only after a visitor
-   presses Call. Full detail in `docs/sdlc/codebase-map.md`.
+   presses Call, and the anonymous visit counts (`src/visitCounter.js`). Full detail in `docs/sdlc/codebase-map.md`.
 
 ## Conventions
 
@@ -41,7 +42,9 @@ recruiters. No backend, no database, no auth, no visitor data collection.
   come from the variables in `src/look.css` (one dark look for every visitor, 2026-12-14)
 - Tests, when they exist, live next to the component as `*.test.jsx`; never edit a test to make
   it pass
-- No analytics, cookies, tracking pixels, embedded widgets or hosted forms. Ever.
+- The only analytics is the owner's own anonymous visit counter (his decision, 2026-12-26); its limits
+  are in `analytics/README.md`. No cookies, third-party trackers, session recording, tracking pixels,
+  embedded widgets or hosted forms.
 - No new dependency without naming it, its licence and its exact version in the plan
 - Banned site copy is enforced by `scripts/forbidden-copy.mjs` (`FORBIDDEN_TERMS`), extended
   there with a test in `src/checkForbiddenCopy.test.js`; `npm test` and the deploy fail on a hit.

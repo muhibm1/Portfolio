@@ -53,7 +53,8 @@ pattern.
 2. **Everything published is public and permanent-ish.** Every byte in `dist/` is fetchable by
    anyone, and search engines and archives will copy it. There is no such thing as an unlisted
    page here, and removing something later does not unpublish the copies.
-3. **No visitor data may be collected.** This is a deliberate constraint, not an accident of the
+3. **No visitor data may be collected.** Changed by the owner on 2026-12-26: anonymous visit
+   counts are allowed within the limits in `analytics/README.md`; the rest still holds. This is a deliberate constraint, not an accident of the
    current build. It keeps the site outside almost all of GDPR's operational machinery. Adding a
    single analytics snippet, embedded video, hosted form, or chat widget creates a cookie
    consent obligation and a new third party. The profile's `style_notes` and

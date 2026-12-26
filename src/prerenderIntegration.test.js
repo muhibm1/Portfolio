@@ -20,6 +20,7 @@ function distinctiveTextFor(path) {
   if (path === '/work') return portfolioData.caseStudies[0].row.name;
   if (path === '/experience') return portfolioData.home.experience.where;
   if (path === '/about') return portfolioData.home.aboutPage.heading;
+  if (path === '/privacy') return portfolioData.home.privacyPage.heading;
   const caseStudy = portfolioData.caseStudies.find((study) => `/work/${study.id}` === path);
   return caseStudy.title;
 }

@@ -359,7 +359,7 @@ function workhorseAndStudbookStrings(data) {
 }
 
 describe("portfolioData", () => {
-  it("names / then /work then /work/<id> for the case studies, the study and the deployments, then the two tab pages, with no unlisted page (owner brief 2026-11-24: Flywheel and Fathom no longer standalone; 2026-12-14: Esper, Orion and Atelier dropped, Experience and More about me added)", () => {
+  it("names / then /work then /work/<id> for the case studies, the study and the deployments, then the two tab pages, with no unlisted page (owner brief 2026-11-24: Flywheel and Fathom no longer standalone; 2026-12-14: Esper, Orion and Atelier dropped, Experience and More about me added; 2026-12-26: Privacy added)", () => {
     expect(staticRoutePaths(portfolioData.caseStudies)).toEqual([
       "/",
       "/work",
@@ -373,6 +373,7 @@ describe("portfolioData", () => {
       "/work/apple-decision-support-agent",
       "/experience",
       "/about",
+      "/privacy",
     ]);
     expect(portfolioData.caseStudies.filter((study) => study.card.featured).map((study) => study.id)).toEqual([
       "casepilot",

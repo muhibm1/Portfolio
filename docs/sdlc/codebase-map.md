@@ -226,6 +226,9 @@ static content compiled into the JavaScript bundle and served to everyone.
 no religion, no union membership, no sexual orientation, and nothing from which those are
 inferable. **Confirmed** by reading the whole of `portfolioData.js`.
 
+**Visit counts, since 2026-12-26.** `src/visitCounter.js` sends anonymous page views, clicks and time
+on page to the owner's own database; see `analytics/README.md`. Before that:
+
 **No visitor data of any kind is collected.** No analytics, no cookies, no local storage, no
 form, no server. Contact is a `mailto:` link, which opens the visitor's own mail client and
 sends nothing to this site. **Confirmed**.

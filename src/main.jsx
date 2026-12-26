@@ -10,6 +10,7 @@ import '@fontsource/geist-mono/400.css'
 import './index.css'
 import App from './App.jsx'
 import { computeBasename } from './basename.js'
+import { startCounting } from './visitCounter.js'
 
 const container = document.getElementById('root')
 const app = (
@@ -28,3 +29,5 @@ if (container.hasChildNodes()) {
 } else {
   createRoot(container).render(app)
 }
+
+startCounting(computeBasename(import.meta.env.BASE_URL))
